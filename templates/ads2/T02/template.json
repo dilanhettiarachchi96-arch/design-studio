@@ -1,0 +1,17 @@
+{
+  "id": "T02",
+  "name": "T02 — Hero curve blob",
+  "description": "Cream top, big colour arc rising from bottom-left; script kicker + heavy headline + script tail; 'up to 50%' with hand-drawn arrow pointing at the floating hero; soft shadow under the hero; free-delivery footer icon. Ads2 batch 2.",
+  "sizes": {
+    "portrait": { "width": 1080, "height": 1350, "unit": "px" },
+    "square": { "width": 1080, "height": 1080, "unit": "px" },
+    "story": { "width": 1080, "height": 1920, "unit": "px" }
+  },
+  "defaultSize": "portrait",
+  "variants": [
+    { "id": 1, "name": "curve-blob", "note": "Offer-led: arc field, floating hero, percentage arrow." }
+  ],
+  "formats": ["png", "jpg"],
+  "defaultFormat": "png",
+  "pixelDensity": 2
+}

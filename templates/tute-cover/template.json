@@ -1,0 +1,16 @@
+{
+  "id": "tute-cover",
+  "name": "Tute / theory pack cover (A4)",
+  "description": "Print cover for a tutorial pack. The colour comes from the subject so a set of covers looks like a series. Grade, unit, medium, teacher and institute fill themselves in from the data.",
+  "sizes": {
+    "a4": { "width": 210, "height": 297, "unit": "mm", "print": "A4 portrait" }
+  },
+  "defaultSize": "a4",
+  "prints": true,
+  "variants": [
+    { "id": 1, "name": "subject-colour", "note": "Subject-coloured field with the grade as the loudest element." }
+  ],
+  "formats": ["pdf", "png", "jpg"],
+  "defaultFormat": "pdf",
+  "pixelDensity": 2
+}

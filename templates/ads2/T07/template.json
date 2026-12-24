@@ -1,0 +1,17 @@
+{
+  "id": "T07",
+  "name": "T07 — Weekend combo board",
+  "description": "Colour top with a wave edge, two-tone headline, warm board base (stylised wood — no wood stock yet), BEFORE → NOW starburst on the product, grey contact bar. Ads2 batch 2.",
+  "sizes": {
+    "portrait": { "width": 1080, "height": 1350, "unit": "px" },
+    "square": { "width": 1080, "height": 1080, "unit": "px" },
+    "story": { "width": 1080, "height": 1920, "unit": "px" }
+  },
+  "defaultSize": "portrait",
+  "variants": [
+    { "id": 1, "name": "weekend-board", "note": "Weekend offer: wave header, board base, before/now burst." }
+  ],
+  "formats": ["png", "jpg"],
+  "defaultFormat": "png",
+  "pixelDensity": 2
+}

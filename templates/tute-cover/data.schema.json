@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Tute cover data",
+  "type": "object",
+  "required": ["title"],
+  "additionalProperties": true,
+  "properties": {
+    "title": { "description": "Cover title, e.g. \"සමීකරණ හා අසමානතා\".", "oneOf": [{ "type": "string" }, { "type": "object" }] },
+    "lang": { "enum": ["si", "en", "ta"] },
+    "uiLang": { "enum": ["si", "en", "ta"], "description": "Language of the built-in labels (Grade, Unit, Teacher…)." },
+    "subject": { "type": "string" },
+    "subjectKey": { "type": "string", "description": "Optional colour key: maths | english | science | ict | tamil | sinhala | web." },
+    "colour": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$", "description": "Explicit cover colour; also accepts \"color\"." },
+    "grade": { "type": "string", "description": "Printed large, e.g. \"11\"." },
+    "gradeNumber": { "type": "number" },
+    "gradeLabel": { "type": "string" },
+    "degree": { "type": "string", "description": "Level line, e.g. \"උසස් පෙළ\" / \"O/L\"." },
+    "unit": { "type": "string", "description": "Unit or chapter number/label." },
+    "unitLabel": { "type": "string" },
+    "term": { "type": "string" },
+    "year": { "oneOf": [{ "type": "string" }, { "type": "number" }] },
+    "part": { "type": "string" },
+    "medium": { "type": "string", "description": "Badge in the masthead, e.g. \"සිංහල මාධ්‍යය\"." },
+    "teacher": { "type": "string" },
+    "teacherLabel": { "type": "string" },
+    "institute": { "type": "string" },
+    "instituteLabel": { "type": "string" },
+    "site": { "type": "string" },
+    "website": { "type": "string" },
+    "qr": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "object", "additionalProperties": true, "properties": { "text": { "type": "string" }, "image": { "type": "string" } } }
+      ]
+    }
+  }
+}

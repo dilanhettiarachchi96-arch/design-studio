@@ -1,0 +1,28 @@
+{
+  "id": "worldview",
+  "displayName": "WORLDVIEW",
+  "shortName": "WV",
+  "tagline": "World news, plainly told",
+  "logo": "logo.svg",
+  "logoLight": "logo-light.svg",
+  "logoMode": "mark+text",
+  "colors": {
+    "primary": "#1A4FC4",
+    "secondary": "#F4B740",
+    "bg": "#FFFFFF",
+    "text": "#0D1B2A",
+    "accent": "#E4572E",
+    "onPrimary": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": "IBM Plex Sans",
+    "body": "IBM Plex Sans",
+    "latin": "IBM Plex Sans",
+    "display": "IBM Plex Sans",
+    "mono": "JetBrains Mono"
+  },
+  "languages": ["si", "en", "ta"],
+  "contact": { "whatsapp": "", "website": "https://worldview.news", "facebook": "" },
+  "style": { "radius": 12, "shadow": "soft", "overlay": "side-scrim" },
+  "$comment": "Global news kit: institutional blue, Plex headings, no decorative flourishes — headlines carry the card."
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>news-og</title>
+<!-- Shared design system, then this template's own rules. -->
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/news-core.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<!-- #canvas is exactly the output size; studio.js reads template.json and sizes it. -->
+<div id="canvas" class="news">
+  <div class="photo-layer"><img class="photo" id="photo" alt=""></div>
+  <div class="overlay"></div>
+
+  <div class="content">
+    <header class="topbar">
+      <div class="brandlock">
+        <span class="mark"></span>
+        <span class="site"></span>
+      </div>
+      <span class="chip" id="chip" hidden></span>
+    </header>
+
+    <div class="stack">
+      <div class="kicker" id="kicker" hidden></div>
+      <h1 class="headline" id="headline" data-fit></h1>
+      <p class="excerpt" id="excerpt"></p>
+    </div>
+
+    <footer class="metabar">
+      <span class="date" id="date"></span>
+      <span class="credit" id="credit"></span>
+    </footer>
+  </div>
+
+  <div class="accentbar"></div>
+</div>
+
+<div id="studio-error"></div>
+
+<script src="/assets/studio.js"></script>
+<script src="/assets/news-render.js"></script>
+<script>
+  Studio.boot(async (ctx) => {
+    if (!window.NewsCard) return Studio.fail('news-render.js did not load');
+    await window.NewsCard.render(ctx);
+  });
+</script>
+</body>
+</html>

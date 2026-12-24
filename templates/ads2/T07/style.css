@@ -1,0 +1,201 @@
+/* ==========================================================================
+   T07 — weekend-combo-board (ads2 batch 2)
+   Brand-colour top with a wave edge, two-tone stacked headline, warm board
+   base below (stylised wood: gradient + grain lines — replace with real wood
+   stock when Ph4 lands), product with a BEFORE → NOW starburst, grey bar with
+   contact. Board = child div (tokens.css sets #canvas background by id).
+   ========================================================================== */
+
+.t07 {
+  position: relative;
+  width: var(--canvas-w);
+  height: var(--canvas-h);
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* --- top colour field + wave ------------------------------------------------ */
+.t07 .top {
+  position: absolute; left: 0; right: 0; top: 0;
+  height: 60%;
+  background:
+    radial-gradient(120% 100% at 30% 0%,
+      color-mix(in srgb, var(--brand-primary) 80%, #fff 12%) 0%,
+      var(--brand-primary) 55%,
+      color-mix(in srgb, var(--brand-primary) 62%, #000 38%) 100%);
+}
+.t07 .top .dots {
+  position: absolute; inset: 0; opacity: 0.13;
+  background-image: radial-gradient(rgba(255,255,255,0.9) 1.5px, transparent 1.6px);
+  background-size: calc(var(--canvas-w) * 0.03) calc(var(--canvas-w) * 0.03);
+  mask-image: linear-gradient(180deg, #000 20%, transparent 90%);
+}
+.t07 .wave {
+  position: absolute; z-index: 2; left: 0; right: 0; top: calc(60% - calc(var(--canvas-w) * 0.07));
+  height: calc(var(--canvas-w) * 0.072);
+}
+.t07 .wave path { fill: var(--brand-primary); }
+
+/* --- board base -------------------------------------------------------------- */
+.t07 .board {
+  position: absolute; left: 0; right: 0; top: 60%; bottom: 0;
+  background:
+    repeating-linear-gradient(94deg,
+      rgba(0, 0, 0, 0.10) 0 calc(var(--canvas-w) * 0.004),
+      transparent calc(var(--canvas-w) * 0.004) calc(var(--canvas-w) * 0.026)),
+    linear-gradient(180deg, #8a5a33 0%, #6d431f 46%, #5a3517 100%);
+}
+.t07 .board .grain {
+  position: absolute; inset: 0; opacity: 0.25; mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(88deg,
+      rgba(0, 0, 0, 0.22) 0 1.5px, transparent 1.5px calc(var(--canvas-w) * 0.017)),
+    repeating-linear-gradient(92deg,
+      rgba(255, 235, 205, 0.10) 0 1px, transparent 1px calc(var(--canvas-w) * 0.023));
+}
+
+/* --- headline ---------------------------------------------------------------- */
+.t07 h1 {
+  position: absolute; z-index: 4;
+  left: calc(var(--canvas-w) * 0.06); top: calc(var(--canvas-h) * 0.085);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t07-line, calc(var(--canvas-w) * 0.148));
+  line-height: 0.98; letter-spacing: -0.008em;
+  color: color-mix(in srgb, var(--brand-bg) 97%, #fff);
+  text-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+}
+.t07 h1 .l2 { display: block; color: var(--brand-secondary); }
+.t07 .subsi {
+  position: absolute; z-index: 4;
+  left: calc(var(--canvas-w) * 0.06); top: calc(var(--canvas-h) * 0.315);
+  margin: 0;
+  font-family: var(--font-si); font-weight: 700;
+  font-size: calc(var(--canvas-w) * 0.028);
+  color: color-mix(in srgb, var(--brand-bg) 90%, #fff);
+}
+
+/* --- product + burst ---------------------------------------------------------- */
+.t07 .hero {
+  position: absolute; z-index: 5;
+  left: 46%; top: 60%;
+  transform: translate(-50%, -50%) rotate(var(--hero-rot, -3deg));
+  height: var(--t07-hero-h, calc(var(--canvas-h) * 0.40));
+  filter: drop-shadow(0 36px 30px rgba(12, 5, 2, 0.45));
+}
+.t07 .hero img { height: 100%; width: auto; display: block; }
+
+.t07 .burst {
+  position: absolute; z-index: 6;
+  right: calc(var(--canvas-w) * 0.045);
+  top: calc(var(--canvas-h) * 0.50);
+  width: calc(var(--canvas-w) * 0.30); height: calc(var(--canvas-w) * 0.30);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; transform: rotate(-10deg);
+  color: #17110a;
+  font-family: var(--font-latin);
+}
+.t07 .burst svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.t07 .burst .in { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 0.1em; }
+.t07 .burst .before { font-size: calc(var(--canvas-w) * 0.0185); font-weight: 800; letter-spacing: 0.06em; }
+.t07 .burst .before s { text-decoration-thickness: 2px; }
+.t07 .burst .now { font-family: var(--font-heading); font-weight: 900; font-size: calc(var(--canvas-w) * 0.047); line-height: 1; }
+.t07 .burst .cap { font-size: calc(var(--canvas-w) * 0.016); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* --- lock + footer -------------------------------------------------------------- */
+.t07 .lock {
+  position: absolute; z-index: 6;
+  right: calc(var(--canvas-w) * 0.055); top: calc(var(--canvas-w) * 0.05);
+  display: flex; align-items: center; gap: calc(var(--canvas-w) * 0.015);
+}
+.t07 .lock .mark {
+  width: calc(var(--canvas-w) * 0.056); height: calc(var(--canvas-w) * 0.056);
+  border-radius: calc(var(--canvas-w) * 0.014); overflow: hidden; flex: none;
+}
+.t07 .lock .mark img { width: 100%; height: 100%; display: block; }
+.t07 .lock .site { font-family: var(--font-latin); font-weight: 800; font-size: calc(var(--canvas-w) * 0.026); color: #fff; }
+
+.t07 .footer {
+  position: absolute; z-index: 7; left: 0; right: 0; bottom: 0;
+  height: calc(var(--canvas-h) * 0.082);
+  background: rgba(18, 14, 11, 0.82);
+  display: flex; align-items: center; justify-content: center;
+  gap: calc(var(--canvas-w) * 0.02);
+  color: rgba(255, 255, 255, 0.94);
+  font-family: var(--font-si); font-weight: 600;
+  font-size: calc(var(--canvas-w) * 0.02);
+}
+.t07 .footer svg { width: calc(var(--canvas-w) * 0.028); height: calc(var(--canvas-w) * 0.028); }
+.t07 .footer .sep { width: 1px; height: 44%; background: rgba(255,255,255,0.25); }
+
+/* --- size reflows ----------------------------------------------------------------- */
+body[data-size="square"] .t07 .top { height: 56%; }
+body[data-size="square"] .t07 .wave { top: calc(56% - calc(var(--canvas-w) * 0.07)); }
+body[data-size="square"] .t07 .board { top: 56%; }
+body[data-size="square"] .t07 h1 { font-size: calc(var(--canvas-w) * 0.13); top: calc(var(--canvas-h) * 0.07); }
+body[data-size="square"] .t07 .subsi { top: calc(var(--canvas-h) * 0.30); }
+body[data-size="square"] .t07 .hero { top: 58%; height: calc(var(--canvas-h) * 0.37); }
+body[data-size="story"] .t07 .top { height: 58%; }
+body[data-size="story"] .t07 .hero { top: 57%; height: calc(var(--canvas-h) * 0.32); }
+
+/* ── review-v2 fixes (owner + Claude, 2026-12-09) ─────────────────────────── */
+/* Copy promises burger + fries + juice — add the two side items on the board,
+   both BEHIND the burger. */
+.t07 .cast-fries {
+  position: absolute; z-index: 3;
+  left: 8%; top: calc(var(--canvas-h) * 0.575);
+  height: var(--t07-fries-h, calc(var(--canvas-h) * 0.185));
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 22px 20px rgba(10, 5, 2, 0.42));
+}
+.t07 .cast-juice {
+  position: absolute; z-index: 3;
+  right: 9%; top: calc(var(--canvas-h) * 0.555);
+  height: var(--t07-juice-h, calc(var(--canvas-h) * 0.235));
+  transform: rotate(4deg);
+  filter: drop-shadow(0 24px 22px rgba(10, 5, 2, 0.45));
+}
+.t07 .cast-fries img, .t07 .cast-juice img { height: 100%; width: auto; display: block; }
+/* depth: contact shadow + warm glow + floaters */
+.t07 .hero-shadow {
+  position: absolute; z-index: 3;
+  left: 46%; top: calc(var(--canvas-h) * 0.795);
+  transform: translateX(-50%);
+  width: calc(var(--canvas-w) * 0.5); height: calc(var(--canvas-w) * 0.07);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(10, 5, 2, 0.55), transparent 70%);
+  filter: blur(6px);
+}
+.t07 .hero-glow {
+  position: absolute; z-index: 3; left: 46%; top: 68%;
+  transform: translate(-50%, -50%);
+  width: calc(var(--canvas-w) * 0.8); height: calc(var(--canvas-w) * 0.8);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 226, 170, 0.22) 0%, transparent 60%);
+  pointer-events: none;
+}
+.t07 .float { position: absolute; z-index: 6; pointer-events: none; }
+.t07 .float svg { width: 100%; height: 100%; display: block; }
+.t07 .float.f1 { right: 5%; bottom: 11%; width: calc(var(--canvas-w) * 0.11); height: calc(var(--canvas-w) * 0.11); transform: rotate(-18deg); filter: drop-shadow(0 10px 14px rgba(10,5,2,0.35)); }
+.t07 .float.f2 { left: 4%; top: 16%; width: calc(var(--canvas-w) * 0.095); height: calc(var(--canvas-w) * 0.095); transform: rotate(24deg); filter: blur(3.5px); opacity: 0.9; }
+.t07 .float.f3 { right: 18%; top: 34%; width: calc(var(--canvas-w) * 0.045); height: calc(var(--canvas-w) * 0.045); opacity: 0.95; }
+
+/* review-v3: burst up/right (clear of the juice), juice slightly left/down, f2 off the headline */
+.t07 .burst { top: calc(var(--canvas-h) * 0.435); right: calc(var(--canvas-w) * 0.035); }
+.t07 .cast-juice { right: 11%; top: calc(var(--canvas-h) * 0.575); }
+.t07 .float.f2 { left: 3%; top: calc(var(--canvas-h) * 0.40); }
+
+/* review-v3.2: final nudge — burst clear of the juice glass */
+.t07 .burst { top: calc(var(--canvas-h) * 0.405); right: calc(var(--canvas-w) * 0.030); }
+.t07 .cast-juice { right: 15%; top: calc(var(--canvas-h) * 0.595); height: var(--t07-juice-h, calc(var(--canvas-h) * 0.215)); }
+
+/* review-v3.3 (owner+Claude, 2026-12-11): burst up/right — clear of the burger bun
+   and the juice glass; fries + juice enlarged; hero raised + enlarged (less empty
+   board); shadow/glow follow; f3 spark moved above the burst. */
+.t07 .burst { top: calc(var(--canvas-h) * 0.345); right: calc(var(--canvas-w) * 0.020);
+              width: calc(var(--canvas-w) * 0.27); height: calc(var(--canvas-w) * 0.27); }
+.t07 .hero { left: 38%; top: 57%; height: var(--t07-hero-h, calc(var(--canvas-h) * 0.42)); }
+.t07 .cast-fries { left: 3%; top: calc(var(--canvas-h) * 0.545); height: var(--t07-fries-h, calc(var(--canvas-h) * 0.235)); }
+.t07 .cast-juice { right: 12%; top: calc(var(--canvas-h) * 0.575); height: var(--t07-juice-h, calc(var(--canvas-h) * 0.28)); }
+.t07 .hero-shadow { left: 38%; }
+.t07 .hero-glow { left: 38%; }
+.t07 .float.f3 { right: 26%; top: calc(var(--canvas-h) * 0.28); }

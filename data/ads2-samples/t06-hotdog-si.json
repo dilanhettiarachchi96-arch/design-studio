@@ -1,0 +1,29 @@
+{
+  "$comment": "T06 DEMO DATA — brand 'FOOD RED' is fictional; prices, hours, phone and claims are design placeholders, not real offers.",
+  "brand": "food-red",
+  "template": "T06",
+  "lang": "si",
+  "site": "FOOD RED",
+  "words": [
+    "HOT",
+    "DOG"
+  ],
+  "subline": "අලුතින් හදන — නියම රස!",
+  "sticker": {
+    "line1": "BUY 1 GET 1",
+    "line2": "1+1 නොමිලේ!"
+  },
+  "bullets": [
+    "දවසේ හැම වේලාවකම",
+    "රසට රස, ක්‍රිස්පි",
+    "විනාඩි 5න් හදලා දෙනවා"
+  ],
+  "contact": {
+    "whatsapp": "076 19 35 808"
+  },
+  "hero": {
+    "src": "assets/cutouts/ads2-pilot/hero-hotdog.png",
+    "rotate": -17,
+    "height": "40%"
+  }
+}

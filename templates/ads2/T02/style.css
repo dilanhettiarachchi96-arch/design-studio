@@ -1,0 +1,186 @@
+/* ==========================================================================
+   T02 — hero-curve-blob (ads2 batch 2)
+   Cream field; a big colour arc rises from the bottom-left. Script-ish kicker
+   (italic serif), heavy two-line headline, italic tail word. Hero floats on the
+   arc with a soft shadow; a hand-drawn arrow + "up to 50%" points at it.
+   Free-delivery footer icon.
+   Full-bleed colour sits on a CHILD div (tokens.css sets #canvas background by id).
+   ========================================================================== */
+
+.t02 {
+  position: relative;
+  width: var(--canvas-w);
+  height: var(--canvas-h);
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+.t02 .arc {
+  position: absolute; left: -26%; bottom: -34%;
+  width: 128%; aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(72% 72% at 38% 30%,
+      color-mix(in srgb, var(--brand-primary) 80%, #fff 14%) 0%,
+      var(--brand-primary) 52%,
+      color-mix(in srgb, var(--brand-primary) 64%, #000 36%) 100%);
+  box-shadow: 0 -18px 60px rgba(12, 6, 3, 0.18);
+}
+.t02 .arc .dots {
+  position: absolute; inset: 0; border-radius: 50%; opacity: 0.15;
+  background-image: radial-gradient(rgba(255,255,255,0.9) 1.5px, transparent 1.6px);
+  background-size: calc(var(--canvas-w) * 0.03) calc(var(--canvas-w) * 0.03);
+  mask-image: radial-gradient(60% 60% at 40% 30%, #000 20%, transparent 72%);
+}
+
+/* --- lock + kicker -------------------------------------------------------- */
+.t02 .lock {
+  position: absolute; z-index: 6;
+  top: calc(var(--canvas-w) * 0.055); left: calc(var(--canvas-w) * 0.06);
+  display: flex; align-items: center; gap: calc(var(--canvas-w) * 0.017);
+}
+.t02 .lock .mark {
+  width: calc(var(--canvas-w) * 0.06); height: calc(var(--canvas-w) * 0.06);
+  border-radius: calc(var(--canvas-w) * 0.016); overflow: hidden; flex: none;
+  box-shadow: 0 6px 16px rgba(20, 10, 4, 0.18);
+}
+.t02 .lock .mark img { width: 100%; height: 100%; display: block; }
+.t02 .lock .site { font-family: var(--font-latin); font-weight: 800; font-size: calc(var(--canvas-w) * 0.028); color: var(--brand-primary); }
+
+.t02 .kicker {
+  position: absolute; z-index: 4;
+  left: calc(var(--canvas-w) * 0.06); top: calc(var(--canvas-h) * 0.115);
+  margin: 0;
+  font-family: "Lora"; font-style: italic; font-weight: 600;
+  font-size: calc(var(--canvas-w) * 0.038);
+  color: color-mix(in srgb, var(--brand-primary) 82%, #000 6%);
+}
+
+/* --- headline ------------------------------------------------------------- */
+.t02 h1 {
+  position: absolute; z-index: 4;
+  left: calc(var(--canvas-w) * 0.06); top: calc(var(--canvas-h) * 0.155);
+  margin: 0; max-width: calc(var(--canvas-w) * 0.68);
+  font-family: var(--font-heading); font-weight: 900;
+  font-size: var(--t02-head, calc(var(--canvas-w) * 0.108));
+  line-height: 1.08; letter-spacing: -0.01em;
+  color: var(--brand-text);
+}
+.t02 h1 .tail {
+  font-family: "Lora"; font-style: italic; font-weight: 600;
+  color: var(--brand-primary);
+  font-size: 0.72em; display: inline-block; margin-left: 0.18em;
+  transform: translateY(0.06em) rotate(-3deg);
+}
+
+/* --- offer arrow ----------------------------------------------------------- */
+.t02 .offer {
+  position: absolute; z-index: 5;
+  left: calc(var(--canvas-w) * 0.66); top: calc(var(--canvas-h) * 0.30);
+  transform: rotate(7deg);
+  font-family: var(--font-latin); font-weight: 900;
+  font-size: calc(var(--canvas-w) * 0.052);
+  color: var(--brand-accent);
+  text-shadow: 0 4px 0 rgba(20, 8, 4, 0.12);
+  line-height: 1.05; text-align: center;
+}
+.t02 .offer .up { font-size: 0.55em; display: block; font-weight: 800; letter-spacing: 0.06em; }
+.t02 .offer .arrow {
+  position: absolute; left: -8%; bottom: -78%;
+  width: calc(var(--canvas-w) * 0.16); height: calc(var(--canvas-w) * 0.16);
+  transform: rotate(14deg);
+}
+
+/* --- floating hero + shadow ------------------------------------------------ */
+.t02 .hero {
+  position: absolute; z-index: 3;
+  left: 50%; top: 57%;
+  transform: translate(-50%, -50%) rotate(var(--hero-rot, -6deg));
+  height: var(--t02-hero-h, calc(var(--canvas-h) * 0.40));
+  filter: drop-shadow(0 30px 26px rgba(20, 8, 4, 0.30));
+}
+.t02 .hero img { height: 100%; width: auto; display: block; }
+.t02 .hero-shadow {
+  position: absolute; z-index: 2;
+  left: 50%; top: calc(57% + var(--t02-hero-h, 40vh) * 0.42);
+  transform: translateX(-50%);
+  width: calc(var(--canvas-w) * 0.52); height: calc(var(--canvas-w) * 0.075);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(15, 6, 2, 0.42), transparent 70%);
+  filter: blur(6px);
+}
+
+/* --- footer ---------------------------------------------------------------- */
+.t02 .footer {
+  position: absolute; z-index: 6; left: 0; right: 0; bottom: 0;
+  height: calc(var(--canvas-h) * 0.085);
+  display: flex; align-items: center; justify-content: center;
+  gap: calc(var(--canvas-w) * 0.02);
+  background: rgba(15, 6, 2, 0.20);
+  color: #fff; font-family: var(--font-si); font-weight: 600;
+  font-size: calc(var(--canvas-w) * 0.021);
+}
+.t02 .footer svg { width: calc(var(--canvas-w) * 0.032); height: calc(var(--canvas-w) * 0.032); }
+
+/* --- size reflows ----------------------------------------------------------- */
+body[data-size="square"] .t02 h1 { font-size: calc(var(--canvas-w) * 0.096); }
+body[data-size="square"] .t02 .hero { top: 56%; height: calc(var(--canvas-h) * 0.38); }
+body[data-size="square"] .t02 .offer { top: calc(var(--canvas-h) * 0.28); }
+body[data-size="story"] .t02 .hero { top: 55%; height: calc(var(--canvas-h) * 0.34); }
+body[data-size="story"] .t02 .offer { top: calc(var(--canvas-h) * 0.27); }
+body[data-size="story"] .t02 .kicker { top: calc(var(--canvas-h) * 0.10); }
+body[data-size="story"] .t02 h1 { top: calc(var(--canvas-h) * 0.135); }
+
+/* ── review-v2 fixes (owner + Claude, 2026-12-09) ─────────────────────────── */
+/* Offer becomes a SOLID badge fully on the cream field; arrow sits inside the
+   badge, never over the digits. Hero moves down + grows to fill the bottom. */
+.t02 .offer {
+  left: auto; right: calc(var(--canvas-w) * 0.06);
+  top: calc(var(--canvas-h) * 0.082);
+  transform: rotate(3deg);
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--brand-secondary); color: #17110a;
+  padding: calc(var(--canvas-w) * 0.02) calc(var(--canvas-w) * 0.034) calc(var(--canvas-w) * 0.012);
+  border-radius: calc(var(--canvas-w) * 0.022);
+  box-shadow: 0 14px 28px rgba(20, 8, 4, 0.22), inset 0 0 0 calc(var(--canvas-w) * 0.005) rgba(255,255,255,0.55);
+  font-size: calc(var(--canvas-w) * 0.046);
+  text-shadow: none; text-align: center; line-height: 1.0;
+}
+.t02 .offer .up { font-size: 0.5em; display: block; font-weight: 900; letter-spacing: 0.04em; }
+.t02 .offer .arrow {
+  position: static; width: calc(var(--canvas-w) * 0.085); height: calc(var(--canvas-w) * 0.085);
+  margin-top: 0.18em; transform: rotate(58deg);
+}
+.t02 .hero { top: 61%; height: var(--t02-hero-h, calc(var(--canvas-h) * 0.45)); }
+.t02 .hero-shadow { top: 82.5%; width: calc(var(--canvas-w) * 0.56); }
+/* subtle glow behind the hero */
+.t02 .hero-glow {
+  position: absolute; z-index: 2; left: 50%; top: 59%;
+  transform: translate(-50%, -50%);
+  width: calc(var(--canvas-w) * 0.95); height: calc(var(--canvas-w) * 0.95);
+  background: radial-gradient(50% 50% at 50% 50%,
+    rgba(255, 251, 240, 0.65) 0%, rgba(255, 251, 240, 0.22) 38%, transparent 66%);
+  pointer-events: none;
+}
+/* floaters — stylized SVG (photo-derived floaters failed isolation: the fruit
+   and its backdrop are one connected component in the source cutouts) */
+.t02 .float { position: absolute; z-index: 6; pointer-events: none; }
+.t02 .float svg { width: 100%; height: 100%; display: block; }
+.t02 .float.f1 { right: 4.5%; top: 42%; width: calc(var(--canvas-w) * 0.13); height: calc(var(--canvas-w) * 0.13); transform: rotate(18deg); filter: drop-shadow(0 10px 14px rgba(20,10,4,0.28)); }
+.t02 .float.f2 { left: 2.5%; bottom: 11%; width: calc(var(--canvas-w) * 0.105); height: calc(var(--canvas-w) * 0.105); transform: rotate(-26deg); filter: blur(3.5px) saturate(0.95); opacity: 0.9; }
+.t02 .float.f3 { right: 9%; bottom: 21%; width: calc(var(--canvas-w) * 0.05); height: calc(var(--canvas-w) * 0.05); opacity: 0.95; }
+
+/* review-v2.1: badge/headline collision fix */
+.t02 h1 { max-width: calc(var(--canvas-w) * 0.60); }
+.t02 .offer { top: calc(var(--canvas-h) * 0.072); font-size: calc(var(--canvas-w) * 0.040);
+  padding: calc(var(--canvas-w) * 0.016) calc(var(--canvas-w) * 0.026) calc(var(--canvas-w) * 0.010); }
+
+/* review-v3: tail moves above the arc; badge arrow points at the hero */
+.t02 .tail.free {
+  display: block; position: absolute;
+  right: 6%; top: calc(var(--canvas-h) * 0.305);
+  font-family: "Lora"; font-style: italic; font-weight: 700;
+  color: var(--brand-primary);
+  font-size: calc(var(--canvas-w) * 0.082);
+  transform: rotate(-3deg);
+}
+.t02 .offer .arrow { transform: rotate(-15deg); }

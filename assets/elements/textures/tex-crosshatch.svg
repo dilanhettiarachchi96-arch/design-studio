@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><title>tex-crosshatch</title><defs><pattern id="p" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0l12 12M12 0L0 12" stroke="currentColor" stroke-width="1.4"/></pattern></defs><rect width="100" height="100" fill="url(#p)"/></svg>

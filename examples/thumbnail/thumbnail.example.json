@@ -1,0 +1,16 @@
+{
+  "title": {
+    "si": "ප්‍රතිශත ගැටලු තත්පර 10කින් විසඳන ක්‍රමය",
+    "en": "Solve percentage problems in 10 seconds"
+  },
+  "lang": "si",
+  "series": "O/L ගණිතය",
+  "episode": 12,
+  "subtitle": "විභාගයට එන ප්‍රශ්නවලින් 80%ක් මේ ක්‍රමයෙන්",
+  "badge": "නොමිලේ",
+  "cta": "පාඩම බලන්න",
+  "image": "../assets/frames/scene-20.jpg",
+  "imageFocal": [0.6, 0.5],
+  "subject": { "cutout": "../assets/frames/sweep-1.jpg" },
+  "variant": 1
+}

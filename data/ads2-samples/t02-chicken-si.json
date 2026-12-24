@@ -1,0 +1,22 @@
+{
+  "$comment": "T02 DEMO DATA — brand 'FOOD RED' is fictional; prices, hours, phone and claims are design placeholders, not real offers.",
+  "brand": "food-red",
+  "template": "T02",
+  "lang": "si",
+  "site": "FOOD RED",
+  "kicker": "හැමදාම නැවුම් — හැමදාම රසවත්",
+  "headline": "ක්‍රිස්පි චිකන් <tail>රසමයි!</tail>",
+  "offer": {
+    "upTo": "UP TO",
+    "pct": "50% OFF"
+  },
+  "hero": {
+    "src": "assets/cutouts/ads2-pilot/hero-chicken.png",
+    "rotate": -6,
+    "height": "38%"
+  },
+  "footer": "නොමිලේ බෙදාහැරීම · 076 19 35 808",
+  "contact": {
+    "whatsapp": "076 19 35 808"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "wedding-default",
+  "displayName": "Wedding Studio",
+  "shortName": "WS",
+  "tagline": "Weddings · Albums · Portraits",
+  "logo": "logo.svg",
+  "logoLight": "logo-light.svg",
+  "logoMode": "mark+text",
+  "colors": {
+    "primary": "#B08D57",
+    "secondary": "#C97B84",
+    "bg": "#FAF7F2",
+    "text": "#2E2A26",
+    "accent": "#6B7A5E",
+    "onPrimary": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": "Abhaya Libre",
+    "body": "Lexend",
+    "latin": "Inter",
+    "display": "Abhaya Libre",
+    "serif": "Lora"
+  },
+  "languages": ["si", "en"],
+  "contact": {
+    "whatsapp": "",
+    "website": "",
+    "facebook": ""
+  },
+  "style": {
+    "radius": 6,
+    "shadow": "soft",
+    "overlay": "vignette"
+  },
+  "$comment": "Albums and invitations: champagne gold, warm paper, restrained serif. Print-safe (gold is CMYK-friendly)."
+}

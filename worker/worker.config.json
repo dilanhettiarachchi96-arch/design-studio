@@ -1,0 +1,21 @@
+{
+  "$comment": "Share-image worker configuration. Secrets are NOT here — the store/storage credentials come from environment variables (see README.md). The disk floor is read from design/config.json so there is one number to change.",
+  "brand": "serendib-journal",
+  "store": {
+    "kind": "json",
+    "fixture": "work/articles.json",
+    "$kindHelp": "json = local fixture file (tests, rehearsals) · postgres = articles table via DATABASE_URL"
+  },
+  "storage": {
+    "kind": "local",
+    "localDir": "publish",
+    "bucket": "media",
+    "publicBaseUrl": "http://localhost:4321",
+    "$kindHelp": "local = copy into localDir (rehearsals) · supabase = SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY + SUPABASE_BUCKET"
+  },
+  "concurrency": 1,
+  "retries": 3,
+  "backoffMs": [2000, 8000, 20000],
+  "pollSeconds": 30,
+  "logCapMB": 5
+}

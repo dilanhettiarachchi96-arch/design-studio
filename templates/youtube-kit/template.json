@@ -1,0 +1,18 @@
+{
+  "id": "youtube-kit",
+  "name": "YouTube kit (motion specs)",
+  "description": "Intro, outro, lower-third, subscribe, end-screen and chapter-card specifications sharing the same brand kit and fonts as the still templates. Implemented against your vendored Remotion; no code or media is downloaded.",
+  "sizes": {
+    "hd": { "width": 1920, "height": 1080, "unit": "px" },
+    "subscribe": { "width": 600, "height": 220, "unit": "px" }
+  },
+  "defaultSize": "hd",
+  "variants": [
+    { "id": 1, "name": "brand-default", "note": "Spec-driven; see compositions.json for the six compositions." }
+  ],
+  "formats": ["png"],
+  "defaultFormat": "png",
+  "pixelDensity": 1,
+  "$note": "The templates/ directory has no template.html for this kit on purpose: these are motion specs, consumed by Remotion, not by the HTML renderer.",
+  "$specs": "templates/youtube-kit/compositions.json"
+}

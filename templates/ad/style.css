@@ -1,0 +1,151 @@
+/* ==========================================================================
+   ad — one template, three placements.
+
+   Priority in every placement: product photo, headline, price, CTA, contact.
+   Square and story stack these vertically; landscape splits them into two
+   columns. The price is the only element allowed to use the accent colour at
+   full strength, so the eye lands there after the headline.
+   ========================================================================== */
+
+.ad {
+  position: relative;
+  background: var(--brand-bg);
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+.ad .bg, .ad .bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ad .bg img { object-fit: cover; display: block; }
+.ad .bg, .ad .tint { grid-area: 1 / 1 / -1 / -1; }
+.ad .tint { position: absolute; inset: 0; opacity: var(--tint, 0.6); pointer-events: none; }
+.ad.no-bg .bg { display: none; }
+.ad.no-bg { background: linear-gradient(160deg,
+  color-mix(in srgb, var(--brand-primary) 92%, #fff) 0%, var(--brand-primary) 46%,
+  color-mix(in srgb, var(--brand-primary) 58%, #000) 100%); }
+
+.ad .top {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-5);
+  padding: var(--pad) var(--pad) 0;
+}
+.ad .brandlock { display: flex; align-items: center; gap: 12px; }
+.ad .brandlock .mark { width: var(--mark); height: var(--mark); border-radius: calc(var(--mark) * 0.24); overflow: hidden; flex: none; }
+.ad .brandlock .mark img { width: 100%; height: 100%; display: block; }
+.ad .brandlock .site { font-family: var(--font-latin); font-weight: 800; font-size: var(--site); color: #fff; }
+.ad .badge {
+  font-family: var(--font-latin); font-weight: 900; font-size: var(--badge);
+  background: var(--brand-accent); color: #fff;
+  padding: 0.4em 0.8em; border-radius: var(--r-pill); white-space: nowrap;
+}
+
+.ad .body {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: var(--cols); gap: var(--sp-6);
+  padding: 0 var(--pad); align-items: center; min-height: 0;
+}
+.ad .copy { display: flex; flex-direction: column; gap: var(--sp-4); min-height: 0; }
+.ad .eyebrow {
+  font-weight: 700; font-size: var(--eyebrow); color: var(--brand-secondary);
+  letter-spacing: 0.02em;
+}
+.ad .headline {
+  margin: 0; font-family: var(--font-heading); font-weight: 800;
+  font-size: var(--ad-headline); line-height: 1.03; letter-spacing: -0.025em;
+  color: #fff; text-wrap: balance; overflow-wrap: break-word;
+  text-shadow: 0 3px 0 rgba(6,8,12,0.18), 0 14px 40px rgba(6,8,12,0.45);
+}
+.ad .headline.si { font-weight: 700; line-height: 1.22; }
+.ad .headline.ta { font-weight: 700; line-height: 1.2; }
+.ad .headline mark { background: none; color: var(--brand-secondary); }
+.ad .sub { margin: 0; font-size: var(--sub); line-height: 1.4; color: rgba(255,255,255,0.88); max-width: 34ch; }
+.ad .sub.si { line-height: 1.55; }
+
+.ad .price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ad .price .was {
+  font-family: var(--font-latin); font-weight: 700; font-size: var(--price-s);
+  color: rgba(255,255,255,0.7); text-decoration: line-through; text-decoration-thickness: 3px;
+}
+.ad .price .now {
+  font-family: var(--font-latin); font-weight: 900; font-size: var(--price);
+  color: var(--brand-secondary); letter-spacing: -0.02em;
+}
+.ad .price .unit { font-size: var(--sub); color: rgba(255,255,255,0.8); }
+
+.ad .cta { align-self: flex-start; }
+.ad .cta .cta-text {
+  display: inline-block;
+  font-family: var(--font-latin); font-weight: 900; font-size: var(--cta);
+  background: var(--brand-primary); color: var(--on-primary);
+  padding: 0.55em 1.1em; border-radius: var(--r-pill);
+  box-shadow: 0 10px 26px rgba(6,8,12,0.32);
+}
+
+.ad .product { position: relative; align-self: center; justify-self: center; width: 100%; height: 100%; min-height: 0; }
+.ad .product img {
+  width: 100%; height: 100%; display: block;
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-strong);
+}
+.ad.no-product .body { grid-template-columns: 1fr; }
+
+.ad .foot {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-5);
+  padding: 0 var(--pad) var(--pad);
+}
+.ad .wa { display: flex; align-items: center; gap: 12px; }
+.ad .wa-icon { width: 40px; height: 40px; border-radius: 50%; background: #25D366; position: relative; flex: none; }
+.ad .wa-icon::after { content: ''; position: absolute; inset: 9px; background: #fff;
+  clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
+.ad .wa-text { display: flex; flex-direction: column; }
+.ad .wa-text .label {
+  font-family: var(--font-latin); font-weight: 700; font-size: calc(var(--sub) * 0.72);
+  letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.62);
+}
+.ad .wa-text .value { font-family: var(--font-heading); font-weight: 700; font-size: var(--wa); color: #fff; }
+.ad .url { font-family: var(--font-latin); font-weight: 700; font-size: var(--wa); color: rgba(255,255,255,0.86); }
+.ad .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: var(--stripe);
+  background: linear-gradient(90deg, var(--brand-secondary) 0 30%, var(--brand-accent) 30% 100%); }
+
+/* ==========================================================================
+   Placements
+   ========================================================================== */
+/* Square 1080² — copy on top, product filling the lower half. */
+body[data-size="square"] .ad { --pad: 64px; --mark: 64px; --site: 30px; --badge: 24px;
+  --ad-headline: 84px; --ad-headline-min: 38px; --eyebrow: 26px; --sub: 26px;
+  --price: 78px; --price-s: 34px; --cta: 32px; --wa: 34px; --stripe: 14px;
+  --cols: 1fr; }
+body[data-size="square"] .ad .body { grid-template-rows: auto minmax(280px, 1fr); }
+body[data-size="square"] .ad .product { height: 100%; }
+
+/* Story 1080×1920 — the tall canvas gives the product room to breathe. */
+body[data-size="story"] .ad { --pad: 84px; --mark: 72px; --site: 34px; --badge: 26px;
+  --ad-headline: 104px; --ad-headline-min: 46px; --eyebrow: 30px; --sub: 30px;
+  --price: 96px; --price-s: 38px; --cta: 38px; --wa: 38px; --stripe: 18px;
+  --cols: 1fr; }
+body[data-size="story"] .ad .body { grid-template-rows: minmax(420px, 1fr) auto; align-content: center; }
+body[data-size="story"] .ad .copy { order: 2; }
+body[data-size="story"] .ad .product { order: 1; }
+
+/* Landscape 1920×1080 — two columns: copy left, product right. */
+body[data-size="landscape"] .ad { --pad: 72px; --mark: 62px; --site: 28px; --badge: 22px;
+  --ad-headline: 88px; --ad-headline-min: 40px; --eyebrow: 24px; --sub: 25px;
+  --price: 76px; --price-s: 32px; --cta: 30px; --wa: 32px; --stripe: 14px;
+  --cols: 1.05fr 1fr; }
+body[data-size="landscape"] .ad .body { align-items: center; }
+body[data-size="landscape"] .ad .product img { border-radius: var(--r-xl); }
+
+/* Variant 2 — product leads, copy sits under it (good for catalogue shots). */
+.ad[data-variant="2"] .body { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+.ad[data-variant="2"] .copy { order: 2; }
+.ad[data-variant="2"] .product { order: 1; min-height: 46%; }
+/* Variant 3 — quiet text ad on a solid brand field: no photo at all. */
+.ad[data-variant="3"] .bg, .ad[data-variant="3"] .tint { display: none; }
+.ad[data-variant="3"] { background: var(--brand-primary); }
+.ad[data-variant="3"] .brandlock .site, .ad[data-variant="3"] .headline { color: var(--on-primary); }
+.ad[data-variant="3"] .cta .cta-text { background: var(--brand-secondary); color: var(--brand-text); }
+
+@media print {
+  .ad, .ad * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tute-cover</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="canvas" class="cover">
+  <div class="field" aria-hidden="true"></div>
+  <header class="band">
+    <div class="brandlock"><span class="mark"></span><span class="site"></span></div>
+    <div class="medium" id="medium" hidden></div>
+  </header>
+
+  <section class="middle">
+    <div class="gradeWrap">
+      <span class="grade" id="grade"></span>
+      <span class="gradeLabel" id="gradeLabel" hidden></span>
+    </div>
+    <div class="degree" id="degree" hidden></div>
+    <div class="unit" id="unit" hidden></div>
+    <h1 class="title" id="title" data-fit></h1>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="names" id="namesSection" hidden>
+    <div class="name" id="teacherWrap" hidden><span class="k" id="teacherLabel"></span><span class="v" id="teacher"></span></div>
+    <div class="name" id="instituteWrap" hidden><span class="k" id="instituteLabel"></span><span class="v" id="institute"></span></div>
+  </section>
+
+  <footer class="bandFoot">
+    <div class="site-line" id="siteLine" hidden></div>
+    <div class="qr" id="qrBox" hidden><img id="qr" alt="QR"></div>
+  </footer>
+  <div class="rule" aria-hidden="true"></div>
+</div>
+
+<div id="studio-error"></div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* ==========================================================================
+   Tutorial cover — A4 print cover for a tute / theory pack.
+
+   The colour comes from the subject so a shelf of covers reads as a set:
+   data.colour wins, then the brand's subject map, then the brand primary.
+   Everything else is deliberately quiet — a cover is a poster for one page.
+   ========================================================================== */
+(function () {
+  'use strict';
+  const pick = (f, lang) => (f == null ? '' : (typeof f === 'string' ? f
+    : (() => { for (const k of [lang, 'si', 'ta', 'en'].filter(Boolean)) { if (typeof f[k] === 'string' && f[k].trim()) return f[k]; } return ''; })()));
+
+  Studio.boot(async (ctx) => {
+    const { brand, data } = ctx;
+    const canvas = document.getElementById('canvas');
+    const lang = typeof data.lang === 'string' ? data.lang : null;
+    const l = (v) => pick(v, lang);
+
+    const T = {
+      si: { grade: 'ශ්‍රේණිය', unit: 'ඒකකය', teacher: 'ගුරු', institute: 'ආයතනය', medium: 'මාධ්‍යය' },
+      ta: { grade: 'தரம்', unit: 'அலகு', teacher: 'ஆசிரியர்', institute: 'நிலையம்', medium: 'மொழிவழி' },
+      en: { grade: 'Grade', unit: 'Unit', teacher: 'Teacher', institute: 'Institute', medium: 'Medium' },
+    }[data.uiLang || (typeof data.title === 'object' ? 'si' : 'en')] || {};
+
+    /* --- subject colour --------------------------------------------------- */
+    const subjectMap = { maths: '#0B5FFF', math: '#0B5FFF', english: '#C8103A', science: '#1F8A70',
+      ict: '#6D28D9', tamil: '#B4690E', sinhala: '#0F766E', web: '#0EA5E9' };
+    const theme = data.colour || data.color
+      || (data.subjectKey && subjectMap[String(data.subjectKey).toLowerCase()])
+      || brand.colors.primary;
+    canvas.style.setProperty('--cover', theme);
+    canvas.style.setProperty('--on-cover', '#ffffff');
+
+    document.querySelector('.brandlock .site').innerHTML = Studio.markScript(data.site || brand.displayName);
+    document.querySelector('.brandlock .mark').innerHTML = `<img src="/brands/${brand.id}/${brand.logo}" alt="">`;
+
+    const medium = document.getElementById('medium');
+    const mediumText = l(data.medium);
+    if (mediumText) { medium.textContent = mediumText; medium.hidden = false; } else medium.remove();
+
+    /* --- grade as the cover's loudest element ----------------------------- */
+    const gradeEl = document.getElementById('grade');
+    const gradeText = l(data.grade) || (data.gradeNumber != null ? String(data.gradeNumber) : '');
+    if (gradeText) {
+      gradeEl.textContent = gradeText;
+      const label = document.getElementById('gradeLabel');
+      label.textContent = l(data.gradeLabel) || T.grade || 'Grade';
+      label.hidden = false;
+      // The numeral is deliberately a fixed size (52pt): it is one or two digits
+      // and a print cover should not scale its most graphic element with content.
+    } else {
+      document.querySelector('.gradeWrap')?.remove();
+    }
+
+    const degree = document.getElementById('degree');
+    const degreeText = l(data.degree) || l(data.mediumLevel);
+    if (degreeText) { degree.innerHTML = Studio.markScript(degreeText); degree.hidden = false; } else degree.remove();
+
+    const unit = document.getElementById('unit');
+    const unitText = l(data.unit);
+    if (unitText) {
+      unit.innerHTML = Studio.markScript(`${l(data.unitLabel) || T.unit || 'Unit'} · ${unitText}`);
+      unit.classList.add(Studio.scriptOf(unitText));
+      unit.hidden = false;
+    } else unit.remove();
+
+    const title = document.getElementById('title');
+    const titleText = l(data.title) || l(data.subject) || 'Tutorial';
+    title.innerHTML = /<[a-z][^>]*>/i.test(titleText) ? titleText : Studio.markScript(titleText);
+    title.classList.add(Studio.scriptOf(titleText));
+
+    /* --- chips: term, year, part ------------------------------------------ */
+    const chips = document.getElementById('chips');
+    for (const [value, label] of [[l(data.term), 'term'], [l(data.year) || data.year, 'year'], [l(data.part), 'part']]) {
+      if (!value) continue;
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.innerHTML = Studio.markScript(String(value));
+      chip.classList.add(Studio.scriptOf(String(value)));
+      chips.appendChild(chip);
+    }
+    if (!chips.children.length) chips.remove();
+
+    /* --- names ------------------------------------------------------------ */
+    const set = (wrapId, labelId, value, labelText) => {
+      if (!value) { document.getElementById(wrapId)?.remove(); return; }
+      document.getElementById(labelId).textContent = labelText;
+      const v = document.getElementById(wrapId).querySelector('.v');
+      v.innerHTML = Studio.markScript(value);
+      v.classList.add(Studio.scriptOf(value));
+      document.getElementById(wrapId).hidden = false;
+      document.getElementById('namesSection').hidden = false;
+    };
+    set('teacherWrap', 'teacherLabel', l(data.teacher), l(data.teacherLabel) || T.teacher || 'Teacher');
+    set('instituteWrap', 'instituteLabel', l(data.institute), l(data.instituteLabel) || T.institute || 'Institute');
+    if (!document.querySelector('#namesSection .name')) document.getElementById('namesSection').remove();
+
+    const siteLine = document.getElementById('siteLine');
+    const siteText = data.website || brand.contact?.website || '';
+    if (siteText) { siteLine.textContent = siteText; siteLine.hidden = false; } else siteLine.remove();
+
+    if (data.qr) {
+      const img = document.getElementById('qr');
+      img.src = typeof data.qr === 'string' ? data.qr : (data.qr.image || '');
+      if (img.src) document.getElementById('qrBox').hidden = false;
+      else document.getElementById('qrBox').remove();
+    } else document.getElementById('qrBox')?.remove();
+
+    /* --- fit the title into the middle band ------------------------------- */
+    const middle = document.querySelector('.middle');
+    const cs = getComputedStyle(document.body);
+    const max = parseFloat(cs.getPropertyValue('--cover-title')) || 60;
+    const min = parseFloat(cs.getPropertyValue('--cover-title-min')) || 26;
+    const titleLang = Studio.scriptOf(titleText);
+    const lineHeight = titleLang === 'si' ? 1.2 : titleLang === 'ta' ? 1.18 : 1.04;
+    const siblings = [...middle.children].filter((el) => el !== title)
+      .reduce((sum, el) => sum + el.getBoundingClientRect().height, 0);
+    const box = Math.max(40, Math.floor(middle.clientHeight - siblings - 40));
+    title.dataset.fitHeight = String(box);
+    const fitted = Studio.autofit(title, { max, min, lineHeight });
+    if (fitted <= min + 0.5 && title.scrollHeight > box + 1) title.classList.add('clamp-4');
+    title.dataset.fittedSize = String(Math.round(fitted));
+  });
+})();
+</script>
+</body>
+</html>

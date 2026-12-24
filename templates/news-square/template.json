@@ -1,0 +1,19 @@
+{
+  "id": "news-square",
+  "name": "News card — square post (1080×1080)",
+  "description": "Instagram / Facebook feed square built for Sinhala, Tamil and English headlines. Room for a standfirst, five layouts, bulk-friendly.",
+  "sizes": {
+    "square": { "width": 1080, "height": 1080, "unit": "px" }
+  },
+  "defaultSize": "square",
+  "variants": [
+    { "id": 1, "name": "photo-hero", "note": "Full-bleed photo, headline anchored bottom-left." },
+    { "id": 2, "name": "split-panel", "note": "Text block on paper with the photo as a band underneath." },
+    { "id": 3, "name": "news-band", "note": "Light masthead, photo, solid brand headline band." },
+    { "id": 4, "name": "magazine-cover", "note": "Centred stack over a vignetted photo." },
+    { "id": 5, "name": "duotone-impact", "note": "Brand-tinted monochrome, oversized headline." }
+  ],
+  "formats": ["png", "jpg"],
+  "defaultFormat": "png",
+  "pixelDensity": 2
+}

@@ -1,0 +1,19 @@
+{
+  "id": "news-og",
+  "name": "News card — link preview (1200×630)",
+  "description": "Share card for Open Graph / Twitter / Facebook previews. Sinhala, Tamil and English titles fit automatically; five layouts; solid-safe for bulk generation from a news CMS.",
+  "sizes": {
+    "og": { "width": 1200, "height": 630, "unit": "px" }
+  },
+  "defaultSize": "og",
+  "variants": [
+    { "id": 1, "name": "photo-hero", "note": "Full-bleed photo, headline anchored bottom-left." },
+    { "id": 2, "name": "split-panel", "note": "Text on paper with a brand rule, hard-edged photo panel." },
+    { "id": 3, "name": "news-band", "note": "Light masthead band, photo, solid brand headline band." },
+    { "id": 4, "name": "magazine-cover", "note": "Centred stack over a vignetted photo." },
+    { "id": 5, "name": "duotone-impact", "note": "Brand-tinted monochrome with an oversized headline." }
+  ],
+  "formats": ["png", "jpg"],
+  "defaultFormat": "png",
+  "pixelDensity": 2
+}

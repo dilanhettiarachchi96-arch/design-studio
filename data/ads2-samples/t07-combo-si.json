@@ -1,0 +1,27 @@
+{
+  "$comment": "T07 DEMO DATA — brand 'FOOD RED' is fictional; prices, hours, phone and claims are design placeholders, not real offers.",
+  "brand": "food-red",
+  "template": "T07",
+  "lang": "si",
+  "site": "FOOD RED",
+  "headline": [
+    "WEEKEND",
+    "COMBO"
+  ],
+  "subline": "සති අන්තයට බර්ගර් + ෆ්‍රයි + යුෂ!",
+  "star": {
+    "beforeLabel": "පෙර මිල",
+    "before": "රු. 1,690",
+    "now": "රු. 1,290",
+    "cap": "WEEKEND COMBO"
+  },
+  "hero": {
+    "src": "assets/cutouts/ads2-pilot/hero-burger.png",
+    "rotate": -3,
+    "height": "40%"
+  },
+  "contact": {
+    "whatsapp": "076 19 35 808",
+    "hours": "සති අන්තයේ 10AM – 11PM"
+  }
+}

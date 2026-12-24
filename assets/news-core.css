@@ -1,0 +1,327 @@
+/* ==========================================================================
+   News card design system — shared by news-og / news-square / news-story.
+
+   Five layouts (body[data-variant]) across three aspect ratios
+   (body[data-size="og"|"square"|"story"]). Everything is driven by brand tokens
+   from tokens.css, so the same five layouts work for any site's brand kit.
+
+   Rules that keep this from looking like a template:
+     * one hero element per card — the headline; everything else is small
+     * a real type scale, not one size fits all: 74/86/92px heads, 15–20px meta
+     * generous safe margins (56–72px) so nothing hugs an edge
+     * the logo lockup gets its own reserved zone, never overlapped by text
+     * category chips are solid brand colour, not outlines
+   ========================================================================== */
+
+.news {
+  position: relative;
+  display: block;
+  color: #fff;
+  background: var(--brand-text);
+}
+
+/* --- layers ---------------------------------------------------------------- */
+.news .photo-layer { position: absolute; inset: 0; overflow: hidden; }
+.news .photo-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.news .overlay { position: absolute; inset: 0; opacity: var(--ov-alpha, 1); transition: none; }
+.news .content {
+  position: absolute; inset: 0;
+  padding: var(--safe);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--sp-5);
+}
+
+/* --- brand lockup --------------------------------------------------------- */
+.news .brandlock { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.news .brandlock .mark { width: var(--mark); height: var(--mark); flex: none; border-radius: calc(var(--mark) * 0.24); overflow: hidden; }
+.news .brandlock .mark img, .news .brandlock .mark svg { width: 100%; height: 100%; display: block; }
+.news .brandlock .site {
+  font-family: var(--font-latin);
+  font-weight: 700;
+  font-size: var(--site);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.news .brandlock .site .tagline {
+  display: block;
+  font-weight: 500;
+  font-size: calc(var(--site) * 0.62);
+  opacity: 0.72;
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+.news.lockup .brandlock .mark { width: auto; height: var(--mark); border-radius: 0; }
+.news.lockup .brandlock .mark img { width: auto; }
+
+/* --- header row: lockup + category chip ----------------------------------- */
+.news .topbar {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: var(--sp-6);
+}
+.news .chip {
+  flex: none;
+  background: var(--brand-primary);
+  color: var(--on-primary);
+  font-family: var(--font-latin);
+  font-weight: 700;
+  font-size: var(--chip);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.5em 0.85em;
+  border-radius: var(--r-pill);
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(10, 14, 22, 0.22);
+}
+
+/* --- headline stack ------------------------------------------------------- */
+.news .stack { align-self: end; display: flex; flex-direction: column; gap: var(--sp-4); min-height: 0; }
+.news .kicker {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--kicker);
+  color: var(--brand-secondary);
+  letter-spacing: 0.01em;
+}
+.news .headline {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--h1);
+  letter-spacing: -0.015em;
+  color: #fff;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+.news .headline.si { font-weight: 700; line-height: 1.30; }
+.news .headline.ta { font-weight: 700; line-height: 1.28; }
+.news .headline mark { background: none; color: var(--brand-secondary); }
+.news .excerpt {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--lead);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 42ch;
+}
+.news .excerpt.si { line-height: 1.55; }
+
+/* --- footer --------------------------------------------------------------- */
+.news .metabar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-5);
+  font-family: var(--font-latin); font-weight: 600; font-size: var(--meta);
+  color: rgba(255, 255, 255, 0.82);
+}
+.news .metabar .date { display: inline-flex; align-items: center; gap: 10px; }
+.news .metabar .date::before {
+  content: ''; width: 28px; height: 3px; border-radius: 2px; background: var(--brand-secondary);
+}
+.news .metabar .credit { opacity: 0.66; font-weight: 500; }
+.news .accentbar { position: absolute; left: 0; bottom: 0; height: 10px; width: 100%; background: var(--brand-primary); }
+
+/* ==========================================================================
+   Size scales — one row per output size, set by studio.js applyCanvas()
+   ========================================================================== */
+body[data-size="og"] { --safe: 56px; --mark: 46px; --site: 22px; --chip: 15px;
+  --h1: 68px; --h1-min: 34px; --kicker: 20px; --lead: 21px; --meta: 15.5px; }
+body[data-size="square"] { --safe: 64px; --mark: 54px; --site: 25px; --chip: 16px;
+  --h1: 82px; --h1-min: 38px; --kicker: 23px; --lead: 24px; --meta: 17px; }
+body[data-size="story"] { --safe: 72px; --mark: 60px; --site: 28px; --chip: 17px;
+  --h1: 88px; --h1-min: 42px; --kicker: 26px; --lead: 27px; --meta: 18px; }
+
+/* ==========================================================================
+   Variant 1 — photo hero: full-bleed photo, headline anchored to the bottom
+   ========================================================================== */
+.news[data-variant="1"] .overlay { background: var(--ov-bottom); }
+.news[data-variant="1"] .content { grid-template-rows: auto 1fr auto; }
+.news[data-variant="1"] .stack { padding-bottom: var(--sp-3); }
+body[data-size="story"][data-variant="1"] .stack { padding-bottom: var(--sp-6); }
+
+/* ==========================================================================
+   Variant 2 — split panel: text on paper, photo in a hard-edged panel
+   ========================================================================== */
+.news[data-variant="2"] { color: var(--ink); }
+.news[data-variant="2"] .photo-layer { left: auto; width: 46%; }
+.news[data-variant="2"] .overlay { display: none; }
+.news[data-variant="2"] .content { padding: var(--safe); background: var(--paper); }
+.news[data-variant="2"] .content::before {
+  content: ''; position: absolute; top: var(--safe); bottom: var(--safe); left: calc(var(--safe) * 0.5);
+  width: 8px; background: var(--brand-primary); border-radius: 4px;
+}
+.news[data-variant="2"] .topbar { padding-left: calc(var(--sp-4) + 8px); }
+.news[data-variant="2"] .stack { padding-left: calc(var(--sp-4) + 8px); padding-right: 52%; }
+.news[data-variant="2"] .headline { color: var(--ink); }
+.news[data-variant="2"] .kicker { color: var(--brand-primary); }
+.news[data-variant="2"] .metabar { color: color-mix(in srgb, var(--ink) 72%, transparent); }
+.news[data-variant="2"] .excerpt { color: color-mix(in srgb, var(--ink) 74%, transparent); }
+.news[data-size="square"][data-variant="2"] .photo-layer { left: 0; top: auto; width: 100%; height: 46%; }
+.news[data-size="square"][data-variant="2"] .stack { padding-right: 0; }
+body[data-size="square"][data-variant="2"] .content { grid-template-rows: auto 1fr auto; }
+body[data-size="square"][data-variant="2"] .stack { padding-bottom: calc(46% + var(--sp-4)); }
+
+/* ==========================================================================
+   Variant 3 — news band: white masthead band, photo, solid colour headline band
+   ========================================================================== */
+.news[data-variant="3"] { background: var(--brand-primary); }
+.news[data-variant="3"] .photo-layer { top: 0; bottom: 0; }
+.news[data-variant="3"] .overlay { background: linear-gradient(180deg, rgba(6,8,12,0.34), rgba(6,8,12,0.06)); }
+/* Rows: masthead band, flexible photo strip, headline band, meta row inside it. */
+.news[data-variant="3"] .content { padding: 0; gap: 0; grid-template-rows: auto 1fr auto auto; }
+.news[data-variant="3"] .topbar {
+  grid-row: 1;
+  background: var(--paper); color: var(--ink);
+  padding: calc(var(--safe) * 0.45) var(--safe);
+  align-items: center;
+}
+.news[data-variant="3"] .stack {
+  grid-row: 3;
+  align-self: end;
+  background: var(--brand-primary); color: var(--on-primary);
+  padding: var(--sp-6) var(--safe) calc(var(--sp-4));
+  gap: var(--sp-3);
+}
+.news[data-variant="3"] .metabar {
+  grid-row: 4;
+  padding: var(--sp-3) var(--safe) calc(var(--safe) * 0.45);
+  background: var(--brand-primary); color: color-mix(in srgb, var(--on-primary) 82%, transparent);
+}
+.news[data-variant="3"] .headline { color: var(--on-primary); }
+.news[data-variant="3"] .excerpt { color: color-mix(in srgb, var(--on-primary) 84%, transparent); }
+.news[data-variant="3"] .kicker { color: color-mix(in srgb, var(--on-primary) 88%, #000 0%); opacity: 0.9; }
+.news[data-variant="3"] .accentbar { display: none; }
+.news[data-variant="3"] .brandlock .site { color: var(--ink); }
+
+/* ==========================================================================
+   Variant 4 — magazine cover: centred stack over a vignetted photo
+   ========================================================================== */
+.news[data-variant="4"] .overlay { background: var(--ov-dark), var(--ov-vignette); }
+.news[data-variant="4"] .content { grid-template-rows: auto 1fr auto; justify-items: center; text-align: center; }
+.news[data-variant="4"] .topbar { width: 100%; justify-content: center; }
+.news[data-variant="4"] .stack { align-items: center; gap: var(--sp-5); }
+.news[data-variant="4"] .headline { text-align: center; }
+.news[data-variant="4"] .stack::after {
+  content: ''; width: 74px; height: 4px; border-radius: 2px; background: var(--brand-secondary);
+}
+.news[data-variant="4"] .excerpt { text-align: center; }
+.news[data-variant="4"] .metabar { width: 100%; justify-content: center; }
+.news[data-variant="4"] .metabar .credit { display: none; }
+.news[data-variant="4"] .chip { background: var(--brand-secondary); color: var(--brand-text); }
+
+/* ==========================================================================
+   Variant 5 — duotone impact: brand-tinted photo, oversized condensed headline
+   ========================================================================== */
+.news[data-variant="5"] { background: var(--brand-primary); }
+.news[data-variant="5"] .photo-layer img { filter: grayscale(1) contrast(1.08); }
+.news[data-variant="5"] .photo-layer::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--brand-primary);
+  mix-blend-mode: color;              /* brand-tinted monochrome */
+}
+.news[data-variant="5"] .overlay {
+  background: linear-gradient(200deg, rgba(6,8,12,0.30) 0%, rgba(6,8,12,0.70) 58%, rgba(6,8,12,0.90) 100%);
+}
+.news[data-variant="5"] .stack { padding-bottom: var(--sp-4); }
+.news[data-variant="5"] .headline {
+  font-family: var(--font-display, var(--font-heading));
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  max-width: 17ch;
+}
+.news[data-variant="5"] .kicker {
+  display: inline-block;
+  background: var(--brand-secondary);
+  color: var(--brand-text);
+  font-weight: 800;
+  padding: 0.25em 0.6em;
+  border-radius: var(--r-xs);
+  align-self: flex-start;
+}
+.news[data-variant="5"] .chip { background: transparent; border: 2px solid rgba(255,255,255,0.5); }
+.news[data-variant="5"] .accentbar { background: var(--brand-secondary); height: 14px; }
+
+/* Story cards get extra air in the middle third (often covered by UI chrome) */
+body[data-size="story"] .news .stack, body[data-size="story"] .news .content { row-gap: var(--sp-6); }
+body[data-size="story"][data-variant="4"] .stack { gap: var(--sp-7); }
+
+/* Print safety: never let a photo overlay print as solid black. */
+@media print {
+  .news .overlay { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* ==========================================================================
+   No-photo fallbacks — three typographic cards, picked deterministically from
+   the article id (see src/news.ts → fallbackStyleFor). These exist so a news
+   site with a missing or unfetchable image still publishes a designed card
+   instead of a broken image or an accidental template look.
+
+   They replace the photo layer only: the variant still decides where the
+   headline, chip and meta sit, so all five layouts keep working.
+   ========================================================================== */
+
+/* Style 1 — field & rule: solid brand field, a wide secondary rule, offset mark. */
+.news.no-photo[data-fallback="1"] { background: var(--brand-primary); color: var(--on-primary); }
+.news.no-photo[data-fallback="1"] .photo-layer {
+  background:
+    radial-gradient(120% 90% at 88% -10%, color-mix(in srgb, var(--brand-primary) 55%, #fff) 0%, transparent 58%),
+    linear-gradient(180deg, color-mix(in srgb, var(--brand-primary) 92%, #000) 0%,
+                    var(--brand-primary) 46%, color-mix(in srgb, var(--brand-primary) 74%, #000) 100%);
+}
+.news.no-photo[data-fallback="1"] .photo-layer::after {
+  content: ''; position: absolute; left: var(--safe); right: 45%; top: 38%;
+  height: 12px; border-radius: 6px; background: var(--brand-secondary);
+}
+.news.no-photo[data-fallback="1"] .overlay { display: none; }
+.news.no-photo[data-fallback="1"] .headline,
+.news.no-photo[data-fallback="1"] .excerpt,
+.news.no-photo[data-fallback="1"] .metabar { color: var(--on-primary); }
+.news.no-photo[data-fallback="1"] .kicker { color: color-mix(in srgb, var(--on-primary) 88%, transparent); }
+.news.no-photo[data-fallback="1"] .chip { background: var(--brand-secondary); color: var(--brand-text); }
+
+/* Style 2 — diagonal: two-tone field, headline on the light half. */
+.news.no-photo[data-fallback="2"] { background: var(--paper); color: var(--ink); }
+.news.no-photo[data-fallback="2"] .photo-layer {
+  background: var(--brand-primary);
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 0 62%);
+}
+.news.no-photo[data-fallback="2"] .photo-layer::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(115deg, rgba(255,255,255,0.07) 0 22px, rgba(255,255,255,0) 22px 44px);
+}
+.news.no-photo[data-fallback="2"] .overlay { display: none; }
+.news.no-photo[data-fallback="2"] .headline { color: var(--ink); }
+.news.no-photo[data-fallback="2"] .kicker { color: var(--brand-accent); }
+.news.no-photo[data-fallback="2"] .excerpt { color: color-mix(in srgb, var(--ink) 74%, transparent); }
+.news.no-photo[data-fallback="2"] .metabar { color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.news.no-photo[data-fallback="2"] .brandlock .site { color: var(--on-primary); }
+
+/* Style 3 — grid: technical field, accent bar beside the headline. */
+.news.no-photo[data-fallback="3"] { background: var(--brand-bg); color: var(--brand-text); }
+.news.no-photo[data-fallback="3"] .photo-layer {
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--brand-primary) 10%, transparent), transparent 70%),
+    linear-gradient(var(--brand-bg), var(--brand-bg));
+}
+.news.no-photo[data-fallback="3"] .photo-layer::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--brand-primary) 26%, transparent) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, color-mix(in srgb, var(--brand-primary) 26%, transparent) 1.5px, transparent 1.5px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(120% 90% at 80% 0%, #000 0%, transparent 72%);
+}
+.news.no-photo[data-fallback="3"] .overlay { display: none; }
+.news.no-photo[data-fallback="3"] .stack { border-left: 10px solid var(--brand-secondary); padding-left: var(--sp-5); }
+.news.no-photo[data-fallback="3"] .headline { color: var(--brand-text); }
+.news.no-photo[data-fallback="3"] .kicker { color: var(--brand-primary); }
+.news.no-photo[data-fallback="3"] .excerpt { color: color-mix(in srgb, var(--brand-text) 74%, transparent); }
+.news.no-photo[data-fallback="3"] .metabar { color: color-mix(in srgb, var(--brand-text) 62%, transparent); }
+.news.no-photo[data-fallback="3"] .brandlock .site { color: var(--brand-text); }
+
+/* A fallback card has no photo, so its chip must not assume a dark backdrop. */
+.news.no-photo .brandlock .mark { box-shadow: 0 4px 14px rgba(6,8,12,0.18); }

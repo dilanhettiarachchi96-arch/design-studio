@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>T06 — bigtype hotdog diagonal</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="canvas" class="t06">
+
+  <div class="field" aria-hidden="true"><div class="slash"></div></div>
+
+
+  <span class="float f1" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" opacity="0.85"><path d="M28 92C20 74 36 62 28 44C22 30 32 20 28 8"/><path d="M50 92C42 74 58 62 50 44C44 30 54 20 50 8"/><path d="M72 92C64 74 80 62 72 44C66 30 76 20 72 8"/></g></svg>
+  </span>
+
+  <span class="float f2" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><path d="M50 6C54 34 66 46 94 50 66 54 54 66 50 94 46 66 34 54 6 50 34 46 46 34 50 6z" fill="#FFE08A"/></svg>
+  </span>
+
+  <span class="float f3" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g><ellipse cx="22" cy="30" rx="9" ry="5.5" transform="rotate(18 22 30)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="52" cy="22" rx="9" ry="5.5" transform="rotate(-12 52 22)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="76" cy="38" rx="9" ry="5.5" transform="rotate(24 76 38)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="34" cy="62" rx="9" ry="5.5" transform="rotate(-20 34 62)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="64" cy="68" rx="9" ry="5.5" transform="rotate(10 64 68)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="46" cy="44" rx="9" ry="5.5" transform="rotate(-4 46 44)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/></g></svg>
+  </span>
+
+  <div class="lock">
+    <span class="mark"></span>
+    <span class="site"></span>
+  </div>
+
+  <div class="big" id="big">
+    <span class="l1" id="word1"></span><span class="l2" id="word2"></span>
+  </div>
+  <p class="subsi" id="subsi" hidden></p>
+
+  <div class="hero" id="heroWrap"><img id="hero" alt=""></div>
+
+  <div class="sticker" id="sticker" hidden>
+    <span class="a" id="stA"></span>
+    <span class="b" id="stB"></span>
+  </div>
+
+  <ul class="bullets" id="bullets"></ul>
+
+
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-shadow" aria-hidden="true"></div>
+
+  <div class="contact">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 18h72a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H50L30 90l2-26H14a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z" fill="currentColor"/><circle cx="34" cy="41" r="5" fill="#C81E1E"/><circle cx="50" cy="41" r="5" fill="#C81E1E"/><circle cx="66" cy="41" r="5" fill="#C81E1E"/></svg>
+    <span id="contactText"></span>
+  </div>
+
+</div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* T06 — data contract:
+   words [line1, line2] (default HOT / DOG) · subline · sticker{line1, line2} ·
+   bullets[] · contact{whatsapp} · hero{src, rotate, height} · site.           */
+(function () {
+  'use strict';
+  const pick = (v) => (v == null ? '' : (typeof v === 'string' ? v : ''));
+
+  Studio.boot(async (ctx) => {
+    const { brand, data, size } = ctx;
+
+    document.querySelector('.lock .mark').innerHTML =
+      `<img src="/brands/${brand.id}/${brand.logoLight || brand.logo}" alt="">`;
+    document.querySelector('.lock .site').textContent = pick(data.site) || brand.displayName || brand.id;
+
+    const words = Array.isArray(data.words) ? data.words.map(String) : null;
+    const w1 = document.getElementById('word1'), w2 = document.getElementById('word2');
+    w1.textContent = words ? words[0] : 'HOT';
+    w2.textContent = words && words[1] ? words[1] : 'DOG';
+    /* shrink the pair to the safe width */
+    const cap = size.width * 0.88;
+    const k = Math.min(1, cap / Math.max(w1.scrollWidth, w2.scrollWidth));
+    if (k < 1) {
+      w1.style.fontSize = `${parseFloat(getComputedStyle(w1).fontSize) * k}px`;
+      w2.style.fontSize = `${parseFloat(getComputedStyle(w2).fontSize) * k}px`;
+    }
+
+    const subsi = document.getElementById('subsi');
+    if (data.subline) { subsi.textContent = pick(data.subline); subsi.hidden = false; }
+
+    const hero = data.hero || {};
+    document.getElementById('hero').src = hero.src || '';
+    hero.rotate != null && document.getElementById('canvas').style.setProperty('--hero-rot', `${hero.rotate}deg`);
+    hero.height && document.getElementById('canvas').style.setProperty('--t06-hero-h', String(hero.height));
+
+    const st = data.sticker || {};
+    if (st.line1 || st.line2) {
+      document.getElementById('stA').textContent = pick(st.line2 ? st.line1 : '');
+      document.getElementById('stB').textContent = pick(st.line2 ? st.line2 : st.line1);
+      document.getElementById('sticker').hidden = false;
+    } else document.getElementById('sticker').remove();
+
+    const bullets = document.getElementById('bullets');
+    const bl = Array.isArray(data.bullets) ? data.bullets.slice(0, 4).map(String) : [];
+    if (bl.length) bullets.innerHTML = bl.map((b) => `<li>${b}</li>`).join('');
+    else bullets.remove();
+
+    const contact = document.getElementById('contactText');
+    contact.textContent = pick(data.contact && data.contact.whatsapp)
+      || pick(brand.contact && brand.contact.whatsapp) || '';
+  });
+})();
+</script>
+</body>
+</html>

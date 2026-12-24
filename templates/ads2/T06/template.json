@@ -1,0 +1,17 @@
+{
+  "id": "T06",
+  "name": "T06 — Bigtype hotdog diagonal",
+  "description": "Huge stacked word clipped by the hero (hero crosses the letters), diagonal hero angle, buy-X-get-Y circle sticker, bullet copy left, contact row with chat icon. Ads2 batch 2.",
+  "sizes": {
+    "portrait": { "width": 1080, "height": 1350, "unit": "px" },
+    "square": { "width": 1080, "height": 1080, "unit": "px" },
+    "story": { "width": 1080, "height": 1920, "unit": "px" }
+  },
+  "defaultSize": "portrait",
+  "variants": [
+    { "id": 1, "name": "bigtype-diagonal", "note": "Type-led: stacked giant word, hero crosses letters." }
+  ],
+  "formats": ["png", "jpg"],
+  "defaultFormat": "png",
+  "pixelDensity": 2
+}

@@ -1,0 +1,198 @@
+/* ==========================================================================
+   class-poster — A4 / A3 / social poster for a class or tuition group.
+
+   Print discipline: a fixed mm-based masthead and footer, generous margins
+   (14mm on A4), body copy at print sizes (9–12pt), and a colour bar that bleeds
+   to the trim edge. The same file renders A3 by scaling type up ~41% and social
+   1080×1350 by switching to a heavier, higher-contrast composition.
+   ========================================================================== */
+
+.poster {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  font-family: var(--font-body);
+}
+
+/* --- masthead ------------------------------------------------------------- */
+.poster .head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-5);
+  padding: var(--pp) var(--pp) calc(var(--pp) * 0.5);
+}
+.poster .brandlock { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.poster .brandlock .mark { width: var(--mark); height: var(--mark); flex: none; border-radius: calc(var(--mark) * 0.24); overflow: hidden; }
+.poster .brandlock .mark img { width: 100%; height: 100%; display: block; }
+.poster .brandlock .names { display: flex; flex-direction: column; min-width: 0; }
+.poster .brandlock .site { font-family: var(--font-latin); font-weight: 800; font-size: var(--site); letter-spacing: -0.01em; }
+.poster .brandlock .tagline { font-size: var(--tag); color: color-mix(in srgb, var(--ink) 62%, transparent); margin-top: 2px; }
+.poster .term {
+  flex: none;
+  font-family: var(--font-latin); font-weight: 800; font-size: var(--term);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--brand-primary);
+  border: 2px solid color-mix(in srgb, var(--brand-primary) 40%, transparent);
+  border-radius: var(--r-pill);
+  padding: 0.4em 0.9em;
+  white-space: nowrap;
+}
+
+/* --- hero: photo band + title -------------------------------------------- */
+.poster .hero { display: grid; gap: var(--sp-5); padding: 0 var(--pp); min-height: 0; }
+.poster.has-photo .hero { grid-template-columns: var(--hero-cols); }
+.poster .hero-photo {
+  position: relative; overflow: hidden; border-radius: var(--r-lg);
+  min-height: 100%;
+  box-shadow: var(--sh-medium);
+}
+.poster .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.poster .hero-photo::after {
+  /* scrim strength comes from the readability pass */
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(6,8,12,0.9), rgba(6,8,12,0.25) 60%, rgba(6,8,12,0.05));
+  opacity: var(--scrim, 0.5);
+}
+.poster .hero-body { align-self: center; display: flex; flex-direction: column; gap: var(--sp-4); min-height: 0; }
+.poster .kicker {
+  font-weight: 700; font-size: var(--kicker); letter-spacing: 0.02em;
+  color: var(--brand-primary);
+}
+.poster .title {
+  margin: 0; font-family: var(--font-heading); font-weight: 800;
+  font-size: var(--poster-title); line-height: 1.04; letter-spacing: -0.02em;
+  color: var(--ink); text-wrap: balance; overflow-wrap: break-word;
+}
+.poster .title.si { font-weight: 700; line-height: 1.24; }
+.poster .title.ta { font-weight: 700; line-height: 1.22; }
+.poster .meta {
+  font-size: var(--meta); font-weight: 600;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+/* --- schedule ------------------------------------------------------------- */
+.poster .schedule { padding: var(--sp-6) var(--pp) 0; }
+.poster .section-title {
+  margin: 0 0 var(--sp-3); font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--section); color: var(--ink);
+}
+.poster .section-title.si { line-height: 1.3; }
+.poster .slots { width: 100%; border-collapse: collapse; }
+.poster .slots th, .poster .slots td {
+  text-align: start; padding: calc(var(--sp-3) * 0.9) var(--sp-3);
+  font-size: var(--table); border-bottom: 1px solid var(--hairline);
+}
+.poster .slots th {
+  font-family: var(--font-latin); font-weight: 700; font-size: calc(var(--table) * 0.86);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 58%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--brand-primary) 45%, transparent);
+}
+.poster .slots td:first-child { font-weight: 700; }
+.poster .slots tr:nth-child(even) td { background: color-mix(in srgb, var(--brand-primary) 4%, transparent); }
+
+/* --- facts row ------------------------------------------------------------ */
+.poster .facts { display: flex; flex-wrap: wrap; gap: var(--sp-4); padding: var(--sp-6) var(--pp) 0; }
+.poster .fact {
+  flex: 1 1 28%;
+  background: color-mix(in srgb, var(--brand-primary) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 22%, transparent);
+  border-radius: var(--r-md);
+  padding: var(--sp-4) var(--sp-5);
+  display: flex; flex-direction: column; gap: 4px;
+  min-width: 0;
+}
+.poster .fact .label {
+  font-family: var(--font-latin); font-weight: 700; font-size: calc(var(--table) * 0.82);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 58%, transparent);
+}
+.poster .fact .value { font-family: var(--font-heading); font-weight: 800; font-size: var(--fact); color: var(--brand-primary); overflow-wrap: break-word; }
+.poster .fact .value.si { line-height: 1.3; }
+
+/* --- bullets -------------------------------------------------------------- */
+.poster .points { padding: var(--sp-6) var(--pp) 0; }
+.poster .points ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); }
+.poster .points li { position: relative; padding-left: 1.5em; font-size: var(--table); line-height: 1.5; }
+.poster .points li.si { line-height: 1.65; }
+.poster .points li::before {
+  content: ''; position: absolute; left: 0; top: 0.55em;
+  width: 0.62em; height: 0.62em; border-radius: 50%;
+  background: var(--brand-secondary);
+}
+
+/* --- footer --------------------------------------------------------------- */
+.poster .foot {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-5);
+  padding: calc(var(--pp) * 0.7) var(--pp) calc(var(--pp) * 0.5);
+}
+.poster .contact { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.poster .wa { display: flex; align-items: center; gap: 12px; }
+.poster .wa-icon {
+  width: 34px; height: 34px; flex: none; border-radius: 50%;
+  background: #25D366; position: relative;
+}
+.poster .wa-icon::after {
+  content: ''; position: absolute; inset: 8px;
+  background: #fff;
+  clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%);
+}
+.poster .wa-text { display: flex; flex-direction: column; }
+.poster .wa-text .label {
+  font-family: var(--font-latin); font-weight: 700; font-size: calc(var(--table) * 0.78);
+  letter-spacing: 0.09em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.poster .wa-text .value { font-family: var(--font-heading); font-weight: 800; font-size: var(--wa); color: var(--ink); }
+.poster .site-line { font-size: var(--table); color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.poster .note { font-size: var(--table); color: color-mix(in srgb, var(--ink) 68%, transparent); max-width: 46ch; }
+.poster .qr { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none; }
+.poster .qr img { width: var(--qr); height: var(--qr); display: block; }
+.poster .qr .qr-cap { font-size: calc(var(--table) * 0.8); color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.poster .stripe {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--stripe);
+  background: linear-gradient(90deg, var(--brand-primary) 0 62%, var(--brand-secondary) 62% 100%);
+}
+
+/* ==========================================================================
+   Size groups
+   ========================================================================== */
+body[data-unit="mm"] .poster { --pp: 14mm; --mark: 15mm; --site: 20pt; --tag: 9.5pt; --term: 11pt;
+  --poster-title: 46pt; --poster-title-min: 22pt; --kicker: 12pt; --meta: 11pt; --section: 15pt;
+  --table: 11pt; --fact: 20pt; --wa: 20pt; --qr: 26mm; --stripe: 6mm; --hero-cols: 42% 1fr; }
+body[data-size="a3"] .poster { --pp: 18mm; --mark: 20mm; --site: 28pt; --tag: 13pt; --term: 15pt;
+  --poster-title: 64pt; --poster-title-min: 30pt; --kicker: 17pt; --meta: 15pt; --section: 21pt;
+  --table: 15pt; --fact: 28pt; --wa: 28pt; --qr: 36mm; --stripe: 8mm; --hero-cols: 44% 1fr; }
+
+/* Social 1080×1350: no print margins, heavier contrast, photo band on top.
+   The type scale is deliberately smaller than the print scale — a phone screen
+   holds far less than A4, and an over-stuffed square reads as noise. */
+body[data-unit="px"] .poster { --pp: 56px; --mark: 60px; --site: 30px; --tag: 18px; --term: 20px;
+  --poster-title: 68px; --poster-title-min: 34px; --kicker: 22px; --meta: 20px; --section: 26px;
+  --table: 21px; --fact: 34px; --wa: 34px; --qr: 148px; --stripe: 16px; --hero-cols: 1fr; }
+body[data-unit="px"] .poster .hero { grid-template-rows: minmax(236px, 1fr) auto; row-gap: var(--sp-4); }
+body[data-unit="px"] .poster .hero-photo { min-height: 236px; }
+body[data-unit="px"] .poster .title { letter-spacing: -0.03em; }
+body[data-unit="px"] .poster .facts { gap: var(--sp-3); padding-top: var(--sp-4); }
+body[data-unit="px"] .poster .fact { padding: var(--sp-3) var(--sp-4); }
+body[data-unit="px"] .poster .facts .fact { flex: 1 1 45%; }
+body[data-unit="px"] .poster .schedule { padding-top: var(--sp-4); }
+body[data-unit="px"] .poster .points { padding-top: var(--sp-4); }
+/* A feed post should be scannable: five bullets is the practical ceiling. */
+body[data-unit="px"] .poster .points li:nth-child(n+5) { display: none; }
+body[data-unit="px"] .poster .stripe { background: linear-gradient(90deg, var(--brand-primary) 0 70%, var(--brand-secondary) 70% 100%); }
+
+/* Portrait A4: a photo band above the text reads better than a side column, and
+   the text block keeps its own space rather than floating over the photo. */
+body[data-size="a4"] .poster.has-photo .hero {
+  grid-template-columns: 1fr;
+  grid-template-rows: 44% 1fr;
+  row-gap: var(--sp-4);
+}
+body[data-size="a4"] .poster.has-photo .hero-photo { grid-row: 1; min-height: 0; }
+body[data-size="a4"] .poster.has-photo .hero-body { grid-row: 2; align-self: start; }
+
+/* Print: exact colours, no page margin, no rounding surprises. */
+@media print {
+  .poster, .poster * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .poster .hero-photo, .poster .fact { box-shadow: none; }
+}

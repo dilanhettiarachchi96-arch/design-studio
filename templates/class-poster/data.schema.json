@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Class poster data",
+  "type": "object",
+  "required": ["title"],
+  "additionalProperties": true,
+  "properties": {
+    "title": { "description": "Poster headline, e.g. \"2027 O/L ගණිත පන්ති\".", "oneOf": [{ "type": "string" }, { "type": "object" }] },
+    "lang": { "enum": ["si", "en", "ta"] },
+    "uiLang": { "enum": ["si", "en", "ta"], "description": "Language of the built-in labels (Day, Fee, WhatsApp…). Defaults to the title's script." },
+    "kicker": { "type": "string", "description": "Small line above the title, e.g. \"නව පන්ති ආරම්භය\"." },
+    "subject": { "type": "string", "description": "Subject, shown in the meta line." },
+    "grade": { "type": "string", "description": "Grade / level, shown in the meta line." },
+    "teacher": { "type": "string" },
+    "teacherLabel": { "type": "string" },
+    "term": { "type": "string", "description": "Term badge in the masthead, e.g. \"2027 1st Term\"." },
+    "tagline": { "type": "string", "description": "Overrides the brand tagline under the logo." },
+    "site": { "type": "string", "description": "Overrides the brand name." },
+    "photo": { "type": "string", "description": "Hero photo path or URL." },
+    "photoFocal": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+    "schedule": {
+      "type": "array",
+      "description": "One row per class slot; an empty array removes the whole section.",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "day": { "type": "string" },
+          "time": { "type": "string" },
+          "place": { "type": "string" }
+        }
+      }
+    },
+    "scheduleTitle": { "type": "string" },
+    "dayLabel": { "type": "string" },
+    "timeLabel": { "type": "string" },
+    "placeLabel": { "type": "string" },
+    "fee": { "type": "string", "description": "Free-text fee, e.g. \"මසකට රු. 2,500\"." },
+    "feeAmount": { "type": "number" },
+    "feeCurrency": { "type": "string" },
+    "feeLabel": { "type": "string" },
+    "start": { "type": "string", "description": "Free-text start date/description." },
+    "startDate": { "type": "string" },
+    "startLabel": { "type": "string" },
+    "medium": { "type": "string", "description": "Sinhala / English / Tamil medium." },
+    "mediumLabel": { "type": "string" },
+    "points": { "type": "array", "items": { "type": "string" }, "description": "Short bullet list (max 5 reads best)." },
+    "whatsapp": { "type": "string", "description": "Overrides the brand WhatsApp number." },
+    "website": { "type": "string" },
+    "note": { "type": "string", "description": "Small print under the contact block." },
+    "qr": {
+      "description": "QR block: a ready image path, or {\"text\": \"https://wa.me/9476…\"} to generate one.",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object", "additionalProperties": true,
+          "properties": { "text": { "type": "string" }, "image": { "type": "string" }, "size": { "type": "number" } }
+        }
+      ]
+    },
+    "qrLabel": { "type": "string", "description": "Caption under the QR code." },
+    "contactLabel": { "type": "string" },
+    "variant": { "type": "integer", "minimum": 1, "maximum": 1 }
+  }
+}

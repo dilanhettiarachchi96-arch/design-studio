@@ -1,0 +1,18 @@
+{
+  "$comment": "Sample data for the motion kit. Each entry is one composition's content; brand colours, fonts and logos are resolved from the brand kit at render time.",
+  "channel": "CoderLanka",
+  "schedule": "every Friday",
+  "compositions": {
+    "lower-third": [
+      { "name": "නිමේෂා පෙරේරා", "role": "Senior developer", "start": 12.5, "duration": 6 },
+      { "name": "Kasun Silva", "role": "Guest — AI research", "start": 96.2, "duration": 6 }
+    ],
+    "outro": { "nextTitle": "Next: build a REST API in 20 minutes", "handle": "@coderlanka" },
+    "chapter-card": [
+      { "chapterNumber": "01", "chapterTitle": "පටිගත කිරීම ආරම්භ", "chapterIndex": 1, "chapterCount": 5 },
+      { "chapterNumber": "02", "chapterTitle": "Setting up the project", "chapterIndex": 2, "chapterCount": 5 },
+      { "chapterNumber": "03", "chapterTitle": "Routing and controllers", "chapterIndex": 3, "chapterCount": 5 }
+    ],
+    "end-screen": { "nextVideoId": "", "bestVideoId": "", "cta": "Subscribe for a new episode every Friday" }
+  }
+}

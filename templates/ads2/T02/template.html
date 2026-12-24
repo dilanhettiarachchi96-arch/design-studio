@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>T02 — hero curve blob</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="canvas" class="t02">
+
+  <div class="arc" aria-hidden="true"><div class="dots"></div></div>
+
+
+  <span class="float f1" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" opacity="0.85"><path d="M28 92C20 74 36 62 28 44C22 30 32 20 28 8"/><path d="M50 92C42 74 58 62 50 44C44 30 54 20 50 8"/><path d="M72 92C64 74 80 62 72 44C66 30 76 20 72 8"/></g></svg>
+  </span>
+
+  <span class="float f2" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" opacity="0.85"><path d="M28 92C20 74 36 62 28 44C22 30 32 20 28 8"/><path d="M50 92C42 74 58 62 50 44C44 30 54 20 50 8"/><path d="M72 92C64 74 80 62 72 44C66 30 76 20 72 8"/></g></svg>
+  </span>
+
+  <span class="float f3" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><path d="M50 6C54 34 66 46 94 50 66 54 54 66 50 94 46 66 34 54 6 50 34 46 46 34 50 6z" fill="#FFB703"/></svg>
+  </span>
+
+  <div class="lock">
+    <span class="mark"></span>
+    <span class="site"></span>
+  </div>
+
+  <p class="kicker" id="kicker" hidden></p>
+  <h1 id="headline"></h1>
+
+  <div class="offer" id="offer" hidden>
+    <span class="up" id="offerUp"></span>
+    <span id="offerPct"></span>
+    <svg class="arrow" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M88 12C58 16 36 34 28 68" fill="none" stroke="currentColor" stroke-width="9"
+            stroke-linecap="round"/>
+      <path d="M12 52l16 30 18-24z" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <div class="hero-shadow" aria-hidden="true"></div>
+  <div class="hero" id="heroWrap"><img id="hero" alt=""></div>
+
+
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="footer">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 30h44v40H6zM50 40h22l16 16v14H50z" fill="currentColor"/><circle cx="24" cy="76" r="8" fill="currentColor"/><circle cx="72" cy="76" r="8" fill="currentColor"/><circle cx="24" cy="76" r="3" fill="#3a0f0f"/><circle cx="72" cy="76" r="3" fill="#3a0f0f"/></svg>
+    <span id="footerText"></span>
+  </div>
+
+</div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* T02 — data contract:
+   kicker · headline (supports <tail>italic part</tail>) · offer{upTo, pct} ·
+   hero{src, rotate, height} · footer · site · contact.                        */
+(function () {
+  'use strict';
+  const pick = (v) => (v == null ? '' : (typeof v === 'string' ? v : ''));
+
+  Studio.boot(async (ctx) => {
+    const { brand, data, size } = ctx;
+
+    document.querySelector('.lock .mark').innerHTML =
+      `<img src="/brands/${brand.id}/${brand.logoLight || brand.logo}" alt="">`;
+    document.querySelector('.lock .site').textContent = pick(data.site) || brand.displayName || brand.id;
+
+    const kicker = document.getElementById('kicker');
+    const kickText = pick(data.kicker);
+    if (kickText) { kicker.textContent = kickText; kicker.hidden = false; }
+
+    const h1 = document.getElementById('headline');
+    const raw = pick(data.headline) || brand.tagline || brand.displayName || brand.id;
+    const safe = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    h1.innerHTML = safe
+      .replace(/&lt;tail&gt;(.*?)&lt;\/tail&gt;/g, '<span class="tail">$1</span>')
+      .replace(/\n/g, '<br>');
+    const lang = ctx.scriptOf(h1.textContent);
+    if (lang !== 'en') h1.style.fontFamily = lang === 'ta' ? 'var(--font-ta)' : 'var(--font-si)';
+    const tail = h1.querySelector('.tail');
+    if (tail) { tail.classList.add('free'); document.getElementById('canvas').appendChild(tail); }
+
+    const boxW = Math.floor(size.width * 0.60);
+    h1.dataset.fitWidth = String(boxW);
+    h1.style.maxWidth = `${boxW}px`;
+
+    const offer = data.offer || {};
+    if (offer.pct || offer.text) {
+      document.getElementById('offerUp').textContent = pick(offer.upTo || offer.label) || 'UP TO';
+      document.getElementById('offerPct').textContent = pick(offer.pct || offer.text);
+      document.getElementById('offer').hidden = false;
+    } else document.getElementById('offer').remove();
+
+    const hero = data.hero || {};
+    document.getElementById('hero').src = hero.src || '';
+    hero.rotate != null && ctx.brand && document.getElementById('canvas').style.setProperty('--hero-rot', `${hero.rotate}deg`);
+    hero.height && document.getElementById('canvas').style.setProperty('--t02-hero-h', String(hero.height));
+
+    const foot = document.getElementById('footerText');
+    foot.textContent = pick(data.footer)
+      || (pick(data.contact && data.contact.whatsapp) ? `නොමිලේ බෙදාහැරීම · ${data.contact.whatsapp}` : 'නොමිලේ බෙදාහැරීම');
+  });
+})();
+</script>
+</body>
+</html>

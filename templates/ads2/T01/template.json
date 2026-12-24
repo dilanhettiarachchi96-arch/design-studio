@@ -1,0 +1,17 @@
+{
+  "id": "T01",
+  "name": "T01 — Hero text-behind diagonal",
+  "description": "Dark colour top / cream bottom diagonal split; two-line giant type behind the hero cutout (hero overlaps the lower part of the type); small-caps tagline above; price sticker bottom-right; CTA pill + website bottom. Ads2 pilot template.",
+  "sizes": {
+    "portrait": { "width": 1080, "height": 1350, "unit": "px" },
+    "square": { "width": 1080, "height": 1080, "unit": "px" },
+    "story": { "width": 1080, "height": 1920, "unit": "px" }
+  },
+  "defaultSize": "portrait",
+  "variants": [
+    { "id": 1, "name": "diagonal-split", "note": "Dark top / cream bottom diagonal; text-behind hero." }
+  ],
+  "formats": ["png", "jpg"],
+  "defaultFormat": "png",
+  "pixelDensity": 2
+}

@@ -1,0 +1,36 @@
+{
+  "id": "elms",
+  "displayName": "ELMS",
+  "shortName": "ELMS",
+  "tagline": "Maths · English · Web Development",
+  "logo": "logo.svg",
+  "logoLight": "logo-light.svg",
+  "logoMode": "mark+text",
+  "colors": {
+    "primary": "#0B5FFF",
+    "secondary": "#FFB800",
+    "bg": "#FFFFFF",
+    "text": "#111111",
+    "accent": "#E63946",
+    "onPrimary": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": "Noto Sans Sinhala",
+    "body": "Noto Sans Sinhala",
+    "latin": "Inter",
+    "display": "Archivo Black",
+    "mono": "JetBrains Mono"
+  },
+  "languages": ["si", "en"],
+  "contact": {
+    "whatsapp": "076 19 35 808",
+    "website": "",
+    "facebook": ""
+  },
+  "style": {
+    "radius": 16,
+    "shadow": "soft",
+    "overlay": "dark-gradient"
+  },
+  "$comment": "Placeholder logo. Replace logo.svg / logo-light.svg with the real ELMS lockup (set logoMode to \"lockup\" for a full wordmark file)."
+}

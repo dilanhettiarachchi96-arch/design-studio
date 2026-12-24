@@ -1,0 +1,21 @@
+{
+  "id": "wedding-album",
+  "name": "Wedding album (print spreads)",
+  "description": "Multi-page print album: cover, dedication, auto-laid photo spreads (single / pair / trio / quad / collage) and a closing page. Photos are face-cropped for their slot at the target DPI before composition. Outputs a print-ready PDF plus per-page JPG previews.",
+  "sizes": {
+    "a4-landscape": { "width": 297, "height": 210, "unit": "mm", "print": "A4 landscape" },
+    "a4-portrait": { "width": 210, "height": 297, "unit": "mm", "print": "A4 portrait" },
+    "square30": { "width": 300, "height": 300, "unit": "mm", "print": "30×30 cm" },
+    "square20": { "width": 200, "height": 200, "unit": "mm", "print": "20×20 cm" },
+    "us-letter": { "width": 279.4, "height": 215.9, "unit": "mm", "print": "US Letter landscape" }
+  },
+  "defaultSize": "a4-landscape",
+  "prints": true,
+  "variants": [
+    { "id": 1, "name": "classic", "note": "Wide margins, quiet captions, one line of type per page." }
+  ],
+  "formats": ["pdf", "jpg"],
+  "defaultFormat": "pdf",
+  "pixelDensity": 2,
+  "$command": "Build with: studio album --brand wedding-default --photos ~/Pictures/wedding [--bleed 3] [--dpi 300]"
+}

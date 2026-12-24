@@ -1,0 +1,17 @@
+{
+  "title": {
+    "si": "ශ්‍රී ලංකාවේ අධ්‍යාපන ක්‍රමයේ නව ප්‍රතිසංස්කරණය ගැන රජයේ විශේෂ නිවේදනයක් නිකුත් කෙරේ",
+    "en": "Government issues a special notice on the new education reforms in Sri Lanka",
+    "ta": "இலங்கையின் கல்விச் சீர்திருத்தம் குறித்து அரசு சிறப்பு அறிவிப்பு"
+  },
+  "lang": "si",
+  "category": "අධ්‍යාපනය",
+  "kicker": "අද ප්‍රධාන පුවත",
+  "excerpt": "පාසල් විෂය මාලාව, ගුරු පුහුණුව සහ විභාග ක්‍රමය පිළිබඳ නව යෝජනා ලබන සතියේ ජාතික අධ්‍යාපන අධිකාරියට ඉදිරිපත් කිරීමට නියමිතය.",
+  "date": "2026-11-24",
+  "image": "../assets/news-sample-bright.jpg",
+  "imageFocal": [0.5, 0.42],
+  "credit": "Studio sample",
+  "url": "https://example.lk/news/education-reforms",
+  "variant": 1
+}

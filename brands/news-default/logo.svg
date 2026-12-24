@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Your Brand News">
+  <rect width="128" height="128" rx="24" fill="#0E1116"/>
+  <path d="M36 30h14l28 43V30h14v68H78L50 55v43H36z" fill="#FFFFFF"/>
+  <rect x="24" y="104" width="80" height="9" rx="4.5" fill="#C8103A"/>
+</svg>

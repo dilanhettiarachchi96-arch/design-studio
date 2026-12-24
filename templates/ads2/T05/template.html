@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>T05 — giant word vertical</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="canvas" class="t05">
+
+  <div class="col" aria-hidden="true"><div class="dots"></div></div>
+  <p class="word" id="word">JUICE</p>
+
+  <div class="hero" id="heroWrap"><img id="hero" alt=""></div>
+
+  <div class="content">
+    <p class="kicker" id="kicker" hidden></p>
+    <h1 id="headline"></h1>
+    <p class="sub" id="sub" hidden></p>
+    <ul class="menu" id="menu"></ul>
+    <div class="footrow">
+      <span class="cta" id="ctaWrap" hidden>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 10L70 50 30 90h16l40-40L46 10z" fill="currentColor"/></svg>
+        <span id="cta"></span>
+      </span>
+      <span class="web" id="web" hidden></span>
+    </div>
+  </div>
+
+  <div class="lock">
+    <span class="mark"></span>
+    <span class="site"></span>
+  </div>
+
+  <span class="float slice-a" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFA53B"/><circle cx="50" cy="50" r="40" fill="#FFB95E"/><g stroke="#FFF3E0" stroke-width="5"><path d="M50 12v76M12 50h76M22 22l56 56M78 22L22 78"/></g><circle cx="50" cy="50" r="40" fill="none" stroke="#F08A1D" stroke-width="6"/></svg>
+  </span>
+  <span class="float slice-b" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFA53B"/><circle cx="50" cy="50" r="40" fill="#FFC178"/><g stroke="#FFF3E0" stroke-width="5"><path d="M50 12v76M12 50h76M22 22l56 56M78 22L22 78"/></g></svg>
+  </span>
+  <span class="float spark" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><path d="M50 6C54 34 66 46 94 50 66 54 54 66 50 94 46 66 34 54 6 50 34 46 46 34 50 6z" fill="#FFB703"/></svg>
+  </span>
+
+</div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* T05 — data contract:
+   word (vertical giant, default JUICE) · kicker · headline (string; <em>…</em>
+   renders as the accent span) · subline · items[{name, price}] ·
+   cta · contact{web,whatsapp} · hero{src, rotate, top, height} · site.      */
+(function () {
+  'use strict';
+  const pick = (v) => (v == null ? '' : (typeof v === 'string' ? v : ''));
+
+  Studio.boot(async (ctx) => {
+    const { brand, data, size } = ctx;
+    const canvas = document.getElementById('canvas');
+    const W = size.width;
+
+    /* vertical word — fonts are already loaded when boot() calls this */
+    const word = pick(data.word) || 'JUICE';
+    const wordEl = document.getElementById('word');
+    wordEl.textContent = word;
+    const want = size.height * 0.78;
+    const have = wordEl.scrollWidth || wordEl.getBoundingClientRect().height;
+    if (have > 0) {
+      const k = Math.min(1, want / have);
+      if (k < 1) wordEl.style.fontSize = `${parseFloat(getComputedStyle(wordEl).fontSize) * k}px`;
+    }
+
+    /* lock */
+    document.querySelector('.lock .mark').innerHTML =
+      `<img src="/brands/${brand.id}/${brand.logoLight || brand.logo}" alt="">`;
+    document.querySelector('.lock .site').textContent = pick(data.site) || brand.displayName || brand.id;
+
+    /* kicker + headline (<em> = accent colour) */
+    const kicker = document.getElementById('kicker');
+    if (data.kicker) { kicker.textContent = pick(data.kicker); kicker.hidden = false; }
+
+    const h1 = document.getElementById('headline');
+    const raw = pick(data.headline) || brand.displayName || brand.id;
+    /* escape everything first, then re-open exactly one controlled token */
+    const safe = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    h1.innerHTML = safe
+      .replace(/&lt;em&gt;(.*?)&lt;\/em&gt;/g, '<span class="accent">$1</span>')
+      .replace(/\n/g, '<br>');
+    const lang = ctx.scriptOf(h1.textContent);
+    if (lang !== 'en') h1.style.fontFamily = lang === 'ta' ? 'var(--font-ta)' : 'var(--font-si)';
+    /* keep the headline inside the right column */
+    const boxW = Math.floor(W * 0.52);
+    h1.dataset.fitWidth = String(boxW);
+    h1.style.maxWidth = `${boxW}px`;
+
+    const sub = document.getElementById('sub');
+    if (data.subline) { sub.textContent = pick(data.subline); sub.hidden = false; }
+
+    /* menu list */
+    const menu = document.getElementById('menu');
+    const items = Array.isArray(data.items) ? data.items : [];
+    if (items.length) {
+      menu.innerHTML = items.map((it) => {
+        const nm = pick(it && it.name), pr = pick(it && it.price);
+        return `<li><span class="nm">${nm}</span><span class="lead"></span><span class="pr">${pr}</span></li>`;
+      }).join('');
+    } else menu.remove();
+
+    /* cta + contact */
+    const ctaWrap = document.getElementById('ctaWrap');
+    const ctaText = pick(data.cta);
+    if (ctaText) { document.getElementById('cta').textContent = ctaText; ctaWrap.hidden = false; }
+    const web = document.getElementById('web');
+    const webText = pick(data.contact && data.contact.whatsapp) || pick(data.contact && data.contact.web)
+      || pick(brand.contact && brand.contact.whatsapp);
+    if (webText) { web.textContent = webText; web.hidden = false; }
+
+    /* hero */
+    const hero = data.hero || {};
+    document.getElementById('hero').src = hero.src || '';
+    hero.rotate != null && canvas.style.setProperty('--hero-rot', `${hero.rotate}deg`);
+    hero.top && canvas.style.setProperty('--t05-hero-top', String(hero.top));
+    hero.left && canvas.style.setProperty('--t05-hero-left', String(hero.left));
+    hero.height && canvas.style.setProperty('--t05-hero-h', String(hero.height));
+  });
+})();
+</script>
+</body>
+</html>

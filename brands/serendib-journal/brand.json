@@ -1,0 +1,29 @@
+{
+  "id": "serendib-journal",
+  "displayName": "Serendib Journal",
+  "shortName": "SJ",
+  "tagline": "Independent reporting · since 1998",
+  "logo": "logo.svg",
+  "logoLight": "logo-light.svg",
+  "logoMode": "mark+text",
+  "colors": {
+    "primary": "#8C1D2C",
+    "secondary": "#D9A227",
+    "bg": "#FBF9F5",
+    "text": "#1A1A1A",
+    "accent": "#14494F",
+    "onPrimary": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": "Lora",
+    "body": "Inter",
+    "latin": "Inter",
+    "display": "Lora",
+    "serif": "Lora",
+    "mono": "JetBrains Mono"
+  },
+  "languages": ["si", "en", "ta"],
+  "contact": { "whatsapp": "", "website": "https://serendibjournal.lk", "facebook": "" },
+  "style": { "radius": 8, "shadow": "soft", "overlay": "dark-gradient" },
+  "$comment": "Editorial kit: warm paper, deep crimson, serif headlines (Lora covers Latin; Sinhala and Tamil fall back to the bundled Noto faces)."
+}

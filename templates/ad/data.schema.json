@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Ad data",
+  "type": "object",
+  "required": ["headline"],
+  "additionalProperties": true,
+  "properties": {
+    "headline": { "description": "Main promise. Plain string or per-language object.", "oneOf": [{ "type": "string" }, { "type": "object" }] },
+    "title": { "oneOf": [{ "type": "string" }, { "type": "object" }], "description": "Alias for headline." },
+    "lang": { "enum": ["si", "en", "ta"] },
+    "eyebrow": { "type": "string", "description": "Small line above the headline, e.g. \"නව පාඨමාලාව\"." },
+    "sub": { "type": "string", "description": "One supporting sentence." },
+    "badge": { "type": "string", "maxLength": 16, "description": "Corner pill, e.g. \"-40%\" / \"නොමිලේ\"." },
+    "price": { "type": "string", "description": "Free-text price, e.g. \"රු. 4,500\"." },
+    "priceAmount": { "type": "number" },
+    "currency": { "type": "string" },
+    "priceWas": { "oneOf": [{ "type": "string" }, { "type": "number" }], "description": "Old price, struck through." },
+    "priceUnit": { "type": "string", "description": "e.g. \"/ මසකට\"." },
+    "cta": { "type": "string", "maxLength": 28 },
+    "product": { "type": "string", "description": "Product photo path or URL." },
+    "productFocal": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+    "productFit": { "enum": ["cover", "contain"] },
+    "background": { "type": "string", "description": "Optional background photo behind the copy." },
+    "backgroundFocal": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+    "whatsapp": { "type": "string" },
+    "website": { "type": "string" },
+    "contactLabel": { "type": "string" },
+    "site": { "type": "string" },
+    "variant": { "type": "integer", "minimum": 1, "maximum": 3 }
+  }
+}

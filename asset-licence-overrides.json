@@ -1,0 +1,131 @@
+{
+  "$comment": "Licence rules for ASSETS_MANIFEST.json — DESIGN studio. safe=true requires evidence cited (registers: LICENSES.md; verified rows only; external evidence: local licence-evidence log 2026-12-12). Unknown/unverifiable stays false. Run AFTER proof-only moves so paths are final.",
+  "include_roots": [
+    "assets/fonts",
+    "assets/elements",
+    "assets/icons",
+    "assets/textures",
+    "assets/models",
+    "assets/generated",
+    "assets/cutouts",
+    "vendor/realesrgan",
+    "work/ph1-testset/inputs",
+    "_proof-only"
+  ],
+  "exclude_globs": [
+    "**/.DS_Store",
+    "**/.mimosa/**",
+    "**/*.md",
+    "**/*.txt",
+    "**/*.json",
+    "**/*.css",
+    "**/*.html",
+    "**/MOVES-LOG.csv"
+  ],
+  "rules": [
+    {
+      "glob": "assets/fonts/**/*.ttf",
+      "source": "google/fonts (ofl/*) — see LICENSES.md font tables",
+      "licence": "OFL-1.1",
+      "safe": true,
+      "attribution": "retain licence text; no selling fonts alone; no Reserved Font Names in modified versions",
+      "evidence": "OFL text files present in assets/fonts (fredoka-OFL.txt, inter-OFL.txt, …) — verified on disk 2026-12-12; LICENSES.md §Fonts"
+    },
+    {
+      "glob": "assets/fonts/**/*.otf",
+      "source": "google/fonts (ofl/*) — see LICENSES.md font tables",
+      "licence": "OFL-1.1",
+      "safe": true,
+      "attribution": "retain licence text",
+      "evidence": "OFL text files present in assets/fonts — verified on disk 2026-12-12"
+    },
+    {
+      "glob": "assets/elements/**",
+      "source": "generated in-house — scripts/make-elements.ts (deterministic)",
+      "licence": "CC0 (own work)",
+      "safe": true,
+      "attribution": "",
+      "evidence": "self_attested — generated in-house; author = this studio (LICENSES.md §Icons/elements)"
+    },
+    {
+      "glob": "assets/icons/**",
+      "flag": "external icon set — provenance unrecorded; verify before client use"
+    },
+    {
+      "glob": "assets/textures/**",
+      "flag": "textures — provenance unrecorded; verify before client use"
+    },
+    {
+      "glob": "assets/models/**",
+      "flag": "OpenCV Zoo YuNet model — licence not verified in register; verify before client use"
+    },
+    {
+      "glob": "assets/generated/**",
+      "flag": "derived/generated outputs — safe status follows their inputs; verify per file"
+    },
+    {
+      "glob": "**/ads2-pilot/hero-fries.png",
+      "source": "commons.wikimedia.org/wiki/File:BK-French-Fries.jpg",
+      "licence": "CC0",
+      "safe": true,
+      "attribution": "",
+      "evidence": "self_attested — our register only (LICENSES.md §proof-only hero cutouts); external page not re-fetched"
+    },
+    {
+      "glob": "assets/cutouts/**",
+      "flag": "PROOF-ONLY cutout (WhatsApp sample-pack / owner-supplied / unconfirmed provenance) — never client work"
+    },
+    {
+      "glob": "vendor/realesrgan/realesrgan-ncnn-vulkan",
+      "source": "github.com/xinntao/Real-ESRGAN v0.2.5.0 (macOS ncnn-vulkan bundle)",
+      "licence": "BSD-3-Clause (repo software, license page verified 2026-11-19)",
+      "safe": true,
+      "attribution": "retain copyright notice",
+      "evidence": "ASSET-LICENSES.md v3 register (2026-11-19 direct license fetch)"
+    },
+    {
+      "glob": "vendor/realesrgan/models/**",
+      "flag": "Real-ESRGAN weights UNVERIFIED (2026-12-12): repo LICENSE BSD-3 covers code/binary of the software only, never the weights; release notes state none. Do not ship. Evidence: local licence-evidence log"
+    },
+    {
+      "glob": "work/ph1-testset/inputs/01-fries.jpg",
+      "source": "commons.wikimedia.org/wiki/File:BK-French-Fries.jpg",
+      "licence": "CC0",
+      "safe": true,
+      "evidence": "self_attested — our register only (LICENSES.md §Test inputs); external page not re-fetched"
+    },
+    {
+      "glob": "work/ph1-testset/inputs/03-iceglass.jpg",
+      "source": "commons.wikimedia.org/wiki/File:On_Ice_(31516434600).jpg",
+      "licence": "CC0",
+      "safe": true,
+      "evidence": "self_attested — our register only (LICENSES.md §Test inputs); external page not re-fetched"
+    },
+    {
+      "glob": "work/ph1-testset/inputs/04-bottle.jpg",
+      "source": "flickr.com photo 26260891120",
+      "licence": "CC0",
+      "safe": true,
+      "evidence": "self_attested — our register only (LICENSES.md §Test inputs); external page not re-fetched"
+    },
+    {
+      "glob": "work/ph1-testset/inputs/05-hair.jpg",
+      "source": "stocksnap.io/photo/BTFENA5E5V",
+      "licence": "CC0",
+      "safe": true,
+      "evidence": "self_attested — our register only (LICENSES.md §Test inputs); external page not re-fetched"
+    },
+    {
+      "glob": "work/ph1-testset/inputs/02-lettuce.jpg",
+      "flag": "CC-BY 3.0 — attribution required; proof-only (moved copy: _proof-only/ccby-tests)"
+    },
+    {
+      "glob": "work/ph1-testset/inputs/06-jar.jpg",
+      "flag": "CC-BY 2.0 — attribution required; proof-only (moved copy: _proof-only/ccby-tests)"
+    },
+    {
+      "glob": "_proof-only/**",
+      "flag": "PROOF-ONLY set (owner-supplied / WhatsApp sample-pack / CC-BY tests) — never client work"
+    }
+  ]
+}

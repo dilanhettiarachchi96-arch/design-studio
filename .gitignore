@@ -1,0 +1,16 @@
+node_modules/
+work/
+*.log
+.DS_Store
+assets/models/*.onnx
+tests/out/
+*.bak
+*.bak-*
+worker/logs/
+worker/work/
+worker/publish/
+
+# local secrets — never commit real keys (the example stays trackable)
+.env
+.env.*
+!.env.example

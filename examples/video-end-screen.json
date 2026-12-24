@@ -1,0 +1,19 @@
+{
+  "thanks": {
+    "si": "නැරඹීමට ස්තූතියි!",
+    "en": "Thanks for watching!"
+  },
+  "nextVideoLabel": {
+    "si": "ඊළඟ වීඩියෝව",
+    "en": "Watch next"
+  },
+  "bestVideoLabel": {
+    "si": "ජනප්‍රියම වීඩියෝව",
+    "en": "Popular video"
+  },
+  "subscribeLabel": "Subscribe",
+  "handle": "@coderlanka",
+  "lang": "si",
+  "countdown": true,
+  "durationSec": 20
+}

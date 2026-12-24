@@ -1,0 +1,18 @@
+{
+  "id": "class-poster",
+  "name": "Class poster (A4 · A3 · 1080×1350)",
+  "description": "Tuition / class announcement poster: subject, grade, teacher, schedule table, fee, WhatsApp number and QR. Renders as print-ready A4 and A3 PDF, or a social JPG.",
+  "sizes": {
+    "a4": { "width": 210, "height": 297, "unit": "mm", "print": "A4 portrait" },
+    "a3": { "width": 297, "height": 420, "unit": "mm", "print": "A3 portrait" },
+    "social": { "width": 1080, "height": 1350, "unit": "px" }
+  },
+  "defaultSize": "a4",
+  "prints": true,
+  "variants": [
+    { "id": 1, "name": "standard", "note": "Photo band, title, schedule, facts, contact footer." }
+  ],
+  "formats": ["pdf", "png", "jpg"],
+  "defaultFormat": "pdf",
+  "pixelDensity": 2
+}

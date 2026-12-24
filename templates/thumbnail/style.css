@@ -1,0 +1,199 @@
+/* ==========================================================================
+   thumbnail — 1280×720 (and a 2560×1440 variant). Five layouts.
+
+   Scale: the hook is set 96–150px, the series line 26px, the sub 30px. A YouTube
+   thumbnail is read at ~210px wide in a feed, so anything under 24px at full size
+   is decorative: it exists only to add texture, never information.
+   ========================================================================== */
+
+.thumb {
+  position: relative;
+  background: #0d1117;
+  color: #fff;
+  overflow: hidden;
+}
+.thumb .bg, .thumb .bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.thumb .bg img { object-fit: cover; display: block; }
+.thumb .wash { position: absolute; inset: 0; opacity: var(--wash-alpha, 0.6); }
+.thumb .rays {
+  position: absolute; inset: -30% -10%;
+  background: conic-gradient(from 200deg at 22% 118%,
+    rgba(255,255,255,0.10) 0deg 12deg, rgba(255,255,255,0) 12deg 30deg);
+  mix-blend-mode: screen; pointer-events: none;
+}
+.thumb.no-bg .bg { display: none; }
+.thumb.no-bg {
+  background:
+    radial-gradient(90% 120% at 12% 0%, color-mix(in srgb, var(--brand-primary) 88%, #fff) 0%,
+                    var(--brand-primary) 38%, color-mix(in srgb, var(--brand-primary) 45%, #000) 100%);
+}
+
+/* --- content grid: text column + hero column ----------------------------- */
+.thumb .frame {
+  position: absolute; inset: 0;
+  /* Bottom padding reserves the brand bar so type can never sit on top of it. */
+  padding: var(--thumb-safe) var(--thumb-safe) calc(var(--thumb-safe) + 46px);
+  display: grid;
+  grid-template-columns: minmax(0, var(--thumb-cols, 58%)) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--sp-6);
+}
+.thumb .lede { display: flex; flex-direction: column; gap: var(--sp-4); align-self: center; min-height: 0; max-height: 100%; }
+
+.thumb .series {
+  font-family: var(--font-latin); font-weight: 800; font-size: 26px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--brand-secondary);
+}
+.thumb .series.si, .thumb .series.ta { letter-spacing: 0.02em; text-transform: none; }
+
+.thumb .title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--thumb-title);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #fff;
+  text-shadow: 0 4px 0 rgba(6,8,12,0.34), 0 14px 42px rgba(6,8,12,0.55);
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+.thumb .title.si { font-weight: 700; line-height: 1.24; text-shadow: 0 3px 0 rgba(6,8,12,0.30), 0 12px 36px rgba(6,8,12,0.5); }
+.thumb .title.ta { font-weight: 700; line-height: 1.22; }
+.thumb .title mark { background: none; color: var(--brand-secondary); }
+.thumb .sub {
+  font-family: var(--font-body); font-weight: 600; font-size: 30px; line-height: 1.3;
+  color: rgba(255,255,255,0.9); max-width: 34ch;
+}
+.thumb .sub.si { line-height: 1.45; }
+.thumb .cta {
+  align-self: flex-start;
+  font-family: var(--font-latin); font-weight: 800; font-size: 30px; letter-spacing: 0.01em;
+  background: var(--brand-secondary); color: var(--brand-text);
+  padding: 12px 26px; border-radius: var(--r-pill);
+}
+
+/* --- hero (cutout subject / inset photo) --------------------------------- */
+.thumb .hero { position: relative; align-self: end; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.thumb .hero img {
+  max-height: calc(100% + (var(--thumb-safe) * 1.6));
+  max-width: 100%;
+  filter: drop-shadow(0 18px 40px rgba(6,8,12,0.55));
+}
+.thumb .pedestal {
+  position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%);
+  width: 76%; height: 26px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,0.5), rgba(0,0,0,0));
+}
+
+/* --- overlays ------------------------------------------------------------ */
+.thumb .badge {
+  position: absolute;
+  top: calc(var(--thumb-safe) * 0.55);
+  right: var(--thumb-safe);
+  font-family: var(--font-latin); font-weight: 900; font-size: 34px; letter-spacing: 0.02em;
+  background: var(--brand-accent); color: #fff;
+  padding: 10px 22px; border-radius: var(--r-sm);
+  box-shadow: 0 10px 26px rgba(6,8,12,0.4);
+  transform: rotate(-3deg);
+}
+.thumb .stamp {
+  position: absolute;
+  left: var(--thumb-safe);
+  bottom: calc(var(--thumb-safe) * 2.6);
+  font-family: var(--font-latin); font-weight: 800; font-size: 22px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: rgba(255,255,255,0.92);
+  border: 2px solid rgba(255,255,255,0.6);
+  padding: 6px 14px; border-radius: var(--r-xs);
+}
+.thumb .brandbar {
+  position: absolute; left: var(--thumb-safe); right: var(--thumb-safe); bottom: calc(var(--thumb-safe) * 0.5);
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--font-latin); font-weight: 700; font-size: 24px;
+  color: rgba(255,255,255,0.92);
+}
+.thumb .brandbar .mark { width: 40px; height: 40px; border-radius: 11px; overflow: hidden; flex: none; }
+.thumb .brandbar .mark img { width: 100%; height: 100%; display: block; }
+.thumb .brandbar .rule { flex: 1; height: 2px; background: linear-gradient(90deg, rgba(255,255,255,0.35), rgba(255,255,255,0)); }
+.thumb .brandbar .episode { font-weight: 800; letter-spacing: 0.08em; color: var(--brand-secondary); }
+
+/* ==========================================================================
+   Layout 1 — text left, subject right (photo background)
+   ========================================================================== */
+.thumb[data-variant="1"] { --thumb-title: 112px; --thumb-title-min: 46px; --thumb-safe: 64px; --thumb-cols: 60%; }
+/* The scrim has to survive a *white* photo: keep real density across the whole
+   text column and only fall away in the last quarter. */
+.thumb[data-variant="1"] .wash {
+  background: linear-gradient(100deg, rgba(6,8,12,0.94) 0%, rgba(6,8,12,0.80) 34%,
+              rgba(6,8,12,0.52) 58%, rgba(6,8,12,0.14) 82%, rgba(6,8,12,0.04) 100%);
+}
+
+/* ==========================================================================
+   Layout 2 — dark brand panel left, subject overlapping the seam
+   ========================================================================== */
+.thumb[data-variant="2"] { background: var(--brand-bg); }
+.thumb[data-variant="2"] { --thumb-title: 104px; --thumb-title-min: 44px; --thumb-safe: 56px; --thumb-cols: 52%; }
+.thumb[data-variant="2"] .wash {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand-primary) 96%, #000) 0 52%,
+                                        color-mix(in srgb, var(--brand-primary) 45%, #000) 52% 100%);
+}
+.thumb[data-variant="2"] .frame { grid-template-columns: 52% 1fr; gap: 0; padding: 0; align-items: stretch; }
+.thumb[data-variant="2"] .lede { padding: var(--thumb-safe); align-self: center; }
+.thumb[data-variant="2"] .hero { align-self: end; height: calc(100% + 40px); margin-left: -6%; }
+.thumb[data-variant="2"] .hero img { filter: drop-shadow(0 22px 46px rgba(0,0,0,0.6)); }
+.thumb[data-variant="2"] .brandbar { color: #fff; }
+.thumb[data-variant="2"] .bg { left: 52%; }
+
+/* ==========================================================================
+   Layout 3 — centre stack, subject peeking from the bottom
+   ========================================================================== */
+.thumb[data-variant="3"] { --thumb-title: 128px; --thumb-title-min: 52px; --thumb-safe: 60px; --thumb-cols: 100%; }
+.thumb[data-variant="3"] .frame { grid-template-columns: 1fr; place-items: center; text-align: center; }
+.thumb[data-variant="3"] .lede { align-items: center; text-align: center; max-width: 78%; }
+.thumb[data-variant="3"] .hero {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  height: 74%; width: 62%; pointer-events: none; opacity: 0.98;
+}
+.thumb[data-variant="3"] .wash { background: var(--ov-vignette), linear-gradient(180deg, rgba(6,8,12,0.68), rgba(6,8,12,0.10) 40%, rgba(6,8,12,0.62)); }
+.thumb[data-variant="3"] .lede { z-index: 2; }
+.thumb[data-variant="3"] .title { text-wrap: balance; }
+.thumb[data-variant="3"] .badge { top: var(--thumb-safe); left: 50%; transform: translateX(-50%) rotate(-2deg); }
+
+/* ==========================================================================
+   Layout 4 — episode / chapter card: number or code block, minimal type
+   ========================================================================== */
+.thumb[data-variant="4"] { --thumb-title: 96px; --thumb-title-min: 40px; --thumb-safe: 72px; --thumb-cols: 64%; }
+.thumb[data-variant="4"] .wash { background: linear-gradient(180deg, rgba(6,8,12,0.86), rgba(6,8,12,0.62)); }
+.thumb[data-variant="4"] .title { font-family: var(--font-display, var(--font-heading)); }
+.thumb[data-variant="4"] .rays { display: none; }
+.thumb[data-variant="4"] .stamp { left: var(--thumb-safe); top: calc(var(--thumb-safe) * 0.7); bottom: auto; }
+.thumb[data-variant="4"] .brandbar { justify-content: space-between; }
+.thumb[data-variant="4"] .hero { opacity: 0.5; }
+
+/* ==========================================================================
+   Layout 5 — bold split with a diagonal brand wedge (highest contrast)
+   ========================================================================== */
+.thumb[data-variant="5"] { --thumb-title: 118px; --thumb-title-min: 48px; --thumb-safe: 60px; --thumb-cols: 62%; }
+.thumb[data-variant="5"] .bg { clip-path: polygon(38% 0, 100% 0, 100% 100%, 18% 100%); }
+.thumb[data-variant="5"] .wash {
+  background: linear-gradient(102deg, color-mix(in srgb, var(--brand-primary) 95%, #000) 0%,
+              color-mix(in srgb, var(--brand-primary) 88%, #000) 54%, rgba(6,8,12,0.28) 62%, rgba(6,8,12,0.18) 100%);
+  clip-path: polygon(0 0, 62% 0, 44% 100%, 0 100%);
+}
+.thumb[data-variant="5"] .rays { inset: -20% -20%; opacity: 0.5; }
+.thumb[data-variant="5"] .lede { z-index: 2; }
+.thumb[data-variant="5"] .series { color: #fff; background: var(--brand-accent); align-self: flex-start;
+  padding: 6px 14px; border-radius: var(--r-xs); }
+.thumb[data-variant="5"] .hero { height: 104%; margin-bottom: -8px; }
+
+/* A missing subject image must not leave an empty half-frame. */
+.thumb.no-hero .frame { grid-template-columns: minmax(0, 72%) 1fr; }
+.thumb.no-hero .lede { max-width: 72ch; }
+
+/* Print/preview safety: keep colour-critical washes when printed to PDF. */
+@media print {
+  .thumb .wash, .thumb .rays {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}

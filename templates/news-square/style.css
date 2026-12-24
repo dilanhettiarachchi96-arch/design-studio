@@ -1,0 +1,18 @@
+/* news-square — 1080×1080. A square has room for a three-line headline plus a
+   standfirst, so the excerpt is shown and the stack gets a little more air. */
+
+body[data-size="square"] .news .excerpt { font-size: 24px; max-width: 34ch; }
+body[data-size="square"] .news[data-variant="2"] .stack { padding-bottom: calc(46% + var(--sp-5)); }
+body[data-size="square"] .news[data-variant="4"] .stack { max-width: 84%; }
+body[data-size="square"] .news[data-variant="5"] .headline { max-width: 18ch; }
+body[data-size="square"] .news .metabar { padding-bottom: 4px; }
+
+.news.no-photo .photo-layer {
+  background:
+    radial-gradient(120% 120% at 22% 18%, color-mix(in srgb, var(--brand-primary) 88%, #fff) 0%,
+                    var(--brand-primary) 46%, color-mix(in srgb, var(--brand-primary) 58%, #000) 100%);
+}
+.news.no-photo .photo-layer::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 16px, rgba(255,255,255,0) 16px 32px);
+}

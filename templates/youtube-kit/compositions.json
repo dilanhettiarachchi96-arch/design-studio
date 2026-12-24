@@ -1,0 +1,91 @@
+{
+  "$comment": "YouTube kit specs. These are data, not code: each composition reads the same brand kit as the still templates, so a channel's lower third, intro and thumbnails always agree. Remotion 4.0.545 is already vendored at `vendor/remotion` — nothing is downloaded. Durations are seconds at the channel frame rate (default 30), sizes are the YouTube-recommended ones.",
+  "frameRate": 30,
+  "brand": "coderlanka",
+  "fonts": {
+    "$comment": "Families come from assets/fonts/manifest.json; Sinhala and Tamil faces are the same files the posters use.",
+    "heading": "Lexend",
+    "body": "Lexend",
+    "si": "Noto Sans Sinhala",
+    "ta": "Noto Sans Tamil"
+  },
+  "compositions": [
+    {
+      "id": "intro",
+      "name": "Channel intro",
+      "size": { "width": 1920, "height": 1080 },
+      "durationSeconds": 4,
+      "background": "brand-primary → brand-bg diagonal wash, subtle grain",
+      "elements": [
+        { "type": "logo", "source": "brand.logoLight", "from": 0.0, "to": 4.0, "animation": "scale+glow in 0.6s ease-out", "position": "center", "height": 220 },
+        { "type": "text", "content": "brand.displayName", "font": "heading", "weight": 800, "size": 96, "from": 0.5, "to": 4.0, "animation": "fade-up 0.5s, 0.15s stagger" },
+        { "type": "text", "content": "brand.tagline", "font": "body", "weight": 500, "size": 40, "from": 0.9, "to": 4.0, "color": "brand-accent", "animation": "fade-up 0.5s" },
+        { "type": "motion", "description": "brand-secondary rule sweeping 0→100% width between logo and tagline at 0.8s" }
+      ],
+      "audioNote": "Music only — audio is out of scope for this studio; supply your own bed."
+    },
+    {
+      "id": "outro",
+      "name": "Outro / next-video",
+      "size": { "width": 1920, "height": 1080 },
+      "durationSeconds": 8,
+      "background": "brand-bg with a 12% primary tint",
+      "elements": [
+        { "type": "text", "content": "data.nextTitle", "font": "heading", "weight": 700, "size": 64, "position": "top-left", "maxLines": 2 },
+        { "type": "video", "description": "optional 16:9 clip frame of the next video, right side, 42% width, rounded 24px", "from": 0.6 },
+        { "type": "cta", "content": "Subscribe — new episode every {data.schedule}", "font": "body", "weight": 700, "size": 36, "color": "brand-primary" },
+        { "type": "logo", "source": "brand.logo", "position": "bottom-right", "height": 96 }
+      ]
+    },
+    {
+      "id": "lower-third",
+      "name": "Lower third (name / role)",
+      "size": { "width": 1920, "height": 1080 },
+      "durationSeconds": 6,
+      "background": "transparent (overlay)",
+      "elements": [
+        { "type": "panel", "description": "brand-primary bar, 22px tall, 640px wide, bottom-left at 96px/160px, slides in from left 0.4s", "from": 0.2, "to": 5.6 },
+        { "type": "text", "content": "data.name", "font": "heading", "weight": 700, "size": 44, "position": "above the bar", "from": 0.35, "to": 5.6 },
+        { "type": "text", "content": "data.role", "font": "body", "weight": 500, "size": 30, "color": "brand-accent", "position": "below the bar", "from": 0.45, "to": 5.6 }
+      ],
+      "notes": "Keeps 12% clear space from the left and bottom edges so YouTube's chrome never covers it."
+    },
+    {
+      "id": "subscribe",
+      "name": "Subscribe animation",
+      "size": { "width": 600, "height": 220 },
+      "durationSeconds": 3,
+      "background": "transparent",
+      "elements": [
+        { "type": "button", "description": "brand-primary pill, 'Subscribe' 34px bold, watermark.png optional", "animation": "pulse scale 1→1.06→1 at 1.2s loop" },
+        { "type": "text", "content": "data.handle", "font": "body", "weight": 600, "size": 26, "position": "right of the pill", "color": "brand-text" }
+      ]
+    },
+    {
+      "id": "end-screen",
+      "name": "End screen (2 video slots + subscribe)",
+      "size": { "width": 1920, "height": 1080 },
+      "durationSeconds": 20,
+      "background": "brand-bg, brand-primary 6% grid pattern",
+      "elements": [
+        { "type": "slot", "id": "next", "rect": [760, 300, 560, 315], "label": "Watch next", "description": "leave empty for YouTube's native end-screen element" },
+        { "type": "slot", "id": "best", "rect": [1400, 300, 420, 236], "label": "Popular video" },
+        { "type": "logo", "source": "brand.logo", "position": "top-left 96px", "height": 120 },
+        { "type": "text", "content": "Thanks for watching", "font": "heading", "weight": 700, "size": 56, "position": "center-left" }
+      ],
+      "notes": "Slot rectangles match the safe area for YouTube end screens; keep the last 20s free of captions here."
+    },
+    {
+      "id": "chapter-card",
+      "name": "Chapter title card",
+      "size": { "width": 1920, "height": 1080 },
+      "durationSeconds": 2.5,
+      "background": "brand-primary",
+      "elements": [
+        { "type": "text", "content": "data.chapterNumber", "font": "heading", "weight": 800, "size": 180, "color": "brand-bg", "opacity": 0.18, "position": "left, clipped" },
+        { "type": "text", "content": "data.chapterTitle", "font": "heading", "weight": 700, "size": 72, "maxLines": 2, "position": "center", "languageAware": true },
+        { "type": "progress", "description": "brand-secondary bar at the bottom showing chapter progress, width = data.chapterIndex / data.chapterCount" }
+      ]
+    }
+  ]
+}

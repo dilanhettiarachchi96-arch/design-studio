@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  EXAMPLE ONLY — nothing has been installed, and this file is not in
+  ~/Library/LaunchAgents. Copy it there yourself if you want the worker to run
+  automatically:
+
+      cp design/worker/examples/launchd/com.serendibjournal.studio-worker.plist \
+         ~/Library/LaunchAgents/
+      launchctl load  ~/Library/LaunchAgents/com.serendibjournal.studio-worker.plist
+      launchctl start com.serendibjournal.studio-worker        # run now
+      launchctl unload ~/Library/LaunchAgents/com.serendibjournal.studio-worker.plist   # stop
+
+  Notes before you use it:
+    * Replace YOURNAME with your macOS short name in the two paths below.
+    * Secrets go in the EnvironmentVariables block or, better, in a file that
+      launchd reads — never commit them. The worker needs DATABASE_URL and, for
+      Supabase Storage, SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY / SUPABASE_BUCKET.
+    * StartInterval runs one pass every 15 minutes. The worker exits immediately
+      when there is nothing pending, so this is cheap. Use StartCalendarInterval
+      instead if you prefer fixed times.
+    * StandardOut/Error go to worker/logs (the worker also writes its own
+      structured log there, rotated at 5 MB).
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.serendibjournal.studio-worker</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/node</string>
+        <string>/Users/YOURNAME/VS-NEW-PROJECTS-2026/design/worker/src/index.ts</string>
+        <string>--once</string>
+        <string>--quiet</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/YOURNAME/VS-NEW-PROJECTS-2026/design</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <!-- Names only in this example. Put real values here or, preferably, in a
+             separate file with 600 permissions that only you can read. -->
+        <key>DATABASE_URL</key>
+        <string>postgres://REPLACE_ME</string>
+        <key>SUPABASE_URL</key>
+        <string>https://REPLACE_ME.supabase.co</string>
+        <key>SUPABASE_BUCKET</key>
+        <string>media</string>
+        <key>STUDIO_BRAND</key>
+        <string>serendib-journal</string>
+    </dict>
+
+    <key>StartInterval</key>
+    <integer>900</integer>
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/YOURNAME/VS-NEW-PROJECTS-2026/design/worker/logs/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/YOURNAME/VS-NEW-PROJECTS-2026/design/worker/logs/launchd.err.log</string>
+
+    <!-- Do not start a second copy if a pass is somehow still running. -->
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>LowPriorityIO</key>
+    <true/>
+</dict>
+</plist>

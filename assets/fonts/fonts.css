@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Design Studio — bundled fonts (all OFL-1.1, licences next to each file).
+
+   Sinhala and Tamil faces carry full complex-script shaping: use them for the
+   .si / .ta utilities in tokens.css so conjuncts and vowel signs never break.
+
+   Two flavours of each script face are bundled:
+     * static Regular/Bold — used for 400 and 700. Chrome can embed a static
+       TrueType face directly into a PDF (CID TrueType), which keeps print files
+       small, searchable and text-extractable.
+     * variable (VF) — covers every other weight (300, 500, 600, 800…), which
+       raster output (PNG/JPG cards and thumbnails) uses freely.
+   Static faces are declared first so they win for the two weights that matter
+   most in print.
+   ========================================================================== */
+
+/* --- Sinhala: statics ---------------------------------------------------- */
+@font-face {
+  font-family: "Noto Sans Sinhala";
+  src: url("./NotoSansSinhala-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans Sinhala";
+  src: url("./NotoSansSinhala-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Serif Sinhala";
+  src: url("./NotoSerifSinhala-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Serif Sinhala";
+  src: url("./NotoSerifSinhala-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+/* --- Tamil: statics ----------------------------------------------------- */
+@font-face {
+  font-family: "Noto Sans Tamil";
+  src: url("./NotoSansTamil-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans Tamil";
+  src: url("./NotoSansTamil-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+/* --- Sinhala / Tamil: variable ranges for every other weight ------------- */
+@font-face {
+  font-family: "Noto Sans Sinhala";
+  src: url("./NotoSansSinhala-VF.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Serif Sinhala";
+  src: url("./NotoSerifSinhala-VF.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans Tamil";
+  src: url("./NotoSansTamil-VF.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Abhaya Libre: a Sinhala-design serif with a Latin face too (statics only). */
+@font-face {
+  font-family: "Abhaya Libre";
+  src: url("./AbhayaLibre-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Abhaya Libre";
+  src: url("./AbhayaLibre-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+/* --- Latin -------------------------------------------------------------- */
+@font-face {
+  font-family: "Inter";
+  src: url("./Inter-VF.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("./IBMPlexSans-VF.ttf") format("truetype-variations");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("./Lexend-VF.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("./Lora-VF.ttf") format("truetype-variations");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./JetBrainsMono-VF.ttf") format("truetype-variations");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Fredoka";
+  src: url("./Fredoka-VF.ttf") format("truetype-variations");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Archivo Black";
+  src: url("./ArchivoBlack.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+/* --- Ph2 premium set (added 2026-12-08; all OFL-1.1, see LICENSES.md) ----
+   Display + social pack: serif displays, geometric sans, condensed poster
+   faces and two more Sinhala faces (Yaldevi, Gemunu Libre). Poppins ships
+   as statics only (no variable face upstream) — 400 + 700, like the script
+   faces. Everything else is a single variable file.
+   ------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("./PlayfairDisplay-VF.ttf") format("truetype-variations");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("./Montserrat-VF.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("./Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("./Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("./BebasNeue-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Anton";
+  src: url("./Anton-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("./Fraunces-VF.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./SpaceGrotesk-VF.ttf") format("truetype-variations");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Sora";
+  src: url("./Sora-VF.ttf") format("truetype-variations");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("./Manrope-VF.ttf") format("truetype-variations");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("./Oswald-VF.ttf") format("truetype-variations");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Yaldevi";
+  src: url("./Yaldevi-VF.ttf") format("truetype-variations");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Gemunu Libre";
+  src: url("./GemunuLibre-VF.ttf") format("truetype-variations");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("./BodoniModa-VF.ttf") format("truetype-variations");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: block;
+}
+
+/* --- Emoji --------------------------------------------------------------
+   Not copied into design/assets/fonts to save disk: the renderer exposes the
+   shared studio font folder at /_shared-fonts/ (config.json → fonts.extraFontDirs).
+   ------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Noto Color Emoji";
+  src: url("/_shared-fonts/NotoColorEmoji.ttf") format("truetype");
+  font-weight: 400;
+  font-display: block;
+}

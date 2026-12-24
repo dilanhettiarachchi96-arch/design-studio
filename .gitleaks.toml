@@ -1,0 +1,16 @@
+# gitleaks config — Design Studio
+#
+# `worker/tests/worker.test.mjs` deliberately contains *synthetic* secret-shaped
+# fixtures (a made-up `sk_live_…` string and a tutorial JWT). The test's whole
+# point is to prove the worker logger redacts secrets before they reach a log
+# file, so the fixtures must look real enough to trigger the redactor.
+# They are not, and never were, real credentials.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Deliberate redaction-test fixtures in worker/tests/worker.test.mjs"
+paths = [
+  '''worker/tests/worker\.test\.mjs''',
+]

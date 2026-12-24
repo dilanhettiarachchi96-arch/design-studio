@@ -1,0 +1,21 @@
+{
+  "headline": {
+    "si": "වෙබ් ඩිවලොප්මන්ට් පාඨමාලාව — දැන් ආරම්භ කරන්න",
+    "en": "Web development course — start this month"
+  },
+  "lang": "si",
+  "eyebrow": "නව කණ්ඩායම · දෙසැම්බර් 05",
+  "sub": "HTML, CSS, JavaScript සහ React — සති 10ක්, සජීවී පන්ති සමඟ ව්‍යාපෘති 4ක්",
+  "badge": "වට්ටම් 40%",
+  "price": "රු. 18,500",
+  "priceWas": "රු. 31,000",
+  "priceUnit": "සම්පූර්ණ පාඨමාලාවට",
+  "cta": "දැන් ලියාපදිංචි වන්න",
+  "product": "../assets/frames/scene-32.jpg",
+  "productFocal": [0.5, 0.5],
+  "background": "../assets/news-sample-dark.jpg",
+  "backgroundFocal": [0.4, 0.5],
+  "whatsapp": "076 19 35 808",
+  "website": "elms.lk/web",
+  "variant": 1
+}

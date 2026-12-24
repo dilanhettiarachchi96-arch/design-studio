@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Wedding album data (album.json)",
+  "description": "Drives `studio album`. Photos come from --photos <folder> or from the photos array; everything else is presentation.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "title": { "type": "string", "maxLength": 80 },
+    "couple": { "type": "string", "maxLength": 60, "description": "Printed large on the cover, e.g. \"නිමේෂා & කසුන්\"." },
+    "subtitle": { "type": "string", "maxLength": 80 },
+    "date": { "type": "string", "description": "ISO date; formatted for the cover." },
+    "venue": { "type": "string", "maxLength": 80 },
+    "photos": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Explicit photo order (paths relative to this file). Omit to use every image in --photos, sorted by name."
+    },
+    "page": { "enum": ["a4-landscape", "a4-portrait", "square30", "square20", "us-letter"] },
+    "photoLayout": {
+      "enum": ["auto", "single", "pair", "trio", "quad", "collage"],
+      "description": "auto picks the layout from how many photos remain."
+    },
+    "bleedMm": { "type": "number", "minimum": 0, "maximum": 10, "description": "Usually set with --bleed instead." },
+    "marginMm": { "type": "number", "minimum": 6, "maximum": 30, "description": "Inner margin around photo grids (default 14)." },
+    "dedication": { "oneOf": [{ "type": "string" }, { "type": "boolean" }], "description": "Text for the dedication page; false removes the page." },
+    "dedicationText": { "type": "string" },
+    "thanksText": { "type": "string", "description": "Closing page message." },
+    "finalPhoto": { "type": "boolean", "description": "false drops the closing photo page." },
+    "footer": { "type": "string", "maxLength": 60 }
+  }
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>wedding-album</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<!-- The album renders one .page element per spread. #canvas is sized to a single
+     page so the per-page JPG previews screenshot correctly, and the pages stack
+     for the multi-page PDF (each .page gets a page break in print). -->
+<div id="canvas" class="album" data-allow-overflow>
+  <div class="pages" id="pages"></div>
+</div>
+<div id="studio-error"></div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* ==========================================================================
+   Wedding album renderer.
+
+   Spreads are built from data.pages (planned by src/album.ts): cover,
+   dedication, photo spreads (single / pair / trio / quad / collage) and a
+   closing page. Photos arrive already face-cropped to the slot's pixel size, so
+   this file only has to compose — margins, captions and the brand footer.
+
+   `previewOnly: N` (1-based) shows one spread at a time; the renderer uses it to
+   write per-page JPGs from the same markup.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  Studio.boot(async (ctx) => {
+    const { brand, data } = ctx;
+    const canvas = document.getElementById('canvas');
+    const page = data.page || { widthMm: 297, heightMm: 210, bleedMm: 0, marginMm: 14 };
+    const content = document.getElementById('pages');
+    const pxPerMm = 96 / 25.4;
+    const pageW = page.widthMm * pxPerMm;
+    const pageH = page.heightMm * pxPerMm;
+
+    // One page on screen for previews; all pages for the PDF.
+    const previewOnly = Number(data.previewOnly) || 0;
+    canvas.style.width = `${pageW}px`;
+    canvas.style.height = `${previewOnly ? pageH : pageH * (data.pages || []).length}px`;
+
+    // The page box is data-driven (album.json), so the @page rule injected from
+    // template.json is replaced with the real sheet size, bleed included.
+    const sheet = document.createElement('style');
+    sheet.textContent = `@page { size: ${page.widthMm + 2 * page.bleedMm}mm ${page.heightMm + 2 * page.bleedMm}mm; margin: 0; }`;
+    document.head.appendChild(sheet);
+
+    const fmt = (value) => {
+      if (!value) return '';
+      const d = new Date(value);
+      if (Number.isNaN(d.getTime())) return String(value);
+      try {
+        return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+      } catch { return String(value); }
+    };
+
+    (data.pages || []).forEach((spread, index) => {
+      const el = document.createElement('section');
+      el.className = `page page-${spread.kind} layout-${spread.layout}`;
+      el.dataset.index = String(index + 1);
+      el.style.width = `${pageW}px`;
+      el.style.height = `${pageH}px`;
+      el.style.padding = `${page.bleedMm * pxPerMm}px`;
+      if (previewOnly && index + 1 !== previewOnly) el.style.display = 'none';
+
+      const inner = document.createElement('div');
+      inner.className = 'page-inner';
+      inner.style.padding = `${page.marginMm * pxPerMm}px`;
+      el.appendChild(inner);
+
+      /* --- cover ----------------------------------------------------------- */
+      if (spread.kind === 'cover') {
+        inner.classList.add('is-cover');
+        if (spread.photos[0]) {
+          const img = document.createElement('img');
+          img.className = 'bleed-photo';
+          img.src = spread.photos[0];
+          inner.appendChild(img);
+        }
+        const over = document.createElement('div');
+        over.className = 'cover-overlay';
+        over.innerHTML = `
+          <div class="cover-rule"></div>
+          <h1 class="couple">${Studio.markScript(data.couple || data.title || '')}</h1>
+          <div class="cover-sub">${Studio.markScript(data.subtitle || '')}</div>
+          <div class="cover-meta">
+            <span>${Studio.markScript(fmt(data.date))}</span>
+            ${data.venue ? `<span class="dot">•</span><span>${Studio.markScript(data.venue)}</span>` : ''}
+          </div>
+          <div class="cover-brand">
+            <span class="mark"><img src="/brands/${brand.id}/${brand.logoLight || brand.logo}" alt=""></span>
+            <span class="name">${Studio.markScript(brand.displayName)}</span>
+          </div>`;
+        inner.appendChild(over);
+      }
+
+      /* --- dedication ------------------------------------------------------ */
+      if (spread.kind === 'dedication') {
+        inner.classList.add('is-dedication');
+        const text = data.dedicationText || '';
+        inner.innerHTML = `
+          <div class="ded-inner">
+            <div class="ded-mark">
+              <span class="mark"><img src="/brands/${brand.id}/${brand.logo}" alt=""></span>
+            </div>
+            <p class="ded-text">${Studio.markScript(text || 'For everyone who made this day possible.')}</p>
+            <div class="ded-rule"></div>
+          </div>`;
+        if (spread.photos[0]) {
+          const img = document.createElement('img');
+          img.className = 'ded-photo';
+          img.src = spread.photos[0];
+          inner.prepend(img);
+        }
+      }
+
+      /* --- photo spreads --------------------------------------------------- */
+      if (spread.kind === 'photos') {
+        inner.classList.add('is-photos');
+        const grid = document.createElement('div');
+        grid.className = `grid grid-${spread.layout}`;
+        spread.photos.filter(Boolean).forEach((src, i) => {
+          const cell = document.createElement('figure');
+          cell.className = `cell cell-${i}`;
+          const img = document.createElement('img');
+          img.src = src;
+          cell.appendChild(img);
+          grid.appendChild(cell);
+        });
+        inner.appendChild(grid);
+        const foot = document.createElement('div');
+        foot.className = 'page-foot';
+        foot.innerHTML = `<span class="foot-name">${Studio.markScript(data.couple || data.title || '')}</span>
+                          <span class="foot-num">${index + 1}</span>`;
+        inner.appendChild(foot);
+      }
+
+      /* --- closing page ---------------------------------------------------- */
+      if (spread.kind === 'thanks') {
+        inner.classList.add('is-thanks');
+        if (spread.photos[0]) {
+          const img = document.createElement('img');
+          img.className = 'thanks-photo';
+          img.src = spread.photos[0];
+          inner.appendChild(img);
+        }
+        const over = document.createElement('div');
+        over.className = 'thanks-overlay';
+        over.innerHTML = `
+          <p class="thanks-text">${Studio.markScript(data.thanksText || 'Thank you for being part of our day.')}</p>
+          <div class="thanks-names">${Studio.markScript(data.couple || '')}</div>
+          <div class="thanks-rule"></div>`;
+        inner.appendChild(over);
+      }
+
+      content.appendChild(el);
+    });
+
+    /* --- fit long cover/closing text -------------------------------------- */
+    document.querySelectorAll('.couple, .thanks-text, .ded-text').forEach((el) => {
+      const box = el.getBoundingClientRect();
+      el.dataset.fitHeight = String(Math.max(60, Math.round(el.clientHeight || box.height * 1.4)));
+      Studio.autofit(el, { max: parseFloat(getComputedStyle(el).fontSize) || 64, min: 20, lineHeight: 1.28 });
+    });
+
+    /* --- readability of cover text over the photo ------------------------- */
+    const coverImg = document.querySelector('.is-cover .bleed-photo');
+    if (coverImg) {
+      const probe = Studio.readability(document.querySelector('.is-cover'), '#ffffff', {
+        image: coverImg, wantRatio: 4.5, pad: 10,
+      });
+      document.querySelector('.is-cover').style.setProperty('--cover-scrim', String(Math.min(0.9, 0.5 + (probe.alpha || 0) * 0.45).toFixed(2)));
+      canvas.dataset.readability = `${probe.ratio} (alpha ${probe.alpha})`;
+    }
+  });
+})();
+</script>
+</body>
+</html>

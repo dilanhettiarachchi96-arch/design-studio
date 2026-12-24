@@ -1,0 +1,129 @@
+{
+  "$comment": "studio brief — shot catalog for food-ad image generation (manual mode). Edit freely; `studio brief` reads this file. 'suffix' is appended to every prompt; 'negatives' is the shared negative list.",
+  "suffix": "isolated single subject on a plain seamless white background, soft studio lighting from upper left, gentle contact shadow under the subject, sharp focus, appetising, high detail, commercial food photography, 4K",
+  "negatives": [
+    "text", "letters", "numbers", "watermark", "logo", "signature",
+    "hands", "people", "faces",
+    "multiple dishes", "busy background", "table clutter", "props", "napkins", "cutlery",
+    "cartoon", "illustration", "plastic look",
+    "blur", "motion blur", "noise", "low resolution", "oversaturated",
+    "deformed", "extra fingers", "frame", "border"
+  ],
+  "generatorNotes": [
+    "**Gemini (AI Studio / app):** it has no separate negative field — paste the negative list as the final sentence: \"Avoid: <negatives>\". Ask for a portrait 3:4 image; if the result looks painted or the edges wobble, regenerate with the same prompt plus \"photorealistic food photography\".",
+    "**Ideogram:** use its own Negative prompt box (paste the list above). Set aspect ratio 3:4 and style \"Photo\"; keep Magic Prompt OFF so the wording is used as written.",
+    "**Leonardo:** use its Negative prompt box; pick a Photoreal/Photography fine-tune, turn Alchemy ON, 3:4 at max resolution. Leave Leonardo's \"remove background\" toggle OFF — the studio cuts the matte itself so every hero gets the same QA."
+  ],
+  "shots": [
+    {
+      "id": "hero-burger",
+      "label": "Burger hero (3/4 angle)",
+      "prompt": "a juicy Sri Lankan style burger with a glossy toasted sesame-seed bun, melted cheese dripping over a thick grilled patty, fresh lettuce, tomato and red onion, slight 3/4 front angle, hero product shot"
+    },
+    {
+      "id": "hero-chicken",
+      "label": "Crispy fried chicken hero",
+      "prompt": "crispy golden Sri Lankan fried chicken pieces piled on a leaf of fresh lettuce, crunchy craggy golden crust, visible seasoning flecks, neat pile, hero product shot"
+    },
+    {
+      "id": "hero-fries",
+      "label": "Golden fries hero",
+      "prompt": "a generous portion of golden crispy french fries standing in a loose pile, lightly salted, a few fries leaning outward, warm golden colour, hero product shot"
+    },
+    {
+      "id": "hero-hotdog",
+      "label": "Loaded hotdog hero",
+      "prompt": "a loaded Sri Lankan style hotdog in a soft golden bun, grilled sausage, zigzag of mayonnaise and a line of chilli sauce, fresh lettuce bits, diagonal hero angle, hero product shot"
+    },
+    {
+      "id": "hero-juice",
+      "label": "Fresh juice glass hero",
+      "prompt": "a tall glass of fresh Sri Lankan fruit juice with visible pulp, condensation droplets on the glass, straw, a couple of fresh fruit slices beside it, bright colour, hero product shot"
+    },
+    {
+      "id": "kottu",
+      "label": "Kottu roti dish",
+      "prompt": "a colourful Sri Lankan chicken kottu roti inside an open takeaway box, chopped godhamba roti with egg, leeks and carrot, steam rising slightly, appetising, hero product shot"
+    },
+    {
+      "id": "rice-curry",
+      "label": "Rice & curry plate",
+      "prompt": "a Sri Lankan rice and curry plate with steamed white rice, dhal curry, coconut sambol, chicken curry and a papadum, neat arrangement of small bowls, top-down 45 degree angle, hero product shot"
+    },
+    {
+      "id": "hoppers",
+      "label": "Hoppers (appa) stack",
+      "prompt": "three Sri Lankan hoppers with crisp lacy edges and soft centres stacked slightly, one hopper with an egg in the middle, warm golden tones, hero product shot"
+    },
+    {
+      "id": "short-eats",
+      "label": "Short eats assortment",
+      "prompt": "a neat arrangement of Sri Lankan short eats - golden fish rolls, cutlets and a samosa - on a simple plate, crispy breadcrumb texture, small dipping sauce cup, hero product shot"
+    },
+    {
+      "id": "ingredients-spread",
+      "label": "Ingredients spread (flat lay)",
+      "prompt": "a clean flat-lay of fresh ingredients on a plain surface - tomatoes, red onion, green chilli, coriander leaves, copper-coloured spices in small bowls - arranged with generous spacing, top-down"
+    },
+    {
+      "id": "garnish-detail",
+      "label": "Garnish detail macro",
+      "prompt": "extreme close-up macro of a single garnish detail - fresh coriander leaf on a glossy sauce surface, or a chilli slice with visible seeds - shallow depth of field, dramatic soft light"
+    },
+    {
+      "id": "sauce-pour",
+      "label": "Sauce pour action",
+      "prompt": "a smooth stream of thick sauce being poured over crispy food from just above frame, frozen mid-pour with a glossy ribbon, splashes kept minimal, warm studio light"
+    },
+    {
+      "id": "hero-faluda",
+      "label": "Faluda glass hero",
+      "prompt": "a tall glass of Sri Lankan faluda - rose syrup swirling through chilled milk with basil seeds, a scoop of vanilla ice cream on top and a pink syrup drizzle, condensation on the glass, hero product shot"
+    },
+    {
+      "id": "hero-iced-coffee",
+      "label": "Iced coffee glass hero",
+      "prompt": "a tall glass of Sri Lankan milk coffee over ice, light and dark layers just beginning to blend, condensation droplets, a few coffee beans beside the base, hero product shot"
+    },
+    {
+      "id": "hero-lime-soda",
+      "label": "Lime soda glass hero",
+      "prompt": "a tall glass of sparkling lime soda with ice cubes and a fresh lime slice on the rim, lively bubbles, water droplets on the glass, hero product shot"
+    },
+    {
+      "id": "kiribath",
+      "label": "Kiribath (milk rice)",
+      "prompt": "a neat diamond piece of Sri Lankan kiribath (milk rice) on a fresh banana leaf, glossy coconut-milk surface, a small bowl of lunu miris beside it, hero product shot"
+    },
+    {
+      "id": "string-hoppers",
+      "label": "String hoppers (idiyappam)",
+      "prompt": "a plate of Sri Lankan string hoppers arranged in a neat stack, fine lacy strands, one side of bright coconut sambol, steam rising slightly, hero product shot"
+    },
+    {
+      "id": "fish-bun",
+      "label": "Fish bun hero",
+      "prompt": "a glossy Sri Lankan fish bun with a soft shiny golden top, a second bun cut open showing the spiced fish filling, hero product shot"
+    },
+    {
+      "id": "egg-roll",
+      "label": "Egg roll (cut open)",
+      "prompt": "a Sri Lankan egg roll cut in half to show the whole egg inside, crispy golden breadcrumb crust, steam rising slightly, hero product shot"
+    },
+    {
+      "id": "samosa",
+      "label": "Samosa hero",
+      "prompt": "a crispy Sri Lankan triangular samosa with golden flaky pastry, one corner broken to show the spiced potato filling, hero product shot"
+    },
+    {
+      "id": "dhal-bowl",
+      "label": "Dhal curry bowl",
+      "prompt": "a small bowl of Sri Lankan coconut dhal curry, creamy yellow-orange, tempered with curry leaves and mustard seeds on top, hero product shot"
+    },
+    {
+      "id": "watalappan",
+      "label": "Watalappan (jaggery custard)",
+      "prompt": "a portion of Sri Lankan watalappan in a small ceramic dish, deep caramel jaggery colour, topped with cashew halves, hero product shot"
+    }
+  ]
+}

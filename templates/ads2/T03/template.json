@@ -1,0 +1,17 @@
+{
+  "id": "T03",
+  "name": "T03 — Combo deal badge",
+  "description": "Solid brand-colour field with halftone dots; two-colour stacked headline (white + yellow brush); hero trio (main + side + drink) overlapping; circular price badge; ORDER NOW pill; 3-icon footer strip with thin dividers. Ads2 pilot template.",
+  "sizes": {
+    "portrait": { "width": 1080, "height": 1350, "unit": "px" },
+    "square": { "width": 1080, "height": 1080, "unit": "px" },
+    "story": { "width": 1080, "height": 1920, "unit": "px" }
+  },
+  "defaultSize": "portrait",
+  "variants": [
+    { "id": 1, "name": "combo-badge", "note": "Deal-led: combo headline, hero trio, circular badge." }
+  ],
+  "formats": ["png", "jpg"],
+  "defaultFormat": "png",
+  "pixelDensity": 2
+}

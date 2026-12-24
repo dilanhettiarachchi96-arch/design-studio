@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "News card data (news-og / news-square / news-story)",
+  "type": "object",
+  "required": ["title"],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "description": "Headline. A plain string, or an object keyed by language: {\"si\": \"…\", \"en\": \"…\", \"ta\": \"…\"}.",
+      "oneOf": [
+        { "type": "string", "minLength": 2, "maxLength": 220 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "si": { "type": "string", "maxLength": 220 },
+            "en": { "type": "string", "maxLength": 220 },
+            "ta": { "type": "string", "maxLength": 220 }
+          }
+        }
+      ]
+    },
+    "lang": {
+      "enum": ["si", "en", "ta"],
+      "description": "Which language to show when a field carries several."
+    },
+    "kicker": { "type": "string", "maxLength": 90, "description": "Small line above the headline." },
+    "excerpt": { "type": "string", "maxLength": 320, "description": "Short standfirst; used by square and story sizes." },
+    "category": { "type": "string", "maxLength": 28, "description": "Category chip, e.g. දේශපාලනය / Sport." },
+    "date": { "type": "string", "maxLength": 40, "description": "ISO date or anything Date can parse; non-dates print as-is." },
+    "image": { "type": "string", "description": "Photo path (relative to the data file or absolute) or an http(s) URL." },
+    "imageFocal": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "number", "minimum": 0, "maximum": 1 },
+      "description": "[x, y] focal point kept in frame while cropping, e.g. [0.5, 0.35] for a face high in the frame."
+    },
+    "credit": { "type": "string", "maxLength": 60, "description": "Photo credit." },
+    "url": { "type": "string", "maxLength": 200, "description": "Canonical link; printed as a slug when there is no date." },
+    "site": { "type": "string", "maxLength": 40, "description": "Overrides the brand name for this card only." },
+    "variant": { "type": "integer", "minimum": 1, "maximum": 5 }
+  }
+}

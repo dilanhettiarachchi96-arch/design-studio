@@ -1,0 +1,21 @@
+{
+  "id": "thumbnail",
+  "name": "Video thumbnail (1280×720 / 2560×1440)",
+  "description": "High-impact YouTube thumbnail: hook type with outline and shadow, background-removed subject, badges and stamps. Five layouts. JPG output is quality-tuned to stay under YouTube's 2 MB limit.",
+  "sizes": {
+    "hd": { "width": 1280, "height": 720, "unit": "px" },
+    "hd2x": { "width": 2560, "height": 1440, "unit": "px" }
+  },
+  "defaultSize": "hd",
+  "variants": [
+    { "id": 1, "name": "text-left-subject-right", "note": "Photo background, hook on the left, cutout on the right." },
+    { "id": 2, "name": "panel-subject-overlap", "note": "Solid brand panel left, subject overlaps the seam." },
+    { "id": 3, "name": "centre-stack", "note": "Centred hook with the subject peeking from the bottom." },
+    { "id": 4, "name": "chapter-card", "note": "Quiet episode/chapter card for series navigation." },
+    { "id": 5, "name": "diagonal-wedge", "note": "Diagonal brand wedge; highest contrast for busy feeds." }
+  ],
+  "formats": ["jpg", "png"],
+  "defaultFormat": "jpg",
+  "maxBytes": 2097152,
+  "pixelDensity": 1
+}

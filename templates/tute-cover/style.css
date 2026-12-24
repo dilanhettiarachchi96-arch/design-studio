@@ -1,0 +1,111 @@
+/* ==========================================================================
+   tute-cover — A4 print cover. Colour comes from the subject (--cover), so a
+   shelf of covers reads as a set. Type is measured in mm/pt: the cover is a
+   printed object, not a slide.
+   ========================================================================== */
+
+.cover {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  font-family: var(--font-body);
+  --pp: 18mm;
+}
+
+/* A soft subject-coloured field behind the type: enough to feel designed,
+   light enough to keep body text at print contrast. */
+.cover .field {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 74% at 108% -6%, color-mix(in srgb, var(--cover) 22%, transparent) 0%,
+                    color-mix(in srgb, var(--cover) 6%, transparent) 46%, transparent 72%),
+    radial-gradient(90% 60% at -10% 104%, color-mix(in srgb, var(--cover) 14%, transparent) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cover .band {
+  display: flex; align-items: center; justify-content: space-between; gap: 8mm;
+  padding: var(--pp) var(--pp) 0;
+}
+.cover .brandlock { display: flex; align-items: center; gap: 4mm; }
+.cover .brandlock .mark { width: 14mm; height: 14mm; border-radius: 3.6mm; overflow: hidden; flex: none; }
+.cover .brandlock .mark img { width: 100%; height: 100%; display: block; }
+.cover .brandlock .site { font-family: var(--font-latin); font-weight: 800; font-size: 18pt; letter-spacing: -0.01em; }
+.cover .medium {
+  font-family: var(--font-latin); font-weight: 700; font-size: 10pt; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--cover);
+  border: 0.6mm solid color-mix(in srgb, var(--cover) 36%, transparent);
+  border-radius: 99mm; padding: 1.4mm 4mm;
+}
+
+.cover .middle { padding: 10mm var(--pp) 0; display: flex; flex-direction: column; gap: 5mm; min-height: 0; }
+
+.cover .gradeWrap { display: flex; align-items: baseline; gap: 4mm; }
+.cover .grade {
+  font-family: var(--font-latin); font-weight: 900; font-size: 52pt; line-height: 0.86;
+  color: var(--cover); letter-spacing: -0.03em;
+}
+.cover .gradeLabel {
+  font-family: var(--font-latin); font-weight: 800; font-size: 12pt; letter-spacing: 0.16em;
+  text-transform: uppercase; color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.cover .degree { font-weight: 700; font-size: 14pt; color: color-mix(in srgb, var(--ink) 72%, transparent); }
+.cover .degree.si, .cover .degree.ta { line-height: 1.5; }
+.cover .unit {
+  align-self: flex-start;
+  font-weight: 700; font-size: 12pt;
+  background: color-mix(in srgb, var(--cover) 12%, transparent);
+  color: color-mix(in srgb, var(--cover) 82%, #000);
+  border-radius: 2mm; padding: 1.6mm 3.4mm;
+}
+.cover .unit.si, .cover .unit.ta { line-height: 1.55; }
+
+.cover .title {
+  margin: 0; font-family: var(--font-heading); font-weight: 800;
+  font-size: var(--cover-title); line-height: 1.04; letter-spacing: -0.02em;
+  color: var(--ink); text-wrap: balance; overflow-wrap: break-word;
+}
+.cover .title.si { font-weight: 700; line-height: 1.22; }
+.cover .title.ta { font-weight: 700; line-height: 1.2; }
+
+.cover .chips { display: flex; flex-wrap: wrap; gap: 3mm; margin-top: 2mm; }
+.cover .chip {
+  font-family: var(--font-latin); font-weight: 700; font-size: 10.5pt;
+  background: var(--paper);
+  border: 0.4mm solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 99mm; padding: 1.4mm 4mm;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.cover .chip.si, .cover .chip.ta { line-height: 1.5; }
+
+.cover .names {
+  display: flex; flex-wrap: wrap; gap: 6mm 14mm;
+  padding: 8mm var(--pp) 0;
+}
+.cover .name { display: flex; flex-direction: column; gap: 0.6mm; }
+.cover .name .k {
+  font-family: var(--font-latin); font-weight: 700; font-size: 8.5pt; letter-spacing: 0.14em;
+  text-transform: uppercase; color: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.cover .name .v { font-family: var(--font-heading); font-weight: 700; font-size: 15pt; }
+.cover .name .v.si, .cover .name .v.ta { line-height: 1.5; font-weight: 700; }
+
+.cover .bandFoot {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 8mm;
+  padding: calc(var(--pp) * 0.6) var(--pp) calc(var(--pp) * 0.8);
+}
+.cover .site-line { font-size: 10.5pt; color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.cover .qr { flex: none; }
+.cover .qr img { width: 26mm; height: 26mm; display: block; }
+.cover .rule {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 8mm;
+  background: linear-gradient(90deg, var(--cover) 0 74%, var(--brand-secondary) 74% 100%);
+}
+
+body[data-size="a4"] .cover { --cover-title: 40pt; --cover-title-min: 20pt; }
+
+@media print {
+  .cover, .cover * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

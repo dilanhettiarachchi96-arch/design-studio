@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>class-poster</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="canvas" class="poster">
+  <header class="head">
+    <div class="brandlock">
+      <span class="mark"></span>
+      <span class="names">
+        <span class="site"></span>
+        <span class="tagline" id="tagline"></span>
+      </span>
+    </div>
+    <div class="term" id="term" hidden></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-photo" id="heroPhoto" hidden><img id="photo" alt=""></div>
+    <div class="hero-body">
+      <div class="kicker" id="kicker" hidden></div>
+      <h1 class="title" id="title" data-fit></h1>
+      <div class="meta" id="classmeta" hidden></div>
+    </div>
+  </section>
+
+  <section class="schedule" id="scheduleSection" hidden>
+    <h2 class="section-title" id="scheduleTitle"></h2>
+    <table class="slots" id="slots"></table>
+  </section>
+
+  <section class="facts" id="facts">
+    <div class="fact" id="factFee" hidden><span class="label" id="feeLabel"></span><span class="value" id="feeValue"></span></div>
+    <div class="fact" id="factStart" hidden><span class="label" id="startLabel"></span><span class="value" id="startValue"></span></div>
+    <div class="fact" id="factMedium" hidden><span class="label" id="mediumLabel"></span><span class="value" id="mediumValue"></span></div>
+  </section>
+
+  <section class="points" id="pointsSection" hidden><ul id="points"></ul></section>
+
+  <footer class="foot">
+    <div class="contact">
+      <div class="wa" id="waLine" hidden>
+        <span class="wa-icon" aria-hidden="true"></span>
+        <span class="wa-text"><span class="label" id="waLabel"></span><span class="value" id="waValue"></span></span>
+      </div>
+      <div class="site-line" id="siteLine" hidden></div>
+      <div class="note" id="note" hidden></div>
+    </div>
+    <div class="qr" id="qrBox" hidden><img id="qr" alt="QR code"></div>
+  </footer>
+
+  <div class="stripe" aria-hidden="true"></div>
+</div>
+
+<div id="studio-error"></div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* ==========================================================================
+   Class poster — A4 / A3 / social. One data file, three outputs.
+
+   The layout is a fixed three-band grid (masthead, body, contact footer) so a
+   poster with no schedule, no fee and no QR still looks composed rather than
+   half-empty: empty sections are removed and the body grows into the space.
+   ========================================================================== */
+(function () {
+  'use strict';
+  const pick = (field, lang) => {
+    if (field == null) return '';
+    if (typeof field === 'string') return field;
+    if (typeof field === 'object') {
+      for (const k of [lang, 'si', 'ta', 'en'].filter(Boolean)) {
+        if (typeof field[k] === 'string' && field[k].trim()) return field[k];
+      }
+    }
+    return '';
+  };
+  const setText = (id, value, lang) => {
+    const el = document.getElementById(id);
+    if (!el) return false;
+    if (!value) { el.closest('.fact')?.remove(); el.remove(); return false; }
+    el.innerHTML = /<[a-z][^>]*>/i.test(value) ? value : Studio.markScript(value);
+    el.classList.add(Studio.scriptOf(value));
+    return true;
+  };
+
+  Studio.boot(async (ctx) => {
+    const { brand, data, variant, sizeKey } = ctx;
+    const canvas = document.getElementById('canvas');
+    canvas.dataset.variant = String(variant);
+    const lang = typeof data.lang === 'string' ? data.lang : null;
+    const l = (v) => pick(v, lang);
+
+    /* --- language-specific furniture, brand-provided fallbacks ------------- */
+    const T = {
+      si: { schedule: 'පන්ති කාලසටහන', fee: 'පන්ති ගාස්තුව', start: 'ආරම්භය', medium: 'මාධ්‍යය', whatsapp: 'වට්ස්ඇප්', call: 'අමතන්න' },
+      ta: { schedule: 'வகுப்பு அட்டவணை', fee: 'வகுப்புக் கட்டணம்', start: 'ஆரம்பம்', medium: 'மொழிவழி', whatsapp: 'வாட்ஸ்அப்', call: 'அழைக்க' },
+      en: { schedule: 'Class schedule', fee: 'Course fee', start: 'Starts', medium: 'Medium', whatsapp: 'WhatsApp', call: 'Call' },
+    }[data.uiLang || (data.title && typeof data.title === 'object' ? 'si' : 'en')] || {};
+
+    /* --- masthead ---------------------------------------------------------- */
+    document.querySelector('.brandlock .site').innerHTML = Studio.markScript(data.site || brand.displayName);
+    document.querySelector('.brandlock .mark').innerHTML =
+      `<img src="/brands/${brand.id}/${brand.logo}" alt="">`;
+    const tagline = document.getElementById('tagline');
+    const tagText = l(data.tagline) || brand.tagline || '';
+    if (tagText) tagline.innerHTML = Studio.markScript(tagText); else tagline.remove();
+
+    const term = document.getElementById('term');
+    const termText = l(data.term) || (data.termNumber ? `${data.termNumber}` : '');
+    if (termText) { term.textContent = termText; term.hidden = false; } else term.remove();
+
+    /* --- hero -------------------------------------------------------------- */
+    const photoWrap = document.getElementById('heroPhoto');
+    if (data.photo || data.image) {
+      const img = document.getElementById('photo');
+      img.src = data.photo || data.image;
+      Studio.cover(img, { focal: data.photoFocal || [0.5, 0.35] });
+      photoWrap.hidden = false;
+      canvas.classList.add('has-photo');     // drives the two-column / band layouts
+    } else {
+      photoWrap.remove();
+      canvas.classList.add('no-photo');
+    }
+
+    const kicker = document.getElementById('kicker');
+    const kickerText = l(data.kicker);
+    if (kickerText) { kicker.innerHTML = Studio.markScript(kickerText); kicker.classList.add(Studio.scriptOf(kickerText)); kicker.hidden = false; } else kicker.remove();
+
+    const title = document.getElementById('title');
+    const titleText = l(data.title) || l(data.subject) || 'Class';
+    title.innerHTML = /<[a-z][^>]*>/i.test(titleText) ? titleText : Studio.markScript(titleText);
+    title.classList.add(Studio.scriptOf(titleText));
+
+    const classMeta = document.getElementById('classmeta');
+    const metaBits = [l(data.subject), l(data.grade), l(data.teacher) ? `${l(data.teacherLabel) || (data.uiLang === 'en' ? 'Teacher' : 'ගුරු')}: ${l(data.teacher)}` : '']
+      .filter(Boolean);
+    if (metaBits.length) {
+      classMeta.textContent = metaBits.join('  ·  ');
+      classMeta.classList.add(Studio.scriptOf(metaBits[0]));
+      classMeta.hidden = false;
+    } else classMeta.remove();
+
+    /* --- schedule table ---------------------------------------------------- */
+    const slots = Array.isArray(data.schedule) ? data.schedule : [];
+    if (slots.length) {
+      document.getElementById('scheduleTitle').innerHTML =
+        Studio.markScript(l(data.scheduleTitle) || T.schedule || 'Class schedule');
+      const table = document.getElementById('slots');
+      const head = document.createElement('tr');
+      head.innerHTML = slots[0].day !== undefined || slots[0].time !== undefined
+        ? `<th>${Studio.markScript(l(data.dayLabel) || 'Day')}</th><th>${Studio.markScript(l(data.timeLabel) || 'Time')}</th><th>${Studio.markScript(l(data.placeLabel) || 'Venue')}</th>`
+        : '';
+      if (head.innerHTML) table.appendChild(head);
+      for (const slot of slots) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${Studio.markScript(l(slot.day) || '')}</td>
+                        <td>${Studio.markScript(l(slot.time) || '')}</td>
+                        <td>${Studio.markScript(l(slot.place) || '')}</td>`;
+        table.appendChild(tr);
+      }
+      document.getElementById('scheduleSection').hidden = false;
+    } else {
+      document.getElementById('scheduleSection').remove();
+    }
+
+    /* --- facts row --------------------------------------------------------- */
+    const feeText = l(data.fee) || (data.feeAmount ? `${data.feeCurrency || 'Rs.'} ${data.feeAmount}` : '');
+    if (!setText('feeValue', feeText, lang)) {
+      document.getElementById('feeLabel')?.parentElement?.remove();
+    } else {
+      document.getElementById('feeLabel').innerHTML = Studio.markScript(l(data.feeLabel) || T.fee || 'Fee');
+    }
+    const startText = l(data.start) || (data.startDate ? String(data.startDate) : '');
+    if (!setText('startValue', startText, lang)) document.getElementById('factStart')?.remove();
+    else document.getElementById('startLabel').innerHTML = Studio.markScript(l(data.startLabel) || T.start || 'Starts');
+    const mediumText = l(data.medium);
+    if (!setText('mediumValue', mediumText, lang)) document.getElementById('factMedium')?.remove();
+    else document.getElementById('mediumLabel').innerHTML = Studio.markScript(l(data.mediumLabel) || T.medium || 'Medium');
+
+    /* --- bullet points ----------------------------------------------------- */
+    const points = Array.isArray(data.points) ? data.points.map((p) => l(p)).filter(Boolean) : [];
+    if (points.length) {
+      const list = document.getElementById('points');
+      for (const p of points) {
+        const li = document.createElement('li');
+        li.innerHTML = Studio.markScript(p);
+        li.classList.add(Studio.scriptOf(p));
+        list.appendChild(li);
+      }
+      document.getElementById('pointsSection').hidden = false;
+    } else document.getElementById('pointsSection').remove();
+
+    /* --- contact + QR ------------------------------------------------------ */
+    const wa = data.whatsapp || brand.contact?.whatsapp || '';
+    if (wa) {
+      document.getElementById('waLabel').textContent = l(data.contactLabel) || T.whatsapp || 'WhatsApp';
+      document.getElementById('waValue').textContent = wa;
+      document.getElementById('waLine').hidden = false;
+    } else document.getElementById('waLine')?.remove();
+
+    const site = data.website || brand.contact?.website || '';
+    if (site) {
+      document.getElementById('siteLine').textContent = site;
+      document.getElementById('siteLine').hidden = false;
+    } else document.getElementById('siteLine')?.remove();
+
+    if (data.note) {
+      const note = document.getElementById('note');
+      note.innerHTML = Studio.markScript(l(data.note));
+      note.hidden = false;
+    } else document.getElementById('note')?.remove();
+
+    if (data.qr) {
+      const qr = document.getElementById('qr');
+      qr.src = typeof data.qr === 'string' ? data.qr : (data.qr.image || '');
+      if (qr.src) {
+        document.getElementById('qrBox').hidden = false;
+        const qrLabel = l(data.qrLabel);
+        if (qrLabel) {
+          const cap = document.createElement('span');
+          cap.className = 'qr-cap';
+          cap.innerHTML = Studio.markScript(qrLabel);
+          document.getElementById('qrBox').appendChild(cap);
+        }
+      } else document.getElementById('qrBox').remove();
+    } else document.getElementById('qrBox')?.remove();
+
+    /* --- headline fit ------------------------------------------------------ */
+    /*
+     * Budget from the hero *row* (the grid track), not from the text column:
+     * measuring the column after it has already overflowed would report the
+     * overflowed height and let the title run up into the masthead.
+     */
+    const heroBody = document.querySelector('.hero-body');
+    const heroRow = document.querySelector('.hero');
+    const cs = getComputedStyle(document.body);
+    const max = parseFloat(cs.getPropertyValue('--poster-title')) || 72;
+    const min = parseFloat(cs.getPropertyValue('--poster-title-min')) || 30;
+    const titleLang = Studio.scriptOf(titleText);
+    const lineHeight = titleLang === 'si' ? 1.22 : titleLang === 'ta' ? 1.2 : 1.04;
+    const siblings = [...heroBody.children].filter((el) => el !== title)
+      .reduce((sum, el) => sum + el.getBoundingClientRect().height, 0);
+    const boxH = Math.max(40, Math.floor(heroRow.clientHeight - siblings - 28));
+    title.dataset.fitHeight = String(boxH);
+    const fitted = Studio.autofit(title, { max, min, lineHeight });
+    if (fitted <= min + 0.5 && title.scrollHeight > boxH + 1) title.classList.add('clamp-3');
+    title.dataset.fittedSize = String(Math.round(fitted));
+    canvas.dataset.geom = `hero=${heroRow.clientHeight} photo=${photoWrap?.clientHeight ?? 'none'} body=${heroBody.clientHeight} title=${Math.round(fitted)}`;
+
+    /* --- readability over the hero photo ----------------------------------- */
+    if (data.photo || data.image) {
+      const probe = Studio.readability(heroBody, '#ffffff', {
+        image: document.getElementById('photo'), focal: data.photoFocal || [0.5, 0.35], wantRatio: 4.5, pad: 8,
+      });
+      const scrim = document.getElementById('heroPhoto');
+      scrim.style.setProperty('--scrim', String(Math.min(0.92, 0.45 + (probe.alpha || 0) * 0.55).toFixed(2)));
+      canvas.dataset.readability = `${probe.ratio} (alpha ${probe.alpha}, bright ${probe.bright})`;
+    }
+  });
+})();
+</script>
+</body>
+</html>

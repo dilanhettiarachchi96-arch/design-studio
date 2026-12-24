@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>T07 — weekend combo board</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="canvas" class="t07">
+
+  <div class="top" aria-hidden="true"><div class="dots"></div></div>
+  <svg class="wave" viewBox="0 0 1080 76" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0h1080v34c-150 44-330 40-540 18S190 6 0 48z"/>
+  </svg>
+  <div class="board" aria-hidden="true"><div class="grain"></div></div>
+
+  <h1 id="headline"></h1>
+  <p class="subsi" id="subsi" hidden></p>
+
+  <div class="hero" id="heroWrap"><img id="hero" alt=""></div>
+
+  <div class="burst" id="burst" hidden>
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <polygon fill="var(--brand-secondary)"
+        points="50,3 58,17 74,11 74,27 90,28 82,42 96,50 82,58 90,72 74,73 74,89 58,83 50,97 42,83 26,89 26,73 10,72 18,58 4,50 18,42 10,28 26,27 26,11 42,17"/>
+    </svg>
+    <span class="in">
+      <span class="before" id="bBefore"></span>
+      <span class="now" id="bNow"></span>
+      <span class="cap" id="bCap">WEEKEND</span>
+    </span>
+  </div>
+
+
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-shadow" aria-hidden="true"></div>
+
+  <div class="cast-fries" aria-hidden="true"><img id="castFriesImg" src="/assets/cutouts/ads2-pilot/hero-fries.png" alt=""></div>
+  <div class="cast-juice" aria-hidden="true"><img id="castJuiceImg" src="/assets/cutouts/ads2-pilot/hero-juice.png" alt=""></div>
+
+
+  <span class="float f1" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g><ellipse cx="22" cy="30" rx="9" ry="5.5" transform="rotate(18 22 30)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="52" cy="22" rx="9" ry="5.5" transform="rotate(-12 52 22)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="76" cy="38" rx="9" ry="5.5" transform="rotate(24 76 38)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="34" cy="62" rx="9" ry="5.5" transform="rotate(-20 34 62)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="64" cy="68" rx="9" ry="5.5" transform="rotate(10 64 68)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="46" cy="44" rx="9" ry="5.5" transform="rotate(-4 46 44)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/></g></svg>
+  </span>
+
+  <span class="float f2" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g><ellipse cx="22" cy="30" rx="9" ry="5.5" transform="rotate(18 22 30)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="52" cy="22" rx="9" ry="5.5" transform="rotate(-12 52 22)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="76" cy="38" rx="9" ry="5.5" transform="rotate(24 76 38)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="34" cy="62" rx="9" ry="5.5" transform="rotate(-20 34 62)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="64" cy="68" rx="9" ry="5.5" transform="rotate(10 64 68)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="46" cy="44" rx="9" ry="5.5" transform="rotate(-4 46 44)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/></g></svg>
+  </span>
+
+  <span class="float f3" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><path d="M50 6C54 34 66 46 94 50 66 54 54 66 50 94 46 66 34 54 6 50 34 46 46 34 50 6z" fill="#FFE08A"/></svg>
+  </span>
+
+  <div class="lock">
+    <span class="mark"></span>
+    <span class="site"></span>
+  </div>
+
+  <div class="footer">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 12c4-4 10-3 13 1l7 10c3 4 2 9-2 12l-6 5c4 8 10 14 18 18l5-6c3-4 8-5 12-2l10 7c4 3 5 9 1 13l-6 6c-5 5-13 6-20 2C40 68 26 54 16 38 12 31 12 22 18 18z" fill="currentColor"/></svg>
+    <span id="contactText"></span>
+    <span class="sep" id="sep1"></span>
+    <span id="hoursText"></span>
+  </div>
+
+</div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* T07 — data contract:
+   headline [line1, line2] · subline · star{before, now, cap} ·
+   hero{src, rotate, height} · cast{fries, juice} (optional src overrides) ·
+   contact{whatsapp, hours} · site.                                           */
+(function () {
+  'use strict';
+  const pick = (v) => (v == null ? '' : (typeof v === 'string' ? v : ''));
+
+  Studio.boot(async (ctx) => {
+    const { brand, data, size } = ctx;
+
+    document.querySelector('.lock .mark').innerHTML =
+      `<img src="/brands/${brand.id}/${brand.logoLight || brand.logo}" alt="">`;
+    document.querySelector('.lock .site').textContent = pick(data.site) || brand.displayName || brand.id;
+
+    const hl = Array.isArray(data.headline) ? data.headline.map(String) : null;
+    const h1 = document.getElementById('headline');
+    h1.innerHTML = hl
+      ? `<span class="l1">${hl[0]}</span><span class="l2">${hl[1] || ''}</span>`
+      : `<span class="l1">${pick(data.headline) || 'WEEKEND'}</span><span class="l2">COMBO</span>`;
+    const k = Math.min(1, (size.width * 0.86) / h1.scrollWidth);
+    if (k < 1) h1.style.fontSize = `${parseFloat(getComputedStyle(h1).fontSize) * k}px`;
+
+    const subsi = document.getElementById('subsi');
+    if (data.subline) { subsi.textContent = pick(data.subline); subsi.hidden = false; }
+
+    const hero = data.hero || {};
+    document.getElementById('hero').src = hero.src || '';
+    hero.rotate != null && document.getElementById('canvas').style.setProperty('--hero-rot', `${hero.rotate}deg`);
+    hero.height && document.getElementById('canvas').style.setProperty('--t07-hero-h', String(hero.height));
+
+    const cast = data.cast || {};
+    if (cast.fries) document.getElementById('castFriesImg').src = cast.fries;
+    if (cast.juice) document.getElementById('castJuiceImg').src = cast.juice;
+
+    const star = data.star || {};
+    if (star.now) {
+      const bBefore = document.getElementById('bBefore');
+      bBefore.innerHTML = star.before
+        ? `${pick(star.beforeLabel) || 'BEFORE'} <s>${pick(star.before)}</s>`
+        : (pick(star.beforeLabel) || 'BEFORE');
+      document.getElementById('bNow').textContent = pick(star.now);
+      document.getElementById('bCap').textContent = pick(star.cap) || 'WEEKEND COMBO';
+      document.getElementById('burst').hidden = false;
+    } else document.getElementById('burst').remove();
+
+    document.getElementById('contactText').textContent =
+      pick(data.contact && data.contact.whatsapp) || pick(brand.contact && brand.contact.whatsapp) || '';
+    const hours = document.getElementById('hoursText');
+    if (data.contact && data.contact.hours) hours.textContent = pick(data.contact.hours);
+    else document.getElementById('sep1').remove(), hours.remove();
+  });
+})();
+</script>
+</body>
+</html>

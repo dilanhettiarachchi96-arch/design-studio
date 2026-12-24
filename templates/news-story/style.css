@@ -1,0 +1,25 @@
+/* news-story — 1080×1920. Vertical space is plentiful but the middle of a story
+   is usually covered by platform UI (reply box, profile row), so the headline
+   sits low, the excerpt is capped at four lines, and the stack keeps clear of
+   the centre band. */
+
+body[data-size="story"] .news .stack { padding-bottom: 4vh; }
+body[data-size="story"] .news .excerpt { font-size: 27px; max-width: 32ch; }
+body[data-size="story"] .news[data-variant="2"] .stack { padding-bottom: calc(46% + var(--sp-6)); }
+body[data-size="story"] .news[data-variant="4"] .stack { max-width: 86%; }
+body[data-size="story"] .news[data-variant="5"] .headline { max-width: 16ch; }
+body[data-size="story"] .news .chip { font-size: 18px; }
+
+/* Keep clear of the platform's centre chrome on covers. */
+body[data-size="story"] .news[data-variant="1"] .content { grid-template-rows: auto 1.15fr auto; }
+body[data-size="story"] .news[data-variant="4"] .content { grid-template-rows: auto 1.1fr auto; }
+
+.news.no-photo .photo-layer {
+  background:
+    radial-gradient(140% 120% at 30% 12%, color-mix(in srgb, var(--brand-primary) 92%, #fff) 0%,
+                    var(--brand-primary) 44%, color-mix(in srgb, var(--brand-primary) 52%, #000) 100%);
+}
+.news.no-photo .photo-layer::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(160deg, rgba(255,255,255,0.05) 0 18px, rgba(255,255,255,0) 18px 36px);
+}

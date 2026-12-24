@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Thumbnail data",
+  "type": "object",
+  "required": ["title"],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "description": "The hook. Plain string or per-language object. Keep it short enough to read at 210px wide.",
+      "oneOf": [
+        { "type": "string", "minLength": 2, "maxLength": 90 },
+        {
+          "type": "object", "additionalProperties": false, "minProperties": 1,
+          "properties": {
+            "si": { "type": "string", "maxLength": 90 },
+            "en": { "type": "string", "maxLength": 90 },
+            "ta": { "type": "string", "maxLength": 90 }
+          }
+        }
+      ]
+    },
+    "lang": { "enum": ["si", "en", "ta"] },
+    "subtitle": { "type": "string", "maxLength": 120, "description": "One supporting line; dropped first if space runs out." },
+    "series": { "type": "string", "maxLength": 40, "description": "Series or playlist label, e.g. \"O/L MATHS\". A <ZERO WIDTH> series label signals a set, not a one-off." },
+    "episode": { "oneOf": [{ "type": "string", "maxLength": 8 }, { "type": "number" }], "description": "Episode number, printed with the brand bar." },
+    "badge": { "type": "string", "maxLength": 18, "description": "Corner badge, e.g. \"NEW\" / \"නොමිලේ\"." },
+    "stamp": { "type": "string", "maxLength": 22, "description": "Outlined stamp, e.g. \"PART 01\"." },
+    "cta": { "type": "string", "maxLength": 26, "description": "Pill-shaped call to action, e.g. \"බලන්න →\"." },
+    "image": { "type": "string", "description": "Background photo path or URL." },
+    "imageFocal": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "subject": {
+      "description": "Subject layer. Either a ready cutout PNG path, or {\"cutout\": \"photo.jpg\"} to have the studio remove the background (rembg) before rendering.",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object", "additionalProperties": false, "required": ["cutout"],
+          "properties": { "cutout": { "type": "string" } }
+        }
+      ]
+    },
+    "subjectFit": { "enum": ["contain", "cover"], "description": "How the subject fills its column (default contain)." },
+    "site": { "type": "string", "maxLength": 40 },
+    "variant": { "type": "integer", "minimum": 1, "maximum": 5 }
+  }
+}

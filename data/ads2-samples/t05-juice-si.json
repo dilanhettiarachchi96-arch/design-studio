@@ -1,0 +1,24 @@
+{
+  "brand": "food-red",
+  "template": "T05",
+  "lang": "si",
+  "site": "FOOD RED",
+  "word": "JUICE",
+  "kicker": "COLD PRESSED · DAILY",
+  "headline": "නැවුම් යුෂ, <em>සිසිල් හිත</em>",
+  "subline": "දිනපතා නැවුම් පලතුරුවලින් සකසන — කෘතිම රසකාරක නැත.",
+  "items": [
+    { "name": "තැඹිලි යුෂ (L)", "price": "රු. 450" },
+    { "name": "දෙහි සිසිල්", "price": "රු. 390" },
+    { "name": "අන්නාසි බ්ලෙන්ඩ්", "price": "රු. 490" }
+  ],
+  "cta": "දැන්ම අමතන්න",
+  "contact": { "whatsapp": "076 19 35 808" },
+  "hero": {
+    "src": "assets/cutouts/ads2-pilot/hero-juice.png",
+    "rotate": -3,
+    "left": "13%",
+    "top": "47%",
+    "height": "44%"
+  }
+}

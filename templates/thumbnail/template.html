@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>thumbnail</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="canvas" class="thumb">
+  <!-- background: photo, cutout subject or brand gradient -->
+  <div class="bg"><img id="bg" alt=""></div>
+  <div class="wash"></div>
+  <div class="rays" aria-hidden="true"></div>
+
+  <div class="frame">
+    <div class="lede">
+      <div class="series" id="series" hidden></div>
+      <h1 class="title" id="title" data-fit></h1>
+      <div class="sub" id="sub" hidden></div>
+      <div class="cta" id="cta" hidden></div>
+    </div>
+    <div class="hero" id="hero">
+      <img id="subject" alt="">
+      <div class="pedestal" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="badge" id="badge" hidden></div>
+  <div class="stamp" id="stamp" hidden></div>
+
+  <div class="brandbar">
+    <span class="mark"></span>
+    <span class="name"></span>
+    <span class="rule" aria-hidden="true"></span>
+    <span class="episode" id="episode" hidden></span>
+  </div>
+</div>
+
+<div id="studio-error"></div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* ==========================================================================
+   Thumbnail renderer — five layouts on one 1280×720 canvas.
+
+   Priority when space runs out: the title never shrinks below the readable
+   floor; the subtitle is dropped, then the series line. A subject cutout is
+   scaled from its own aspect so a portrait photo is never squashed.
+   ========================================================================== */
+(function () {
+  'use strict';
+  const pick = (field, lang) => {
+    if (field == null) return '';
+    if (typeof field === 'string') return field;
+    if (typeof field === 'object') {
+      for (const k of [lang, 'si', 'ta', 'en'].filter(Boolean)) {
+        if (typeof field[k] === 'string' && field[k].trim()) return field[k];
+      }
+    }
+    return '';
+  };
+
+  Studio.boot(async (ctx) => {
+    const { brand, data, variant, sizeKey } = ctx;
+    const canvas = document.getElementById('canvas');
+    const meta = ctx.meta;
+    canvas.dataset.variant = String(variant);
+    const lang = typeof data.lang === 'string' ? data.lang : null;
+
+    const title = pick(data.title, lang);
+    const subtitle = pick(data.subtitle, lang);
+    const series = pick(data.series, lang);
+
+    /* --- brand typesetting: heavy display face for the hook ---------------- */
+    const siteName = data.site || brand.displayName;
+    document.querySelector('.brandbar .name').innerHTML = Studio.markScript(siteName);
+    document.querySelector('.brandbar .mark').innerHTML =
+      `<img src="/brands/${brand.id}/${variant >= 2 && brand.logoLight ? brand.logoLight : (brand.logo)}" alt="">`;
+
+    /* --- background -------------------------------------------------------- */
+    const bg = document.getElementById('bg');
+    if (data.image) {
+      bg.src = data.image;
+      Studio.cover(bg, { focal: data.imageFocal || [0.5, 0.5] });
+    } else {
+      canvas.classList.add('no-bg');
+      bg.remove();
+    }
+
+    /* --- subject cutout or inset photo ------------------------------------ */
+    const subject = document.getElementById('subject');
+    const hero = document.getElementById('hero');
+    if (data.subject) {
+      subject.src = data.subject;
+      subject.style.objectFit = data.subjectFit || 'contain';
+      subject.style.objectPosition = 'bottom center';
+    } else {
+      hero.remove();
+      canvas.classList.add('no-hero');
+    }
+
+    /* --- text ------------------------------------------------------------- */
+    const titleEl = document.getElementById('title');
+    const titleLang = Studio.scriptOf(title);
+    titleEl.innerHTML = /<[a-z][^>]*>/i.test(title) ? title : Studio.markScript(title || 'Untitled');
+    titleEl.classList.add(titleLang);
+
+    const seriesEl = document.getElementById('series');
+    if (series) { seriesEl.innerHTML = Studio.markScript(series); seriesEl.hidden = false; } else seriesEl.remove();
+
+    const subEl = document.getElementById('sub');
+    if (subtitle && variant !== 4) {
+      subEl.innerHTML = Studio.markScript(subtitle);
+      subEl.classList.add(Studio.scriptOf(subtitle));
+      subEl.hidden = false;
+    } else subEl.remove();
+
+    const ctaEl = document.getElementById('cta');
+    if (data.cta) { ctaEl.textContent = data.cta; ctaEl.hidden = false; } else ctaEl.remove();
+
+    const badgeEl = document.getElementById('badge');
+    if (data.badge) { badgeEl.textContent = data.badge; badgeEl.hidden = false; } else badgeEl.remove();
+
+    const stampEl = document.getElementById('stamp');
+    if (data.stamp) { stampEl.textContent = data.stamp; stampEl.hidden = false; } else stampEl.remove();
+
+    const epEl = document.getElementById('episode');
+    if (data.episode != null && data.episode !== '') {
+      epEl.textContent = `EP ${data.episode}`;
+      epEl.hidden = false;
+    } else epEl.remove();
+
+    /* --- fit the title into the space the layout actually leaves ---------- */
+    const lede = document.querySelector('.lede');
+    const cs = getComputedStyle(document.body);
+    const max = parseFloat(cs.getPropertyValue('--thumb-title')) || 120;
+    const min = parseFloat(cs.getPropertyValue('--thumb-title-min')) || 44;
+    const lineHeight = titleLang === 'si' ? 1.24 : titleLang === 'ta' ? 1.22 : 1.02;
+
+    const budget = () => {
+      const box = lede.getBoundingClientRect();
+      const kids = [...lede.children].filter((el) => el !== titleEl);
+      const gap = parseFloat(getComputedStyle(lede).rowGap) || 0;
+      const others = kids.reduce((sum, el) => sum + el.getBoundingClientRect().height, 0)
+        + gap * Math.max(0, lede.children.length - 1);
+      return Math.max(0, Math.floor(box.height - others - 4));
+    };
+
+    const tryFit = () => {
+      const h = budget();
+      titleEl.dataset.fitHeight = String(h);
+      const size = Studio.autofit(titleEl, { max, min, lineHeight });
+      return { size, fits: titleEl.scrollHeight <= h + 1, h };
+    };
+
+    let fit = tryFit();
+    const dropped = [];
+    if (!fit.fits && subEl.parentElement) { subEl.remove(); dropped.push('subtitle'); fit = tryFit(); }
+    if (!fit.fits && seriesEl.parentElement) { seriesEl.remove(); dropped.push('series'); fit = tryFit(); }
+    if (!fit.fits) {
+      titleEl.classList.add(sizeKey === 'hd' ? 'clamp-3' : 'clamp-4');
+      titleEl.style.maxHeight = `${fit.h}px`;
+    }
+    if (dropped.length) canvas.dataset.dropped = dropped.join(',');
+    titleEl.dataset.fittedSize = String(Math.round(fit.size));
+
+    /* --- readability: raise the wash only when the photo fights the text --- */
+    const ledeBox = document.querySelector('.lede');
+    const probe = Studio.readability(ledeBox, '#ffffff', {
+      image: data.image ? bg : null, focal: data.imageFocal || [0.5, 0.5], wantRatio: 4.5,
+    });
+    const wash = document.querySelector('.wash');
+    const base = { 1: 0.62, 2: 0.62, 3: 0.55, 4: 0.5, 5: 0.72 }[variant] || 0.55;
+    wash.style.setProperty('--wash-alpha', String(Math.min(0.96, base + (probe.alpha || 0) * 0.5).toFixed(2)));
+    canvas.dataset.readability = `${probe.ratio} (alpha ${probe.alpha}, bright ${probe.bright})`;
+  });
+})();
+</script>
+</body>
+</html>

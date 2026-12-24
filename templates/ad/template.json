@@ -1,0 +1,19 @@
+{
+  "id": "ad",
+  "name": "Ad — square · story · landscape",
+  "description": "One data file, three placements, one command. Product photo, headline, price (with a struck-through 'was'), CTA, WhatsApp and logo. Variants for product-led and text-only ads.",
+  "sizes": {
+    "square": { "width": 1080, "height": 1080, "unit": "px" },
+    "story": { "width": 1080, "height": 1920, "unit": "px" },
+    "landscape": { "width": 1920, "height": 1080, "unit": "px" }
+  },
+  "defaultSize": "square",
+  "variants": [
+    { "id": 1, "name": "photo-led", "note": "Background photo/product image with the copy over it." },
+    { "id": 2, "name": "product-led", "note": "Product image on top, copy underneath." },
+    { "id": 3, "name": "text-only", "note": "Solid brand field, no photography — for fast announcements." }
+  ],
+  "formats": ["png", "jpg"],
+  "defaultFormat": "png",
+  "pixelDensity": 2
+}

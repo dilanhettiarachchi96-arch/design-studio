@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><title>tex-stripes-diagonal</title><defs><pattern id="p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="14" fill="currentColor"/></pattern></defs><rect width="100" height="100" fill="url(#p)"/></svg>

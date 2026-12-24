@@ -1,0 +1,46 @@
+{
+  "$comment": "Design Studio local config. Machine-specific paths live here, never in code. Safe to edit.",
+  "outputRoot": "~/studio-output",
+  "disk": {
+    "hardFloorGB": 4,
+    "warnBelowGB": 6,
+    "maxSingleDownloadMB": 500
+  },
+  "render": {
+    "deviceScaleFactor": 2,
+    "jpgQuality": 92,
+    "chromiumChannel": "chrome",
+    "headless": true,
+    "timeoutMs": 45000,
+    "serverPort": 0
+  },
+  "fonts": {
+    "dir": "assets/fonts",
+    "extraFontDirs": [
+      "~/creator-ads-studio/fonts"
+    ],
+    "emoji": "NotoColorEmoji.ttf"
+  },
+  "python": {
+    "venv": "~/creator-ads-studio/venvs/rembg/bin/python",
+    "rembgModelDir": "~/creator-ads-studio/models/rembg",
+    "faceModel": "assets/models/face_detection_yunet_2023mar.onnx"
+  },
+  "cutout": {
+    "$comment": "Default cutout model. Allowed: u2net | isnet-general-use | birefnet-general (see models/rembg).",
+    "defaultModel": "isnet-general-use"
+  },
+  "upscale": {
+    "$comment": "Real-ESRGAN ncnn-vulkan binary + models, vendored under design/vendor/realesrgan (runs via Rosetta on Apple Silicon).",
+    "bin": "vendor/realesrgan/realesrgan-ncnn-vulkan",
+    "modelDir": "vendor/realesrgan/models"
+  },
+  "video": {
+    "$comment": "Remotion is reused from the existing vendored copy — nothing is downloaded.",
+    "remotionRoot": "~/creator-ads-studio/vendor",
+    "ffmpeg": "/opt/homebrew/bin/ffmpeg"
+  },
+  "ui": {
+    "port": 5177
+  }
+}

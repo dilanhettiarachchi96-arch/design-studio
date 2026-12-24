@@ -1,0 +1,28 @@
+{
+  "id": "lanka-ledger",
+  "displayName": "Lanka Ledger",
+  "shortName": "LL",
+  "tagline": "Business, markets and money",
+  "logo": "logo.svg",
+  "logoLight": "logo-light.svg",
+  "logoMode": "mark+text",
+  "colors": {
+    "primary": "#0E6F52",
+    "secondary": "#E0B252",
+    "bg": "#FFFFFF",
+    "text": "#12221C",
+    "accent": "#C2410C",
+    "onPrimary": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": "Lexend",
+    "body": "Lexend",
+    "latin": "Inter",
+    "display": "Lexend",
+    "mono": "JetBrains Mono"
+  },
+  "languages": ["si", "en", "ta"],
+  "contact": { "whatsapp": "", "website": "https://lankaledger.lk", "facebook": "" },
+  "style": { "radius": 14, "shadow": "soft", "overlay": "dark-gradient" },
+  "$comment": "Markets kit: deep green with gold accents, Lexend headings (humanist, reads well at small sizes)."
+}

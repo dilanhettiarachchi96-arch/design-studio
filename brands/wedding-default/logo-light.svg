@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Wedding Studio">
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <ellipse cx="64" cy="64" rx="30" ry="19" fill="none" stroke="#FFFFFF" stroke-width="2.6" transform="rotate(-28 64 64)"/>
+  <ellipse cx="64" cy="64" rx="30" ry="19" fill="none" stroke="#F0C6CC" stroke-width="2.6" transform="rotate(28 64 64)"/>
+  <path d="M64 8.5v9M59.5 13h9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+</svg>

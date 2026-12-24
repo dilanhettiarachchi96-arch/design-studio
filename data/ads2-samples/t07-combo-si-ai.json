@@ -1,0 +1,31 @@
+{
+  "$comment": "T07 DEMO DATA (ALL-AI heroes, designarena batch v2) — brand 'FOOD RED' is fictional; prices, hours, phone and claims are design placeholders, not real offers. Heroes = owner-stated AI-generated (designarena), u2net cutouts, PROOF-ONLY.",
+  "brand": "food-red",
+  "template": "T07",
+  "lang": "si",
+  "site": "FOOD RED",
+  "headline": [
+    "WEEKEND",
+    "COMBO"
+  ],
+  "subline": "සති අන්තයට බර්ගර් + ෆ්‍රයි + යුෂ!",
+  "star": {
+    "beforeLabel": "පෙර මිල",
+    "before": "රු. 1,690",
+    "now": "රු. 1,290",
+    "cap": "WEEKEND COMBO"
+  },
+  "hero": {
+    "src": "assets/cutouts/incoming/hero-burger__v2__u2net__x2__vibrant.png",
+    "rotate": -3,
+    "height": "40%"
+  },
+  "cast": {
+    "fries": "assets/cutouts/incoming/hero-fries__v2__u2net__x2__vibrant.png",
+    "juice": "assets/cutouts/incoming/hero-juice__v1__u2net__vibrant.png"
+  },
+  "contact": {
+    "whatsapp": "076 19 35 808",
+    "hours": "සති අන්තයේ 10AM – 11PM"
+  }
+}

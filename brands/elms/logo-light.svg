@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ELMS">
+  <rect width="128" height="128" rx="30" fill="#FFFFFF"/>
+  <g fill="#0B5FFF">
+    <rect x="32" y="32" width="64" height="15" rx="3.5"/>
+    <rect x="32" y="56.5" width="47" height="15" rx="3.5"/>
+    <rect x="32" y="81" width="54" height="15" rx="3.5"/>
+  </g>
+  <rect x="89" y="81" width="7" height="15" rx="3.5" fill="#FFB800"/>
+</svg>

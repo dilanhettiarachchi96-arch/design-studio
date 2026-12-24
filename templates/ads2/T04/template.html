@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>T04 — combo pattern bg</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="canvas" class="t04">
+
+  <div class="field" aria-hidden="true"></div>
+  <div class="pat" aria-hidden="true"></div>
+
+  <div class="lock">
+    <span class="mark"></span>
+    <span class="site"></span>
+  </div>
+  <p class="subsi" id="subsi" hidden></p>
+
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="cast-a" aria-hidden="true"><img id="castA" alt=""></div>
+  <div class="cast-b" aria-hidden="true"><img id="castB" alt=""></div>
+
+  <div class="hero-main" id="heroWrap"><img id="hero" alt=""></div>
+  <div class="hero-shadow" aria-hidden="true"></div>
+
+  <div class="sticker" id="sticker" hidden>
+    <span class="before" id="bBefore"></span>
+    <span class="now" id="bNow"></span>
+    <span class="cap" id="bCap">COMBO</span>
+  </div>
+
+  <p class="super" id="super">SUPER COMBO</p>
+
+  <div class="row">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 12c4-4 10-3 13 1l7 10c3 4 2 9-2 12l-6 5c4 8 10 14 18 18l5-6c3-4 8-5 12-2l10 7c4 3 5 9 1 13l-6 6c-5 5-13 6-20 2C40 68 26 54 16 38 12 31 12 22 18 18z" fill="currentColor"/></svg>
+    <span id="rowText"></span>
+    <span class="sep" id="sep1"></span>
+    <span id="rowPhone"></span>
+  </div>
+
+  <span class="float f1" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><path d="M50 6C54 34 66 46 94 50 66 54 54 66 50 94 46 66 34 54 6 50 34 46 46 34 50 6z" fill="#FFE08A"/></svg>
+  </span>
+
+  <span class="float f2" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><path d="M50 6C54 34 66 46 94 50 66 54 54 66 50 94 46 66 34 54 6 50 34 46 46 34 50 6z" fill="#FFE08A"/></svg>
+  </span>
+
+</div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* T04 — data contract:
+   site · superCombo · subline · price{before, now, cap} ·
+   hero{src, rotate, height} · cast[{src, rotate}, {src, rotate}] ·
+   contact{whatsapp, row}.                                                    */
+(function () {
+  'use strict';
+  const pick = (v) => (v == null ? '' : (typeof v === 'string' ? v : ''));
+
+  Studio.boot(async (ctx) => {
+    const { brand, data, size } = ctx;
+
+    document.querySelector('.lock .mark').innerHTML =
+      `<img src="/brands/${brand.id}/${brand.logoLight || brand.logo}" alt="">`;
+    document.querySelector('.lock .site').textContent = pick(data.site) || brand.displayName || brand.id;
+
+    const hero = data.hero || {};
+    document.getElementById('hero').src = hero.src || '';
+    hero.rotate != null && document.getElementById('canvas').style.setProperty('--hero-rot', `${hero.rotate}deg`);
+    hero.height && document.getElementById('canvas').style.setProperty('--t04-main-h', String(hero.height));
+
+    const cast = Array.isArray(data.cast) ? data.cast : [];
+    if (cast[0] && cast[0].src) document.getElementById('castA').src = cast[0].src;
+    if (cast[1] && cast[1].src) document.getElementById('castB').src = cast[1].src;
+
+    const price = data.price || {};
+    if (price.now) {
+      const bBefore = document.getElementById('bBefore');
+      bBefore.innerHTML = price.before
+        ? `<s>${pick(price.before)}</s>`
+        : '';
+      document.getElementById('bNow').textContent = pick(price.now);
+      document.getElementById('bCap').textContent = pick(price.cap) || 'COMBO';
+      document.getElementById('sticker').hidden = false;
+    } else document.getElementById('sticker').remove();
+
+    const sup = document.getElementById('super');
+    sup.textContent = pick(data.superCombo) || 'SUPER COMBO';
+    const k = Math.min(1, (size.width * 0.88) / sup.scrollWidth);
+    if (k < 1) sup.style.fontSize = `${parseFloat(getComputedStyle(sup).fontSize) * k}px`;
+
+    const sub = document.querySelector('.subsi');
+    if (sub) { if (data.subline) { sub.textContent = pick(data.subline); sub.hidden = false; } else sub.remove(); }
+
+    const c = data.contact || {};
+    document.getElementById('rowPhone').textContent = pick(c.whatsapp) || pick(brand.contact && brand.contact.whatsapp) || '';
+    const rt = document.getElementById('rowText');
+    if (c.row) rt.textContent = pick(c.row);
+    else document.getElementById('sep1').remove(), rt.remove();
+  });
+})();
+</script>
+</body>
+</html>

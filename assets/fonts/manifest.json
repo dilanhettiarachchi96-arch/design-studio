@@ -1,0 +1,221 @@
+{
+  "$comment": "Bundled font faces. Brand kits may only reference families listed here. Variable fonts declare a weight range.",
+  "families": {
+    "Noto Sans Sinhala": {
+      "file": "NotoSansSinhala-VF.ttf",
+      "weights": [100, 900],
+      "variable": true,
+      "scripts": ["si", "latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/notosanssinhala"
+    },
+    "Noto Serif Sinhala": {
+      "file": "NotoSerifSinhala-VF.ttf",
+      "weights": [100, 900],
+      "variable": true,
+      "scripts": ["si", "latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/notoserifsinhala"
+    },
+    "Noto Sans Tamil": {
+      "file": "NotoSansTamil-VF.ttf",
+      "weights": [100, 900],
+      "variable": true,
+      "scripts": ["ta", "latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/notosanstamil"
+    },
+    "Inter": {
+      "file": "Inter-VF.ttf",
+      "weights": [100, 900],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/inter"
+    },
+    "IBM Plex Sans": {
+      "file": "IBMPlexSans-VF.ttf",
+      "weights": [100, 700],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/ibmplexsans"
+    },
+    "Lexend": {
+      "file": "Lexend-VF.ttf",
+      "weights": [100, 900],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "reused from a shared OFL font cache"
+    },
+    "Lora": {
+      "file": "Lora-VF.ttf",
+      "weights": [400, 700],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "reused from a shared OFL font cache"
+    },
+    "JetBrains Mono": {
+      "file": "JetBrainsMono-VF.ttf",
+      "weights": [100, 800],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "reused from a shared OFL font cache"
+    },
+    "Fredoka": {
+      "file": "Fredoka-VF.ttf",
+      "weights": [300, 700],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "reused from a shared OFL font cache"
+    },
+    "Archivo Black": {
+      "file": "ArchivoBlack.ttf",
+      "weights": [400, 400],
+      "variable": false,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "reused from a shared OFL font cache"
+    },
+    "Abhaya Libre": {
+      "file": "AbhayaLibre-Regular.ttf",
+      "weights": [400, 400],
+      "variable": false,
+      "scripts": ["si", "latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/abhayalibre"
+    },
+    "Abhaya Libre Bold": {
+      "file": "AbhayaLibre-Bold.ttf",
+      "weights": [700, 700],
+      "variable": false,
+      "scripts": ["si", "latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/abhayalibre"
+    },
+    "Playfair Display": {
+      "file": "PlayfairDisplay-VF.ttf",
+      "weights": [400, 900],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/playfairdisplay"
+    },
+    "Montserrat": {
+      "file": "Montserrat-VF.ttf",
+      "weights": [100, 900],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/montserrat"
+    },
+    "Poppins": {
+      "file": "Poppins-Regular.ttf",
+      "weights": [400, 400],
+      "variable": false,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/poppins"
+    },
+    "Poppins Bold": {
+      "file": "Poppins-Bold.ttf",
+      "weights": [700, 700],
+      "variable": false,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/poppins"
+    },
+    "Bebas Neue": {
+      "file": "BebasNeue-Regular.ttf",
+      "weights": [400, 400],
+      "variable": false,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/bebasneue"
+    },
+    "Anton": {
+      "file": "Anton-Regular.ttf",
+      "weights": [400, 400],
+      "variable": false,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/anton"
+    },
+    "Fraunces": {
+      "file": "Fraunces-VF.ttf",
+      "weights": [100, 900],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/fraunces"
+    },
+    "Space Grotesk": {
+      "file": "SpaceGrotesk-VF.ttf",
+      "weights": [300, 700],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/spacegrotesk"
+    },
+    "Sora": {
+      "file": "Sora-VF.ttf",
+      "weights": [100, 800],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/sora"
+    },
+    "Manrope": {
+      "file": "Manrope-VF.ttf",
+      "weights": [200, 800],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/manrope"
+    },
+    "Oswald": {
+      "file": "Oswald-VF.ttf",
+      "weights": [200, 700],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/oswald"
+    },
+    "Yaldevi": {
+      "file": "Yaldevi-VF.ttf",
+      "weights": [200, 700],
+      "variable": true,
+      "scripts": ["si", "latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/yaldevi"
+    },
+    "Gemunu Libre": {
+      "file": "GemunuLibre-VF.ttf",
+      "weights": [200, 800],
+      "variable": true,
+      "scripts": ["si", "latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/gemunulibre"
+    },
+    "Bodoni Moda": {
+      "file": "BodoniModa-VF.ttf",
+      "weights": [400, 900],
+      "variable": true,
+      "scripts": ["latin"],
+      "license": "OFL-1.1",
+      "source": "google/fonts — ofl/bodonimoda"
+    },
+    "Noto Color Emoji": {
+      "file": "NotoColorEmoji.ttf",
+      "weights": [400, 400],
+      "variable": false,
+      "scripts": ["emoji"],
+      "license": "OFL-1.1",
+      "source": "reused from a shared OFL font cache (not copied — served from its own folder)"
+    }
+  }
+}

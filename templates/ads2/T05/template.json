@@ -1,0 +1,17 @@
+{
+  "id": "T05",
+  "name": "T05 — Giant word vertical",
+  "description": "Colour column on the left with a vertical giant word cut by the hero; right side headline block + item list with prices + CTA; fruit-slice floaters, some blurred. Ads2 pilot template.",
+  "sizes": {
+    "portrait": { "width": 1080, "height": 1350, "unit": "px" },
+    "square": { "width": 1080, "height": 1080, "unit": "px" },
+    "story": { "width": 1080, "height": 1920, "unit": "px" }
+  },
+  "defaultSize": "portrait",
+  "variants": [
+    { "id": 1, "name": "vertical-word", "note": "Menu-led: vertical display word + price list." }
+  ],
+  "formats": ["png", "jpg"],
+  "defaultFormat": "png",
+  "pixelDensity": 2
+}

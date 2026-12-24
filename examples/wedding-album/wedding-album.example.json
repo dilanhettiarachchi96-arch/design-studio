@@ -1,0 +1,25 @@
+{
+  "title": "නිමේෂා & කසුන්",
+  "couple": "නිමේෂා & කසුන්",
+  "subtitle": "අපගේ විවාහ මංගල්‍යය",
+  "date": "2026-08-14",
+  "venue": "මහනුවර — වික්ටෝරියා උද්‍යානය",
+  "page": "a4-landscape",
+  "photoLayout": "auto",
+  "marginMm": 14,
+  "dedication": "අපගේ ජීවිතයේ මේ සුන්දරම දිනයේ අප සමඟ රැඳී සිටි සැමට — ආදරයෙන්.",
+  "thanksText": "අපගේ දිනය සුන්දර කළ සැමට ස්තූතියි.",
+  "footer": "තොරතුරු: 076 19 35 808",
+  "photos": [
+    "../assets/frames/sweep-1.jpg",
+    "../assets/frames/portrait-1.jpg",
+    "../assets/frames/portrait-2.jpg",
+    "../assets/frames/portrait-3.jpg",
+    "../assets/frames/scene-8.jpg",
+    "../assets/frames/portrait-5.jpg",
+    "../assets/frames/scene-20.jpg",
+    "../assets/frames/portrait-6.jpg",
+    "../assets/frames/scene-32.jpg",
+    "../assets/frames/portrait-7.jpg"
+  ]
+}

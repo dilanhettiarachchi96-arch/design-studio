@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>T03 — combo deal badge</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="canvas" class="t03">
+
+  <div class="field" aria-hidden="true"></div>
+  <div class="dots" aria-hidden="true"></div>
+
+
+  <span class="float f1" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g><ellipse cx="22" cy="30" rx="9" ry="5.5" transform="rotate(18 22 30)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="52" cy="22" rx="9" ry="5.5" transform="rotate(-12 52 22)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="76" cy="38" rx="9" ry="5.5" transform="rotate(24 76 38)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="34" cy="62" rx="9" ry="5.5" transform="rotate(-20 34 62)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="64" cy="68" rx="9" ry="5.5" transform="rotate(10 64 68)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="46" cy="44" rx="9" ry="5.5" transform="rotate(-4 46 44)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/></g></svg>
+  </span>
+
+  <span class="float f2" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g><ellipse cx="22" cy="30" rx="9" ry="5.5" transform="rotate(18 22 30)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="52" cy="22" rx="9" ry="5.5" transform="rotate(-12 52 22)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="76" cy="38" rx="9" ry="5.5" transform="rotate(24 76 38)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="34" cy="62" rx="9" ry="5.5" transform="rotate(-20 34 62)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="64" cy="68" rx="9" ry="5.5" transform="rotate(10 64 68)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="46" cy="44" rx="9" ry="5.5" transform="rotate(-4 46 44)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/></g></svg>
+  </span>
+
+  <span class="float f3" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><path d="M50 6C54 34 66 46 94 50 66 54 54 66 50 94 46 66 34 54 6 50 34 46 46 34 50 6z" fill="#FFE08A"/></svg>
+  </span>
+
+  <span class="float f4" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g><ellipse cx="22" cy="30" rx="9" ry="5.5" transform="rotate(18 22 30)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="52" cy="22" rx="9" ry="5.5" transform="rotate(-12 52 22)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="76" cy="38" rx="9" ry="5.5" transform="rotate(24 76 38)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="34" cy="62" rx="9" ry="5.5" transform="rotate(-20 34 62)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="64" cy="68" rx="9" ry="5.5" transform="rotate(10 64 68)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/><ellipse cx="46" cy="44" rx="9" ry="5.5" transform="rotate(-4 46 44)" fill="#F6E7C8" stroke="#D9B97E" stroke-width="1"/></g></svg>
+  </span>
+
+  <div class="lock">
+    <span class="mark"></span>
+    <span class="site"></span>
+  </div>
+  <span class="kicker" id="kicker" hidden></span>
+
+  <div class="head">
+    <span class="combo" id="line1"></span>
+    <span class="deal" id="line2"></span>
+    <svg class="brush" viewBox="0 0 100 12" aria-hidden="true">
+      <path d="M2 8c22-5 50-6 96-3" fill="none" stroke="currentColor" stroke-width="3.4"
+            stroke-linecap="round" style="color: var(--brand-secondary)"/>
+    </svg>
+    <p class="subsi" id="subsi" hidden></p>
+  </div>
+
+  <div class="hero-main" id="heroMain"><img id="heroMainImg" alt=""></div>
+  <div class="cast-a" id="castA"><img id="castAImg" alt=""></div>
+  <div class="cast-b" id="castB"><img id="castBImg" alt=""></div>
+
+  <div class="badge" id="badge" hidden>
+    <span class="cap" id="badgeCap">COMBO</span>
+    <span class="now" id="badgeNow"></span>
+    <span class="was" id="badgeWas" hidden></span>
+  </div>
+
+  <span class="order" id="order" hidden></span>
+
+
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-shadow" aria-hidden="true"></div>
+
+  <div class="footer">
+    <span class="fitem" id="f1"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="8"/><path d="M50 26v26l18 10" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></span>
+    <span class="divider" aria-hidden="true"></span>
+    <span class="fitem" id="f2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 30h44v40H6zM50 40h22l16 16v14H50z" fill="currentColor"/><circle cx="24" cy="76" r="8" fill="currentColor"/><circle cx="72" cy="76" r="8" fill="currentColor"/><circle cx="24" cy="76" r="3" fill="#3a0f0f"/><circle cx="72" cy="76" r="3" fill="#3a0f0f"/></svg><span></span></span>
+    <span class="divider" aria-hidden="true"></span>
+    <span class="fitem" id="f3"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 12c4-4 10-3 13 1l7 10c3 4 2 9-2 12l-6 5c4 8 10 14 18 18l5-6c3-4 8-5 12-2l10 7c4 3 5 9 1 13l-6 6c-5 5-13 6-20 2C40 68 26 54 16 38 12 31 12 22 18 18z" fill="currentColor"/></svg><span></span></span>
+  </div>
+
+</div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* T03 — data contract:
+   headline [line1, line2] (defaults COMBO / DEAL) · kicker · subsi ·
+   price{now,before,cap} · cta · contact{whatsapp} · 
+   hero{src, rotate} + cast[{src, rotate} x2] · footer [3 strings] ·
+   site · callbacks: heroHeight/aHeight/bHeight as CSS values.             */
+(function () {
+  'use strict';
+  const pick = (v) => (v == null ? '' : (typeof v === 'string' ? v : ''));
+
+  Studio.boot(async (ctx) => {
+    const { brand, data, size } = ctx;
+    const canvas = document.getElementById('canvas');
+    const W = size.width;
+
+    document.querySelector('.lock .mark').innerHTML =
+      `<img src="/brands/${brand.id}/${brand.logoLight || brand.logo}" alt="">`;
+    document.querySelector('.lock .site').textContent =
+      pick(data.site) || brand.displayName || brand.id;
+
+    const kicker = document.getElementById('kicker');
+    if (data.kicker) { kicker.textContent = pick(data.kicker); kicker.hidden = false; }
+
+    /* two-colour headline */
+    const hl = Array.isArray(data.headline) ? data.headline.map(String) : null;
+    document.getElementById('line1').textContent = hl ? hl[0] : (pick(data.headline) || 'COMBO');
+    document.getElementById('line2').textContent = hl && hl[1] ? hl[1] : 'DEAL';
+    const line1 = document.getElementById('line1'), line2 = document.getElementById('line2');
+    const lang1 = ctx.scriptOf(line1.textContent + line2.textContent);
+    if (lang1 !== 'en') {
+      line1.style.fontFamily = 'var(--font-si)'; line2.style.fontFamily = 'var(--font-si)';
+    }
+    /* keep the pair on one visual width: shrink the longer line */
+    const w1 = line1.scrollWidth, w2 = line2.scrollWidth;
+    const base = parseFloat(getComputedStyle(line1).fontSize);
+    const cap = W * 0.52;
+    const k = Math.min(1, cap / Math.max(w1, w2));
+    if (k < 1) {
+      line1.style.fontSize = `${base * k}px`;
+      line2.style.fontSize = `${base * k}px`;
+    }
+
+    const subsi = document.getElementById('subsi');
+    if (data.subsi) { subsi.textContent = pick(data.subsi); subsi.hidden = false; }
+
+    /* hero trio */
+    const hero = data.hero || {};
+    document.getElementById('heroMainImg').src = hero.src || '';
+    hero.rotate != null && canvas.style.setProperty('--main-rot', `${hero.rotate}deg`);
+    hero.height && canvas.style.setProperty('--t03-main-h', String(hero.height));
+    const cast = Array.isArray(data.cast) ? data.cast.slice(0, 2) : [];
+    if (cast[0] && cast[0].src) {
+      document.getElementById('castAImg').src = cast[0].src;
+      cast[0].rotate != null && canvas.style.setProperty('--a-rot', `${cast[0].rotate}deg`);
+    } else document.getElementById('castA').remove();
+    if (cast[1] && cast[1].src) {
+      document.getElementById('castBImg').src = cast[1].src;
+      cast[1].rotate != null && canvas.style.setProperty('--b-rot', `${cast[1].rotate}deg`);
+    } else document.getElementById('castB').remove();
+
+    /* price badge */
+    const price = data.price || {};
+    const now = pick(price.now) || pick(price);
+    if (now) {
+      document.getElementById('badgeNow').textContent = now;
+      document.getElementById('badgeCap').textContent = pick(price.cap) || 'COMBO';
+      const was = document.getElementById('badgeWas');
+      if (price.before) { was.textContent = pick(price.before); was.hidden = false; }
+      document.getElementById('badge').hidden = false;
+    }
+
+    /* order pill */
+    const ctaText = pick(data.cta);
+    if (ctaText) { const o = document.getElementById('order'); o.textContent = ctaText; o.hidden = false; }
+
+    /* footer strip */
+    const footer = Array.isArray(data.footer) ? data.footer.slice(0, 3).map(String)
+      : [ 'හැමදාම 10AM – 10PM', 'නොමිලේ බෙදාහැරීම',
+          pick(data.contact && data.contact.whatsapp) || '076 19 35 808' ];
+    ['f1', 'f2', 'f3'].forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (footer[i]) el.querySelector('span').textContent = footer[i];
+      else el.remove();
+    });
+  });
+})();
+</script>
+</body>
+</html>

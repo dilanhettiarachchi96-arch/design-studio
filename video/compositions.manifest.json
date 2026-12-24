@@ -1,0 +1,77 @@
+{
+  "$comment": "Single source of truth for `studio video`. The CLI reads this for `video list` and validates render requests against it; render.mjs reads it to resolve flags. Keep IDs in sync with src/index.ts.",
+  "fpsOptions": [24, 25, 30, 60],
+  "defaultFps": 30,
+  "sizes": {
+    "landscape": { "width": 1920, "height": 1080 },
+    "vertical": { "width": 1080, "height": 1920 }
+  },
+  "compositions": [
+    {
+      "id": "Intro",
+      "name": "Channel intro",
+      "description": "Logo reveal, channel name and tagline on the brand wash. Spring-settled, no overshoot.",
+      "defaultDurationSec": 4,
+      "durationRangeSec": [3, 5],
+      "supportsVertical": true,
+      "supportsTransparent": false,
+      "exampleData": "examples/video-intro.json",
+      "beats": ["mark pops 0.35s", "wordmark rises 0.5s", "rule wipes 0.8s", "tagline fades 1.0s"]
+    },
+    {
+      "id": "Outro",
+      "name": "Outro / next video",
+      "description": "Thank-you message, handle, schedule and a labelled next-video slot with a countdown bar.",
+      "defaultDurationSec": 7,
+      "durationRangeSec": [5, 12],
+      "supportsVertical": true,
+      "supportsTransparent": false,
+      "exampleData": "examples/video-outro.json",
+      "durationRule": "scales with the thank-you line: holdForTitle(title) + 1.5s"
+    },
+    {
+      "id": "LowerThird",
+      "name": "Lower third (name + role)",
+      "description": "Name and role in a brand panel, designed to overlay other footage. ProRes 4444 with a real alpha channel.",
+      "defaultDurationSec": 6,
+      "durationRangeSec": [3, 12],
+      "supportsVertical": true,
+      "supportsTransparent": true,
+      "exampleData": "examples/video-lower-third.json",
+      "notes": "12% clear space from the frame edges so YouTube's own chrome never covers it."
+    },
+    {
+      "id": "Subscribe",
+      "name": "Subscribe + bell",
+      "description": "Subscribe pill with an animated SVG bell, optional handle. Alpha-capable overlay.",
+      "defaultDurationSec": 3,
+      "durationRangeSec": [2, 6],
+      "supportsVertical": true,
+      "supportsTransparent": true,
+      "exampleData": "examples/video-subscribe.json",
+      "notes": "The bell is SVG, not an emoji, so it renders identically on every machine."
+    },
+    {
+      "id": "EndScreen",
+      "name": "End screen (20 s)",
+      "description": "Thank-you text plus dashed slots matching YouTube's own end-screen element rectangles, with a countdown bar.",
+      "defaultDurationSec": 20,
+      "durationRangeSec": [10, 30],
+      "supportsVertical": false,
+      "supportsTransparent": false,
+      "exampleData": "examples/video-end-screen.json",
+      "notes": "Slots follow YouTube's element geometry inside the 1920×1080 safe zone (16:9 at 640×360, 1:1 at 340×340)."
+    },
+    {
+      "id": "ChapterCard",
+      "name": "Chapter / lesson title card",
+      "description": "Lesson number, subject chip and an auto-fitted title (Sinhala/Tamil aware). Duration grows with the title.",
+      "defaultDurationSec": 3.4,
+      "durationRangeSec": [2.2, 8],
+      "supportsVertical": true,
+      "supportsTransparent": false,
+      "exampleData": "examples/video-chapter-card.json",
+      "durationRule": "clamp(2.4s, holdForTitle(title) + 0.4s, 7.9s)"
+    }
+  ]
+}

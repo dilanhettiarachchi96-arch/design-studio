@@ -1,0 +1,36 @@
+{
+  "id": "news-default",
+  "displayName": "Your Brand News",
+  "shortName": "YBN",
+  "tagline": "Breaking · Sinhala / English / Tamil",
+  "logo": "logo.svg",
+  "logoLight": "logo-light.svg",
+  "logoMode": "mark+text",
+  "colors": {
+    "primary": "#C8103A",
+    "secondary": "#F5C200",
+    "bg": "#FFFFFF",
+    "text": "#0E1116",
+    "accent": "#0B5FFF",
+    "onPrimary": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": "Noto Sans Sinhala",
+    "body": "Noto Sans Sinhala",
+    "latin": "Inter",
+    "display": "Archivo Black",
+    "mono": "JetBrains Mono"
+  },
+  "languages": ["si", "en", "ta"],
+  "contact": {
+    "whatsapp": "",
+    "website": "https://example.lk",
+    "facebook": ""
+  },
+  "style": {
+    "radius": 10,
+    "shadow": "soft",
+    "overlay": "dark-gradient"
+  },
+  "$comment": "Neutral news brand for bulk social cards. Replace the name, colours and logo for each real site."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "news-story",
+  "name": "News card — story / reel cover (1080×1920)",
+  "description": "Vertical card for Instagram Stories, WhatsApp status and Shorts covers. Leaves the middle third calm so platform UI never fights the headline.",
+  "sizes": {
+    "story": { "width": 1080, "height": 1920, "unit": "px" }
+  },
+  "defaultSize": "story",
+  "variants": [
+    { "id": 1, "name": "photo-hero", "note": "Full-bleed photo, headline low and large." },
+    { "id": 2, "name": "split-panel", "note": "Text block on paper with the photo filling the lower half." },
+    { "id": 3, "name": "news-band", "note": "Masthead band, tall photo, brand headline band." },
+    { "id": 4, "name": "magazine-cover", "note": "Centred stack over a vignette — reads like a cover." },
+    { "id": 5, "name": "duotone-impact", "note": "Brand-tinted monochrome with the biggest type of the set." }
+  ],
+  "formats": ["png", "jpg"],
+  "defaultFormat": "png",
+  "pixelDensity": 2
+}

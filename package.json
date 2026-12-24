@@ -1,0 +1,30 @@
+{
+  "name": "studio-design",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Design Studio — HTML/CSS templates + brand kits rendered to PNG/JPG/PDF via Playwright (system Chrome). No Adobe, all local.",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "studio": "./bin/studio"
+  },
+  "scripts": {
+    "studio": "node src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "test:unit": "node --test tests/news-unit.test.mjs",
+    "test:worker": "node --test worker/tests/worker.test.mjs",
+    "worker": "node worker/src/index.ts",
+    "doctor": "node src/cli.ts doctor",
+    "list": "node src/cli.ts list"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}

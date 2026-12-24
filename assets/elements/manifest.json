@@ -1,0 +1,1208 @@
+{
+  "$comment": "Procedural SVG elements (AD2 Ph3). currentColor = recolourable per brand. Count target >= 120.",
+  "generated": "2026-12-08",
+  "count": 129,
+  "items": [
+    {
+      "id": "burst-8",
+      "category": "badges",
+      "file": "badges/burst-8.svg",
+      "tags": [
+        "starburst",
+        "seal"
+      ],
+      "uses": "sale badge"
+    },
+    {
+      "id": "burst-12",
+      "category": "badges",
+      "file": "badges/burst-12.svg",
+      "tags": [
+        "starburst",
+        "seal"
+      ],
+      "uses": "sale badge"
+    },
+    {
+      "id": "burst-16",
+      "category": "badges",
+      "file": "badges/burst-16.svg",
+      "tags": [
+        "starburst",
+        "seal"
+      ],
+      "uses": "offer seal"
+    },
+    {
+      "id": "seal-scallop",
+      "category": "badges",
+      "file": "badges/seal-scallop.svg",
+      "tags": [
+        "seal",
+        "circle"
+      ],
+      "uses": "guarantee seal"
+    },
+    {
+      "id": "seal-scallop-16",
+      "category": "badges",
+      "file": "badges/seal-scallop-16.svg",
+      "tags": [
+        "seal",
+        "circle"
+      ],
+      "uses": "stamp"
+    },
+    {
+      "id": "rosette",
+      "category": "badges",
+      "file": "badges/rosette.svg",
+      "tags": [
+        "award",
+        "ribbon"
+      ],
+      "uses": "premium award"
+    },
+    {
+      "id": "circle-star",
+      "category": "badges",
+      "file": "badges/circle-star.svg",
+      "tags": [
+        "award",
+        "star"
+      ],
+      "uses": "rating / award"
+    },
+    {
+      "id": "award-ribbon",
+      "category": "badges",
+      "file": "badges/award-ribbon.svg",
+      "tags": [
+        "award",
+        "ribbon"
+      ],
+      "uses": "award badge"
+    },
+    {
+      "id": "price-tag",
+      "category": "badges",
+      "file": "badges/price-tag.svg",
+      "tags": [
+        "price",
+        "tag"
+      ],
+      "uses": "price point"
+    },
+    {
+      "id": "sale-burst",
+      "category": "badges",
+      "file": "badges/sale-burst.svg",
+      "tags": [
+        "sale",
+        "starburst"
+      ],
+      "uses": "SALE sticker"
+    },
+    {
+      "id": "guarantee-shield",
+      "category": "badges",
+      "file": "badges/guarantee-shield.svg",
+      "tags": [
+        "shield",
+        "trust"
+      ],
+      "uses": "guarantee"
+    },
+    {
+      "id": "premium-crown",
+      "category": "badges",
+      "file": "badges/premium-crown.svg",
+      "tags": [
+        "crown",
+        "premium"
+      ],
+      "uses": "premium tier"
+    },
+    {
+      "id": "coupon-tag",
+      "category": "badges",
+      "file": "badges/coupon-tag.svg",
+      "tags": [
+        "coupon",
+        "ticket"
+      ],
+      "uses": "coupon"
+    },
+    {
+      "id": "straight",
+      "category": "ribbons",
+      "file": "ribbons/straight.svg",
+      "tags": [
+        "banner"
+      ],
+      "uses": "headline ribbon"
+    },
+    {
+      "id": "wavy",
+      "category": "ribbons",
+      "file": "ribbons/wavy.svg",
+      "tags": [
+        "banner",
+        "wave"
+      ],
+      "uses": "soft banner"
+    },
+    {
+      "id": "folded",
+      "category": "ribbons",
+      "file": "ribbons/folded.svg",
+      "tags": [
+        "banner"
+      ],
+      "uses": "folded banner"
+    },
+    {
+      "id": "flag",
+      "category": "ribbons",
+      "file": "ribbons/flag.svg",
+      "tags": [
+        "flag"
+      ],
+      "uses": "flag banner"
+    },
+    {
+      "id": "bookmark",
+      "category": "ribbons",
+      "file": "ribbons/bookmark.svg",
+      "tags": [
+        "tag",
+        "vertical"
+      ],
+      "uses": "bookmark"
+    },
+    {
+      "id": "corner",
+      "category": "ribbons",
+      "file": "ribbons/corner.svg",
+      "tags": [
+        "corner"
+      ],
+      "uses": "corner flag"
+    },
+    {
+      "id": "arc",
+      "category": "ribbons",
+      "file": "ribbons/arc.svg",
+      "tags": [
+        "banner",
+        "arc"
+      ],
+      "uses": "arc ribbon"
+    },
+    {
+      "id": "double-tail",
+      "category": "ribbons",
+      "file": "ribbons/double-tail.svg",
+      "tags": [
+        "banner"
+      ],
+      "uses": "cta banner"
+    },
+    {
+      "id": "pennant",
+      "category": "ribbons",
+      "file": "ribbons/pennant.svg",
+      "tags": [
+        "arrow",
+        "banner"
+      ],
+      "uses": "pointer banner"
+    },
+    {
+      "id": "scroll",
+      "category": "ribbons",
+      "file": "ribbons/scroll.svg",
+      "tags": [
+        "scroll"
+      ],
+      "uses": "scroll banner"
+    },
+    {
+      "id": "layered",
+      "category": "ribbons",
+      "file": "ribbons/layered.svg",
+      "tags": [
+        "banner",
+        "stack"
+      ],
+      "uses": "stacked ribbons"
+    },
+    {
+      "id": "underline-ribbon",
+      "category": "ribbons",
+      "file": "ribbons/underline-ribbon.svg",
+      "tags": [
+        "underline"
+      ],
+      "uses": "underline ribbon"
+    },
+    {
+      "id": "round",
+      "category": "bubbles",
+      "file": "bubbles/round.svg",
+      "tags": [
+        "speech"
+      ],
+      "uses": "speech bubble"
+    },
+    {
+      "id": "rounded-square",
+      "category": "bubbles",
+      "file": "bubbles/rounded-square.svg",
+      "tags": [
+        "speech"
+      ],
+      "uses": "caption bubble"
+    },
+    {
+      "id": "thought",
+      "category": "bubbles",
+      "file": "bubbles/thought.svg",
+      "tags": [
+        "thought"
+      ],
+      "uses": "thinking"
+    },
+    {
+      "id": "shout",
+      "category": "bubbles",
+      "file": "bubbles/shout.svg",
+      "tags": [
+        "shout"
+      ],
+      "uses": "shout callout"
+    },
+    {
+      "id": "jagged",
+      "category": "bubbles",
+      "file": "bubbles/jagged.svg",
+      "tags": [
+        "speech"
+      ],
+      "uses": "action bubble"
+    },
+    {
+      "id": "caption-bar",
+      "category": "bubbles",
+      "file": "bubbles/caption-bar.svg",
+      "tags": [
+        "caption"
+      ],
+      "uses": "lower third"
+    },
+    {
+      "id": "tag-bubble",
+      "category": "bubbles",
+      "file": "bubbles/tag-bubble.svg",
+      "tags": [
+        "tag",
+        "speech"
+      ],
+      "uses": "price tag bubble"
+    },
+    {
+      "id": "double",
+      "category": "bubbles",
+      "file": "bubbles/double.svg",
+      "tags": [
+        "speech",
+        "double"
+      ],
+      "uses": "two speakers"
+    },
+    {
+      "id": "dotted-thought",
+      "category": "bubbles",
+      "file": "bubbles/dotted-thought.svg",
+      "tags": [
+        "thought",
+        "dashed"
+      ],
+      "uses": "whisper"
+    },
+    {
+      "id": "banner-tails",
+      "category": "bubbles",
+      "file": "bubbles/banner-tails.svg",
+      "tags": [
+        "banner"
+      ],
+      "uses": "retail callout"
+    },
+    {
+      "id": "rounded",
+      "category": "frames",
+      "file": "frames/rounded.svg",
+      "tags": [
+        "border"
+      ],
+      "uses": "photo frame"
+    },
+    {
+      "id": "dashed",
+      "category": "frames",
+      "file": "frames/dashed.svg",
+      "tags": [
+        "border"
+      ],
+      "uses": "drop zone"
+    },
+    {
+      "id": "double-line",
+      "category": "frames",
+      "file": "frames/double-line.svg",
+      "tags": [
+        "border",
+        "classic"
+      ],
+      "uses": "editorial"
+    },
+    {
+      "id": "corners-flourish",
+      "category": "frames",
+      "file": "frames/corners-flourish.svg",
+      "tags": [
+        "corners"
+      ],
+      "uses": "luxury frame"
+    },
+    {
+      "id": "polaroid",
+      "category": "frames",
+      "file": "frames/polaroid.svg",
+      "tags": [
+        "photo"
+      ],
+      "uses": "photo card"
+    },
+    {
+      "id": "ticket",
+      "category": "frames",
+      "file": "frames/ticket.svg",
+      "tags": [
+        "ticket",
+        "dashed"
+      ],
+      "uses": "voucher"
+    },
+    {
+      "id": "stamp-perforated",
+      "category": "frames",
+      "file": "frames/stamp-perforated.svg",
+      "tags": [
+        "stamp"
+      ],
+      "uses": "stamp edge"
+    },
+    {
+      "id": "coupon-scallop",
+      "category": "frames",
+      "file": "frames/coupon-scallop.svg",
+      "tags": [
+        "coupon"
+      ],
+      "uses": "promo card"
+    },
+    {
+      "id": "thin-border",
+      "category": "frames",
+      "file": "frames/thin-border.svg",
+      "tags": [
+        "border",
+        "minimal"
+      ],
+      "uses": "minimal card"
+    },
+    {
+      "id": "thick-thin",
+      "category": "frames",
+      "file": "frames/thick-thin.svg",
+      "tags": [
+        "border",
+        "editorial"
+      ],
+      "uses": "magazine"
+    },
+    {
+      "id": "photo-corners",
+      "category": "frames",
+      "file": "frames/photo-corners.svg",
+      "tags": [
+        "corners"
+      ],
+      "uses": "photo corners"
+    },
+    {
+      "id": "arch",
+      "category": "frames",
+      "file": "frames/arch.svg",
+      "tags": [
+        "arch",
+        "door"
+      ],
+      "uses": "arch frame"
+    },
+    {
+      "id": "chevron",
+      "category": "arrows",
+      "file": "arrows/chevron.svg",
+      "tags": [
+        "direction"
+      ],
+      "uses": "cta arrow"
+    },
+    {
+      "id": "double-chevron",
+      "category": "arrows",
+      "file": "arrows/double-chevron.svg",
+      "tags": [
+        "direction",
+        "fast"
+      ],
+      "uses": "fast forward"
+    },
+    {
+      "id": "curved",
+      "category": "arrows",
+      "file": "arrows/curved.svg",
+      "tags": [
+        "curve"
+      ],
+      "uses": "flow arrow"
+    },
+    {
+      "id": "long-tail",
+      "category": "arrows",
+      "file": "arrows/long-tail.svg",
+      "tags": [
+        "block"
+      ],
+      "uses": "block arrow"
+    },
+    {
+      "id": "sketch",
+      "category": "arrows",
+      "file": "arrows/sketch.svg",
+      "tags": [
+        "hand",
+        "doodle"
+      ],
+      "uses": "hand arrow"
+    },
+    {
+      "id": "circular",
+      "category": "arrows",
+      "file": "arrows/circular.svg",
+      "tags": [
+        "cycle",
+        "refresh"
+      ],
+      "uses": "refresh"
+    },
+    {
+      "id": "u-turn",
+      "category": "arrows",
+      "file": "arrows/u-turn.svg",
+      "tags": [
+        "turn"
+      ],
+      "uses": "back arrow"
+    },
+    {
+      "id": "zigzag",
+      "category": "arrows",
+      "file": "arrows/zigzag.svg",
+      "tags": [
+        "zigzag"
+      ],
+      "uses": "growth"
+    },
+    {
+      "id": "split",
+      "category": "arrows",
+      "file": "arrows/split.svg",
+      "tags": [
+        "branch"
+      ],
+      "uses": "options"
+    },
+    {
+      "id": "point-down",
+      "category": "arrows",
+      "file": "arrows/point-down.svg",
+      "tags": [
+        "down"
+      ],
+      "uses": "point down"
+    },
+    {
+      "id": "impact",
+      "category": "arrows",
+      "file": "arrows/impact.svg",
+      "tags": [
+        "lightning",
+        "impact"
+      ],
+      "uses": "impact arrow"
+    },
+    {
+      "id": "hand-pointer",
+      "category": "arrows",
+      "file": "arrows/hand-pointer.svg",
+      "tags": [
+        "hand",
+        "click"
+      ],
+      "uses": "tap here"
+    },
+    {
+      "id": "star-4",
+      "category": "sparkles",
+      "file": "sparkles/star-4.svg",
+      "tags": [
+        "star"
+      ],
+      "uses": "sparkle"
+    },
+    {
+      "id": "star-5",
+      "category": "sparkles",
+      "file": "sparkles/star-5.svg",
+      "tags": [
+        "star",
+        "rating"
+      ],
+      "uses": "rating star"
+    },
+    {
+      "id": "star-6",
+      "category": "sparkles",
+      "file": "sparkles/star-6.svg",
+      "tags": [
+        "star"
+      ],
+      "uses": "sparkle"
+    },
+    {
+      "id": "star-8",
+      "category": "sparkles",
+      "file": "sparkles/star-8.svg",
+      "tags": [
+        "star"
+      ],
+      "uses": "sparkle"
+    },
+    {
+      "id": "sparkle-small",
+      "category": "sparkles",
+      "file": "sparkles/sparkle-small.svg",
+      "tags": [
+        "sparkle"
+      ],
+      "uses": "shine"
+    },
+    {
+      "id": "twinkle",
+      "category": "sparkles",
+      "file": "sparkles/twinkle.svg",
+      "tags": [
+        "sparkle"
+      ],
+      "uses": "twinkle"
+    },
+    {
+      "id": "glow-star",
+      "category": "sparkles",
+      "file": "sparkles/glow-star.svg",
+      "tags": [
+        "glow"
+      ],
+      "uses": "glow"
+    },
+    {
+      "id": "doodle-star",
+      "category": "sparkles",
+      "file": "sparkles/doodle-star.svg",
+      "tags": [
+        "hand",
+        "doodle"
+      ],
+      "uses": "sketch star"
+    },
+    {
+      "id": "cross-sparkle",
+      "category": "sparkles",
+      "file": "sparkles/cross-sparkle.svg",
+      "tags": [
+        "sparkle"
+      ],
+      "uses": "four-point shine"
+    },
+    {
+      "id": "moon",
+      "category": "sparkles",
+      "file": "sparkles/moon.svg",
+      "tags": [
+        "moon"
+      ],
+      "uses": "night"
+    },
+    {
+      "id": "shooting-star",
+      "category": "sparkles",
+      "file": "sparkles/shooting-star.svg",
+      "tags": [
+        "comet"
+      ],
+      "uses": "shooting star"
+    },
+    {
+      "id": "confetti-star",
+      "category": "sparkles",
+      "file": "sparkles/confetti-star.svg",
+      "tags": [
+        "party"
+      ],
+      "uses": "party sparkle"
+    },
+    {
+      "id": "brush-underline",
+      "category": "marks",
+      "file": "marks/brush-underline.svg",
+      "tags": [
+        "underline"
+      ],
+      "uses": "brush underline"
+    },
+    {
+      "id": "marker-highlight",
+      "category": "marks",
+      "file": "marks/marker-highlight.svg",
+      "tags": [
+        "highlight"
+      ],
+      "uses": "highlighter"
+    },
+    {
+      "id": "swoosh",
+      "category": "marks",
+      "file": "marks/swoosh.svg",
+      "tags": [
+        "swoosh"
+      ],
+      "uses": "accent swipe"
+    },
+    {
+      "id": "double-underline",
+      "category": "marks",
+      "file": "marks/double-underline.svg",
+      "tags": [
+        "underline"
+      ],
+      "uses": "double underline"
+    },
+    {
+      "id": "squiggle",
+      "category": "marks",
+      "file": "marks/squiggle.svg",
+      "tags": [
+        "wave"
+      ],
+      "uses": "squiggle"
+    },
+    {
+      "id": "zigzag-underline",
+      "category": "marks",
+      "file": "marks/zigzag-underline.svg",
+      "tags": [
+        "zigzag"
+      ],
+      "uses": "zigzag"
+    },
+    {
+      "id": "cross-out",
+      "category": "marks",
+      "file": "marks/cross-out.svg",
+      "tags": [
+        "x",
+        "no"
+      ],
+      "uses": "strike"
+    },
+    {
+      "id": "circle-handdrawn",
+      "category": "marks",
+      "file": "marks/circle-handdrawn.svg",
+      "tags": [
+        "circle",
+        "hand"
+      ],
+      "uses": "circle accent"
+    },
+    {
+      "id": "brackets",
+      "category": "marks",
+      "file": "marks/brackets.svg",
+      "tags": [
+        "brackets"
+      ],
+      "uses": "focus brackets"
+    },
+    {
+      "id": "arrow-underline",
+      "category": "marks",
+      "file": "marks/arrow-underline.svg",
+      "tags": [
+        "underline",
+        "arrow"
+      ],
+      "uses": "point underline"
+    },
+    {
+      "id": "wave",
+      "category": "dividers",
+      "file": "dividers/wave.svg",
+      "tags": [
+        "wave"
+      ],
+      "uses": "section divider"
+    },
+    {
+      "id": "dots",
+      "category": "dividers",
+      "file": "dividers/dots.svg",
+      "tags": [
+        "dots"
+      ],
+      "uses": "dot divider"
+    },
+    {
+      "id": "dashes",
+      "category": "dividers",
+      "file": "dividers/dashes.svg",
+      "tags": [
+        "dashes"
+      ],
+      "uses": "dash divider"
+    },
+    {
+      "id": "diamond",
+      "category": "dividers",
+      "file": "dividers/diamond.svg",
+      "tags": [
+        "diamond"
+      ],
+      "uses": "diamond divider"
+    },
+    {
+      "id": "scallop-edge",
+      "category": "dividers",
+      "file": "dividers/scallop-edge.svg",
+      "tags": [
+        "scallop"
+      ],
+      "uses": "scallop edge"
+    },
+    {
+      "id": "flourish-thin",
+      "category": "dividers",
+      "file": "dividers/flourish-thin.svg",
+      "tags": [
+        "flourish"
+      ],
+      "uses": "elegant divider"
+    },
+    {
+      "id": "flourish-thick",
+      "category": "dividers",
+      "file": "dividers/flourish-thick.svg",
+      "tags": [
+        "flourish"
+      ],
+      "uses": "ornament"
+    },
+    {
+      "id": "chevron-line",
+      "category": "dividers",
+      "file": "dividers/chevron-line.svg",
+      "tags": [
+        "chevron"
+      ],
+      "uses": "chevron divider"
+    },
+    {
+      "id": "leaf-line",
+      "category": "dividers",
+      "file": "dividers/leaf-line.svg",
+      "tags": [
+        "leaf"
+      ],
+      "uses": "leaf divider"
+    },
+    {
+      "id": "double-wave",
+      "category": "dividers",
+      "file": "dividers/double-wave.svg",
+      "tags": [
+        "wave"
+      ],
+      "uses": "double wave"
+    },
+    {
+      "id": "tick-line",
+      "category": "dividers",
+      "file": "dividers/tick-line.svg",
+      "tags": [
+        "check"
+      ],
+      "uses": "check divider"
+    },
+    {
+      "id": "star-line",
+      "category": "dividers",
+      "file": "dividers/star-line.svg",
+      "tags": [
+        "star"
+      ],
+      "uses": "star divider"
+    },
+    {
+      "id": "phone",
+      "category": "icons",
+      "file": "icons/phone.svg",
+      "tags": [
+        "call"
+      ],
+      "uses": "call button"
+    },
+    {
+      "id": "phone-ring",
+      "category": "icons",
+      "file": "icons/phone-ring.svg",
+      "tags": [
+        "call"
+      ],
+      "uses": "ringing"
+    },
+    {
+      "id": "chat",
+      "category": "icons",
+      "file": "icons/chat.svg",
+      "tags": [
+        "message"
+      ],
+      "uses": "chat CTA"
+    },
+    {
+      "id": "location-pin",
+      "category": "icons",
+      "file": "icons/location-pin.svg",
+      "tags": [
+        "map"
+      ],
+      "uses": "location"
+    },
+    {
+      "id": "van",
+      "category": "icons",
+      "file": "icons/van.svg",
+      "tags": [
+        "delivery"
+      ],
+      "uses": "delivery"
+    },
+    {
+      "id": "clock",
+      "category": "icons",
+      "file": "icons/clock.svg",
+      "tags": [
+        "time"
+      ],
+      "uses": "opening hours"
+    },
+    {
+      "id": "check-circle",
+      "category": "icons",
+      "file": "icons/check-circle.svg",
+      "tags": [
+        "check"
+      ],
+      "uses": "included"
+    },
+    {
+      "id": "percent-badge",
+      "category": "icons",
+      "file": "icons/percent-badge.svg",
+      "tags": [
+        "discount"
+      ],
+      "uses": "discount"
+    },
+    {
+      "id": "tag-discount",
+      "category": "icons",
+      "file": "icons/tag-discount.svg",
+      "tags": [
+        "price"
+      ],
+      "uses": "offer tag"
+    },
+    {
+      "id": "star-rating",
+      "category": "icons",
+      "file": "icons/star-rating.svg",
+      "tags": [
+        "rating"
+      ],
+      "uses": "rating star"
+    },
+    {
+      "id": "heart",
+      "category": "icons",
+      "file": "icons/heart.svg",
+      "tags": [
+        "love"
+      ],
+      "uses": "loyalty"
+    },
+    {
+      "id": "lightning",
+      "category": "icons",
+      "file": "icons/lightning.svg",
+      "tags": [
+        "energy"
+      ],
+      "uses": "fast delivery"
+    },
+    {
+      "id": "sun-rays",
+      "category": "icons",
+      "file": "icons/sun-rays.svg",
+      "tags": [
+        "sun"
+      ],
+      "uses": "summer"
+    },
+    {
+      "id": "cloud",
+      "category": "icons",
+      "file": "icons/cloud.svg",
+      "tags": [
+        "weather"
+      ],
+      "uses": "cloud"
+    },
+    {
+      "id": "badge-check",
+      "category": "icons",
+      "file": "icons/badge-check.svg",
+      "tags": [
+        "verified"
+      ],
+      "uses": "verified badge"
+    },
+    {
+      "id": "shop-bag",
+      "category": "icons",
+      "file": "icons/shop-bag.svg",
+      "tags": [
+        "shop"
+      ],
+      "uses": "order now"
+    },
+    {
+      "id": "tex-halftone-dots",
+      "category": "textures",
+      "file": "textures/tex-halftone-dots.svg",
+      "tags": [
+        "halftone",
+        "dots"
+      ],
+      "uses": "dot texture overlay"
+    },
+    {
+      "id": "tex-halftone-fade",
+      "category": "textures",
+      "file": "textures/tex-halftone-fade.svg",
+      "tags": [
+        "halftone",
+        "fade"
+      ],
+      "uses": "gradient dots"
+    },
+    {
+      "id": "tex-grain",
+      "category": "textures",
+      "file": "textures/tex-grain.svg",
+      "tags": [
+        "grain",
+        "noise"
+      ],
+      "uses": "film grain overlay"
+    },
+    {
+      "id": "tex-stripes-diagonal",
+      "category": "textures",
+      "file": "textures/tex-stripes-diagonal.svg",
+      "tags": [
+        "stripes"
+      ],
+      "uses": "diagonal stripes"
+    },
+    {
+      "id": "tex-stripes-horizontal",
+      "category": "textures",
+      "file": "textures/tex-stripes-horizontal.svg",
+      "tags": [
+        "stripes"
+      ],
+      "uses": "stripes"
+    },
+    {
+      "id": "tex-checker",
+      "category": "textures",
+      "file": "textures/tex-checker.svg",
+      "tags": [
+        "checker"
+      ],
+      "uses": "checkerboard"
+    },
+    {
+      "id": "tex-grid",
+      "category": "textures",
+      "file": "textures/tex-grid.svg",
+      "tags": [
+        "grid"
+      ],
+      "uses": "grid paper"
+    },
+    {
+      "id": "tex-waves",
+      "category": "textures",
+      "file": "textures/tex-waves.svg",
+      "tags": [
+        "waves"
+      ],
+      "uses": "wave pattern"
+    },
+    {
+      "id": "tex-crosshatch",
+      "category": "textures",
+      "file": "textures/tex-crosshatch.svg",
+      "tags": [
+        "hatch"
+      ],
+      "uses": "crosshatch"
+    },
+    {
+      "id": "tex-triangles",
+      "category": "textures",
+      "file": "textures/tex-triangles.svg",
+      "tags": [
+        "triangle"
+      ],
+      "uses": "triangle pattern"
+    },
+    {
+      "id": "tex-confetti",
+      "category": "textures",
+      "file": "textures/tex-confetti.svg",
+      "tags": [
+        "party",
+        "sprinkle"
+      ],
+      "uses": "confetti sprinkle"
+    },
+    {
+      "id": "tex-paper-fibre",
+      "category": "textures",
+      "file": "textures/tex-paper-fibre.svg",
+      "tags": [
+        "paper"
+      ],
+      "uses": "paper texture"
+    },
+    {
+      "id": "blob-organic-a",
+      "category": "shapes",
+      "file": "shapes/blob-organic-a.svg",
+      "tags": [
+        "blob"
+      ],
+      "uses": "organic shape"
+    },
+    {
+      "id": "blob-organic-b",
+      "category": "shapes",
+      "file": "shapes/blob-organic-b.svg",
+      "tags": [
+        "blob"
+      ],
+      "uses": "organic shape"
+    },
+    {
+      "id": "squircle",
+      "category": "shapes",
+      "file": "shapes/squircle.svg",
+      "tags": [
+        "rounded"
+      ],
+      "uses": "soft box"
+    },
+    {
+      "id": "arch-solid",
+      "category": "shapes",
+      "file": "shapes/arch-solid.svg",
+      "tags": [
+        "arch"
+      ],
+      "uses": "arch shape"
+    },
+    {
+      "id": "semicircle",
+      "category": "shapes",
+      "file": "shapes/semicircle.svg",
+      "tags": [
+        "half"
+      ],
+      "uses": "half circle"
+    },
+    {
+      "id": "wave-edge-top",
+      "category": "shapes",
+      "file": "shapes/wave-edge-top.svg",
+      "tags": [
+        "edge"
+      ],
+      "uses": "wave edge"
+    },
+    {
+      "id": "wave-edge-bottom",
+      "category": "shapes",
+      "file": "shapes/wave-edge-bottom.svg",
+      "tags": [
+        "edge"
+      ],
+      "uses": "wave edge"
+    },
+    {
+      "id": "corner-cut",
+      "category": "shapes",
+      "file": "shapes/corner-cut.svg",
+      "tags": [
+        "corner"
+      ],
+      "uses": "cut corner"
+    }
+  ]
+}

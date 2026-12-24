@@ -1,0 +1,17 @@
+{
+  "id": "T04",
+  "name": "T04 — Combo pattern bg",
+  "description": "Full-bleed doodle pattern in two tints of the brand colour; logo top centre; hero trio centre (main + side + drink); rotated round price sticker; SUPER COMBO bottom in rounded display type; dark delivery/WhatsApp pill row. Ads2 template.",
+  "sizes": {
+    "portrait": { "width": 1080, "height": 1350, "unit": "px" },
+    "square": { "width": 1080, "height": 1080, "unit": "px" },
+    "story": { "width": 1080, "height": 1920, "unit": "px" }
+  },
+  "defaultSize": "portrait",
+  "variants": [
+    { "id": 1, "name": "combo-pattern", "note": "Pattern-led: logo top, hero trio centre, rotated sticker, SUPER COMBO bottom." }
+  ],
+  "formats": ["png", "jpg"],
+  "defaultFormat": "png",
+  "pixelDensity": 2
+}

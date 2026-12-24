@@ -1,0 +1,67 @@
+/* T04 — combo pattern bg (ads2). Full-bleed doodle dot pattern in two tints of the
+   brand colour (+ a secondary sparkle tint); logo top centre; hero trio centre;
+   rotated round price sticker; SUPER COMBO bottom in rounded display type;
+   dark delivery/WhatsApp pill row. */
+
+.t04 { position: relative; width: var(--canvas-w); height: var(--canvas-h); overflow: hidden; }
+
+.t04 .field {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--brand-primary) 80%, #fff 20%) 0%, transparent 58%),
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--brand-primary) 86%, #fff 14%) 0%,
+      var(--brand-primary) 40%,
+      color-mix(in srgb, var(--brand-primary) 68%, #000 32%) 100%);
+}
+.t04 .pat {
+  position: absolute; inset: 0; z-index: 1; opacity: 0.55; pointer-events: none;
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, #ffffff 26%, transparent) 1.7px, transparent 2.1px),
+    radial-gradient(circle, rgba(0, 0, 0, 0.16) 1.2px, transparent 1.6px),
+    radial-gradient(circle, color-mix(in srgb, var(--brand-secondary) 34%, transparent) 2.3px, transparent 2.9px);
+  background-size: 66px 66px, 50px 50px, 98px 98px;
+  background-position: 0 0, 25px 25px, 13px 49px;
+}
+
+.t04 .lock { position: absolute; z-index: 6; top: calc(var(--canvas-h) * 0.045); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--canvas-w) * 0.016); }
+.t04 .lock .mark { width: calc(var(--canvas-w) * 0.062); height: calc(var(--canvas-w) * 0.062); border-radius: calc(var(--canvas-w) * 0.016); overflow: hidden; flex: none; }
+.t04 .lock .mark img { width: 100%; height: 100%; display: block; }
+.t04 .lock .site { font-family: var(--font-latin); font-weight: 800; font-size: calc(var(--canvas-w) * 0.030); color: #fff; }
+
+.t04 .subsi { position: absolute; z-index: 6; top: calc(var(--canvas-h) * 0.122); left: 50%; transform: translateX(-50%); margin: 0; font-family: var(--font-si); font-weight: 600; font-size: calc(var(--canvas-w) * 0.0235); color: color-mix(in srgb, var(--brand-bg) 92%, #fff); text-align: center; white-space: nowrap; }
+
+/* hero trio */
+.t04 .hero-main { position: absolute; z-index: 5; left: 50%; top: calc(var(--canvas-h) * 0.435); transform: translate(-50%, -50%) rotate(var(--hero-rot, -3deg)); height: var(--t04-main-h, calc(var(--canvas-h) * 0.385)); filter: drop-shadow(0 30px 26px rgba(12, 5, 2, 0.45)); }
+.t04 .hero-main img { height: 100%; width: auto; display: block; }
+.t04 .cast-a { position: absolute; z-index: 3; left: 4%; top: calc(var(--canvas-h) * 0.375); height: calc(var(--canvas-h) * 0.235); transform: rotate(8deg); filter: drop-shadow(0 22px 20px rgba(10, 5, 2, 0.42)); }
+.t04 .cast-b { position: absolute; z-index: 4; right: 3.5%; top: calc(var(--canvas-h) * 0.31); height: calc(var(--canvas-h) * 0.295); transform: rotate(-6deg); filter: drop-shadow(0 24px 22px rgba(10, 5, 2, 0.45)); }
+.t04 .cast-a img, .t04 .cast-b img { height: 100%; width: auto; display: block; }
+
+.t04 .hero-shadow { position: absolute; z-index: 4; left: 50%; top: calc(var(--canvas-h) * 0.645); transform: translateX(-50%); width: calc(var(--canvas-w) * 0.56); height: calc(var(--canvas-w) * 0.075); background: radial-gradient(50% 50% at 50% 50%, rgba(10, 4, 2, 0.55), transparent 70%); filter: blur(6px); }
+.t04 .hero-glow { position: absolute; z-index: 2; left: 50%; top: 46%; transform: translate(-50%, -50%); width: calc(var(--canvas-w) * 0.95); height: calc(var(--canvas-w) * 0.95); background: radial-gradient(50% 50% at 50% 50%, rgba(255, 220, 160, 0.26) 0%, transparent 60%); pointer-events: none; }
+
+/* rotated round price sticker */
+.t04 .sticker { position: absolute; z-index: 6; right: 5%; top: calc(var(--canvas-h) * 0.60); width: calc(var(--canvas-w) * 0.30); height: calc(var(--canvas-w) * 0.30); transform: rotate(-8deg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 50%; background: var(--brand-secondary); color: #17110a; box-shadow: 0 18px 30px rgba(10, 4, 2, 0.35); font-family: var(--font-latin); }
+.t04 .sticker .before { font-size: calc(var(--canvas-w) * 0.019); font-weight: 800; letter-spacing: 0.04em; }
+.t04 .sticker .before s { text-decoration-thickness: 2px; }
+.t04 .sticker .now { font-family: var(--font-heading); font-weight: 900; font-size: calc(var(--canvas-w) * 0.050); line-height: 1; }
+.t04 .sticker .cap { font-size: calc(var(--canvas-w) * 0.0165); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* SUPER COMBO + delivery row */
+.t04 .super { position: absolute; z-index: 6; left: 50%; transform: translateX(-50%); bottom: calc(var(--canvas-h) * 0.150); margin: 0; font-family: "Poppins", var(--font-latin); font-weight: 800; font-size: calc(var(--canvas-w) * 0.092); letter-spacing: 0.005em; color: #fff; text-transform: uppercase; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.22); white-space: nowrap; }
+.t04 .row { position: absolute; z-index: 6; left: 50%; transform: translateX(-50%); bottom: calc(var(--canvas-h) * 0.085); display: flex; align-items: center; gap: calc(var(--canvas-w) * 0.02); padding: calc(var(--canvas-h) * 0.013) calc(var(--canvas-w) * 0.052); border-radius: 999px; background: rgba(18, 10, 6, 0.72); color: rgba(255, 255, 255, 0.95); font-family: var(--font-si); font-weight: 600; font-size: calc(var(--canvas-w) * 0.0205); white-space: nowrap; }
+.t04 .row svg { width: calc(var(--canvas-w) * 0.026); height: calc(var(--canvas-w) * 0.026); }
+.t04 .row .sep { width: 1px; height: 1.15em; background: rgba(255, 255, 255, 0.25); }
+
+/* floaters — stylized sparkles */
+.t04 .float { position: absolute; z-index: 6; pointer-events: none; }
+.t04 .float svg { width: 100%; height: 100%; display: block; }
+.t04 .float.f1 { right: 7%; top: calc(var(--canvas-h) * 0.175); width: calc(var(--canvas-w) * 0.05); height: calc(var(--canvas-w) * 0.05); opacity: 0.95; }
+.t04 .float.f2 { left: 8%; bottom: calc(var(--canvas-h) * 0.185); width: calc(var(--canvas-w) * 0.045); height: calc(var(--canvas-w) * 0.045); transform: rotate(20deg); opacity: 0.9; }
+
+/* square / story reflows */
+body[data-size="square"] .t04 .hero-main { top: 44%; height: calc(var(--canvas-h) * 0.34); }
+body[data-size="square"] .t04 .super { bottom: calc(var(--canvas-h) * 0.135); font-size: calc(var(--canvas-w) * 0.078); }
+body[data-size="story"] .t04 .hero-main { top: 42%; height: calc(var(--canvas-h) * 0.36); }
+body[data-size="story"] .t04 .cast-b { height: calc(var(--canvas-h) * 0.26); }

@@ -1,0 +1,18 @@
+{
+  "brand": "food-red",
+  "template": "T01",
+  "lang": "si",
+  "site": "FOOD RED",
+  "kicker": "FRESH · HOT · READY",
+  "headline": ["රසවත්", "හොට් ඩෝග්"],
+  "subline": "දවසේ ඕනෑම වේලාවකට අලුතින් හදන රසවත් කෙටි කෑම.",
+  "badge": "20% OFF",
+  "price": { "now": "රු. 590", "before": "රු. 750", "cap": "විශේෂ දීමනාව" },
+  "cta": "දැන්ම ඇණවුම් කරන්න",
+  "contact": { "whatsapp": "076 19 35 808", "web": "foodred.lk" },
+  "hero": {
+    "src": "assets/cutouts/ads2-pilot/hero-hotdog.png",
+    "rotate": -5,
+    "scale": 1.0
+  }
+}

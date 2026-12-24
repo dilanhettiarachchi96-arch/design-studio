@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>T01 — hero text-behind diagonal</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="canvas" class="t01">
+
+  <div class="top-field" aria-hidden="true"></div>
+  <div class="bottom-field" aria-hidden="true"></div>
+
+  <div class="lock">
+    <span class="mark"></span>
+    <span class="site"></span>
+  </div>
+  <span class="badge" id="badge" hidden></span>
+
+  <div class="giant" id="giant">
+    <p class="kicker" id="kicker" hidden></p>
+    <h1 id="headline"></h1>
+  </div>
+
+  <div class="hero" id="heroWrap"><img id="hero" alt=""></div>
+
+  <div class="price-sticker" id="sticker" hidden>
+    <span class="was" id="was" hidden></span>
+    <span class="now" id="now"></span>
+    <span class="cap" id="cap" hidden></span>
+  </div>
+
+  <div class="cta-zone">
+    <p class="subline" id="subline" hidden></p>
+    <span class="cta" id="ctaWrap" hidden>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 10L70 50 30 90h16l40-40L46 10z" fill="currentColor"/></svg>
+      <span id="cta"></span>
+    </span>
+    <span class="web" id="web" hidden></span>
+  </div>
+
+</div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* T01 — the data contract:
+   headline (string | [l1, l2]) · kicker · subline · price{now,before,cap} ·
+   cta · contact{web,whatsapp} · badge · hero{src, scale, rotate} · site.     */
+(function () {
+  'use strict';
+  const pick = (v) => (v == null ? '' : (typeof v === 'string' ? v : ''));
+
+  Studio.boot(async (ctx) => {
+    const { brand, data, size, sizeKey } = ctx;
+    const canvas = document.getElementById('canvas');
+    const W = size.width, H = size.height;
+
+    /* --- brand lock -------------------------------------------------------- */
+    document.querySelector('.lock .mark').innerHTML =
+      `<img src="/brands/${brand.id}/${brand.logoLight || brand.logo}" alt="">`;
+    document.querySelector('.lock .site').textContent =
+      pick(data.site) || brand.displayName || brand.id;
+
+    /* --- badge / kicker ---------------------------------------------------- */
+    const badge = document.getElementById('badge');
+    if (data.badge) { badge.textContent = data.badge; badge.hidden = false; }
+
+    const kicker = document.getElementById('kicker');
+    if (data.kicker) { kicker.textContent = data.kicker; kicker.hidden = false; }
+
+    /* --- two-line headline behind the hero --------------------------------- */
+    const lines = Array.isArray(data.headline) ? data.headline.slice(0, 2).map(String)
+      : String(pick(data.headline) || brand.tagline || brand.displayName).split(/\s*\|\s*/).slice(0, 2);
+    const h1 = document.getElementById('headline');
+    h1.innerHTML = lines.map((t, i) => `<span class="l${i + 1}">${t}</span>`).join('');
+    const lang = ctx.scriptOf(lines.join(' '));
+    if (lang === 'si') h1.style.fontFamily = 'var(--font-si)';
+    else if (lang === 'ta') h1.style.fontFamily = 'var(--font-ta)';
+    else h1.style.fontFamily = 'var(--font-display)';
+
+    /* fit the type to the space above the hero's centre */
+    const box = Math.floor(H * (/square|story/.test(String(sizeKey)) ? 0.30 : 0.335));
+    h1.dataset.fitHeight = String(box);
+    const fitted = ctx.autoFit(h1, {
+      max: Math.round(W * 0.155), min: Math.round(W * 0.085),
+      lineHeight: lang === 'si' ? 1.22 : 1.03,
+    });
+    canvas.dataset.headlinePx = String(Math.round(fitted));
+
+    /* --- hero -------------------------------------------------------------- */
+    const hero = data.hero || {};
+    document.getElementById('hero').src = hero.src || '';
+    hero.rotate != null && canvas.style.setProperty('--hero-rot', `${hero.rotate}deg`);
+    hero.scale != null && canvas.style.setProperty('--hero-scale', String(hero.scale));
+    hero.height && canvas.style.setProperty('--t01-hero-h', String(hero.height));
+
+    /* --- price sticker ------------------------------------------------------ */
+    const price = data.price || {};
+    const sticker = document.getElementById('sticker');
+    const now = pick(price.now) || pick(price);
+    if (now) {
+      document.getElementById('now').textContent = now;
+      const was = document.getElementById('was');
+      if (price.before) { was.textContent = pick(price.before); was.hidden = false; }
+      const cap = document.getElementById('cap');
+      if (price.cap || data.offerLabel) { cap.textContent = pick(price.cap || data.offerLabel); cap.hidden = false; }
+      sticker.hidden = false;
+    }
+
+    /* --- subline / cta / web ------------------------------------------------ */
+    const subline = document.getElementById('subline');
+    if (data.subline) { subline.textContent = pick(data.subline); subline.hidden = false; }
+
+    const ctaWrap = document.getElementById('ctaWrap');
+    const ctaText = pick(data.cta) || (data.contact && data.contact.whatsapp ? 'දැන්ම ඇණවුම් කරන්න' : '');
+    if (ctaText) { document.getElementById('cta').textContent = ctaText; ctaWrap.hidden = false; }
+
+    const web = document.getElementById('web');
+    const webText = pick(data.contact && data.contact.web) || pick(brand.contact && brand.contact.website)
+      || pick(data.contact && data.contact.whatsapp) || '';
+    if (webText) {
+      web.textContent = /wa\.me|whatsapp|07\d/.test(webText) ? `WhatsApp · ${webText}` : webText.replace(/^https?:\/\//, '');
+      web.hidden = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

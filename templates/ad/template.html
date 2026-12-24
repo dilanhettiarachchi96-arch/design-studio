@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ad</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="canvas" class="ad">
+  <div class="bg"><img id="bg" alt=""></div>
+  <div class="tint" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brandlock"><span class="mark"></span><span class="site"></span></div>
+    <span class="badge" id="badge" hidden></span>
+  </header>
+
+  <section class="body">
+    <div class="copy">
+      <div class="eyebrow" id="eyebrow" hidden></div>
+      <h1 class="headline" id="headline" data-fit></h1>
+      <p class="sub" id="sub" hidden></p>
+      <div class="price" id="priceWrap" hidden>
+        <span class="was" id="priceWas" hidden></span>
+        <span class="now" id="price"></span>
+        <span class="unit" id="priceUnit" hidden></span>
+      </div>
+      <div class="cta" id="ctaWrap" hidden><span class="cta-text" id="cta"></span></div>
+    </div>
+    <div class="product" id="productWrap"><img id="product" alt=""></div>
+  </section>
+
+  <footer class="foot">
+    <div class="wa" id="waLine" hidden>
+      <span class="wa-icon" aria-hidden="true"></span>
+      <span class="wa-text"><span class="label" id="waLabel"></span><span class="value" id="waValue"></span></span>
+    </div>
+    <div class="url" id="urlLine" hidden></div>
+  </footer>
+  <div class="stripe" aria-hidden="true"></div>
+</div>
+
+<div id="studio-error"></div>
+
+<script src="/assets/studio.js"></script>
+<script>
+/* ==========================================================================
+   Ad — one data file, three placements (square, story, landscape).
+
+   The same content reflows: the copy block leads on square/story, while the
+   landscape splits copy and product side by side. Selling points (price, CTA,
+   WhatsApp) keep their order of importance in every placement.
+   ========================================================================== */
+(function () {
+  'use strict';
+  const pick = (f, lang) => (f == null ? '' : (typeof f === 'string' ? f
+    : (() => { for (const k of [lang, 'si', 'ta', 'en'].filter(Boolean)) { if (typeof f[k] === 'string' && f[k].trim()) return f[k]; } return ''; })()));
+
+  Studio.boot(async (ctx) => {
+    const { brand, data, variant, sizeKey } = ctx;
+    const canvas = document.getElementById('canvas');
+    const lang = typeof data.lang === 'string' ? data.lang : null;
+    const l = (v) => pick(v, lang);
+    canvas.dataset.variant = String(variant);
+
+    document.querySelector('.brandlock .site').innerHTML = Studio.markScript(data.site || brand.displayName);
+    document.querySelector('.brandlock .mark').innerHTML =
+      `<img src="/brands/${brand.id}/${variant === 3 ? (brand.logoLight || brand.logo) : brand.logo}" alt="">`;
+
+    /* --- background + product photo --------------------------------------- */
+    const bg = document.getElementById('bg');
+    if (data.background) {
+      bg.src = data.background;
+      Studio.cover(bg, { focal: data.backgroundFocal || [0.5, 0.5] });
+    } else {
+      canvas.classList.add('no-bg');
+      bg.remove();
+    }
+
+    const productWrap = document.getElementById('productWrap');
+    const product = document.getElementById('product');
+    if (data.product) {
+      product.src = data.product;
+      product.style.objectFit = data.productFit || 'cover';
+      Studio.cover(product, { focal: data.productFocal || [0.5, 0.5] });
+    } else {
+      productWrap.remove();
+      canvas.classList.add('no-product');
+    }
+
+    const badge = document.getElementById('badge');
+    if (data.badge) { badge.textContent = data.badge; badge.hidden = false; } else badge.remove();
+
+    const eyebrow = document.getElementById('eyebrow');
+    const eyebrowText = l(data.eyebrow);
+    if (eyebrowText) { eyebrow.innerHTML = Studio.markScript(eyebrowText); eyebrow.classList.add(Studio.scriptOf(eyebrowText)); eyebrow.hidden = false; } else eyebrow.remove();
+
+    const headline = document.getElementById('headline');
+    const headlineText = l(data.headline) || l(data.title) || '';
+    headline.innerHTML = /<[a-z][^>]*>/i.test(headlineText) ? headlineText : Studio.markScript(headlineText);
+    headline.classList.add(Studio.scriptOf(headlineText));
+
+    const sub = document.getElementById('sub');
+    const subText = l(data.sub);
+    if (subText) { sub.innerHTML = Studio.markScript(subText); sub.classList.add(Studio.scriptOf(subText)); sub.hidden = false; } else sub.remove();
+
+    /* --- price: "was" crossed out, "now" in brand accent ------------------ */
+    const priceWrap = document.getElementById('priceWrap');
+    const priceText = l(data.price) || (data.priceAmount != null ? `${data.currency || 'Rs.'} ${data.priceAmount}` : '');
+    if (priceText) {
+      document.getElementById('price').innerHTML = Studio.markScript(String(priceText));
+      const was = document.getElementById('priceWas');
+      const wasText = l(data.priceWas);
+      if (wasText) { was.textContent = String(wasText); was.hidden = false; } else was.remove();
+      const unitEl = document.getElementById('priceUnit');
+      if (data.priceUnit) { unitEl.textContent = String(data.priceUnit); unitEl.hidden = false; } else unitEl.remove();
+      priceWrap.hidden = false;
+    } else priceWrap.remove();
+
+    const ctaWrap = document.getElementById('ctaWrap');
+    const ctaText = l(data.cta);
+    if (ctaText) { document.getElementById('cta').innerHTML = Studio.markScript(ctaText); ctaWrap.hidden = false; } else ctaWrap.remove();
+
+    const wa = data.whatsapp || brand.contact?.whatsapp || '';
+    if (wa) {
+      document.getElementById('waLabel').textContent = l(data.contactLabel) || 'WhatsApp';
+      document.getElementById('waValue').textContent = wa;
+      document.getElementById('waLine').hidden = false;
+    } else document.getElementById('waLine')?.remove();
+
+    const urlLine = document.getElementById('urlLine');
+    const url = data.website || brand.contact?.website || '';
+    if (url) { urlLine.textContent = String(url).replace(/^https?:\/\//, ''); urlLine.hidden = false; } else urlLine.remove();
+
+    /* --- headline fit + readability --------------------------------------- */
+    const copy = document.querySelector('.copy');
+    const cs = getComputedStyle(document.body);
+    const max = parseFloat(cs.getPropertyValue('--ad-headline')) || 72;
+    const min = parseFloat(cs.getPropertyValue('--ad-headline-min')) || 30;
+    const hLang = Studio.scriptOf(headlineText);
+    const lineHeight = hLang === 'si' ? 1.22 : hLang === 'ta' ? 1.2 : 1.03;
+    const siblings = [...copy.children].filter((el) => el !== headline)
+      .reduce((sum, el) => sum + el.getBoundingClientRect().height, 0);
+    const box = Math.max(36, Math.floor(copy.clientHeight - siblings - 20));
+    headline.dataset.fitHeight = String(box);
+    const fitted = Studio.autofit(headline, { max, min, lineHeight });
+    if (fitted <= min + 0.5 && headline.scrollHeight > box + 1) headline.classList.add('clamp-3');
+    headline.dataset.fittedSize = String(Math.round(fitted));
+
+    if (data.background) {
+      const probe = Studio.readability(copy, variant === 3 ? '#ffffff' : '#ffffff', {
+        image: bg, focal: data.backgroundFocal || [0.5, 0.5], wantRatio: 4.5, pad: 8,
+      });
+      document.querySelector('.tint').style.setProperty('--tint', String(Math.min(0.94, 0.5 + (probe.alpha || 0) * 0.5).toFixed(2)));
+      canvas.dataset.readability = `${probe.ratio} (alpha ${probe.alpha}, bright ${probe.bright})`;
+    }
+  });
+})();
+</script>
+</body>
+</html>

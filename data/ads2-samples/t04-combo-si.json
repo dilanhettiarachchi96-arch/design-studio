@@ -1,0 +1,26 @@
+{
+  "$comment": "T04 DEMO DATA (ALL-AI heroes, designarena batch, vibrant@0.6) — brand 'FOOD RED' is fictional; prices, hours, phone and claims are design placeholders, not real offers.",
+  "brand": "food-red",
+  "template": "T04",
+  "lang": "si",
+  "site": "FOOD RED",
+  "superCombo": "SUPER COMBO",
+  "subline": "පවුලේ අයට — බර්ගර් + ෆ්‍රයි + යුෂ!",
+  "price": {
+    "before": "රු. 1,690",
+    "now": "රු. 1,290",
+    "cap": "COMBO"
+  },
+  "hero": {
+    "src": "assets/cutouts/incoming/hero-burger__v2__u2net__x2__vibrant.png",
+    "rotate": -4
+  },
+  "cast": [
+    { "src": "assets/cutouts/incoming/hero-fries__v2__u2net__x2__vibrant.png", "rotate": 8 },
+    { "src": "assets/cutouts/incoming/hero-juice__v1__u2net__vibrant.png", "rotate": -6 }
+  ],
+  "contact": {
+    "whatsapp": "076 19 35 808",
+    "row": "WhatsApp ඇණවුම් · නොමිලේ බෙදාහැරීම"
+  }
+}

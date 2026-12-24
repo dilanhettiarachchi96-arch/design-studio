@@ -1,0 +1,41 @@
+{
+  "$comment": "T03 DEMO DATA — brand 'FOOD RED' is fictional; prices, hours, phone and claims are design placeholders, not real offers.",
+  "brand": "food-red",
+  "template": "T03",
+  "lang": "si",
+  "site": "FOOD RED",
+  "kicker": "SUPER SAVER",
+  "headline": [
+    "COMBO",
+    "DEAL"
+  ],
+  "subsi": "බර්ගර් + ෆ්‍රයි + යූෂ — ලාභයි!",
+  "price": {
+    "now": "රු. 1,290",
+    "before": "රු. 1,690",
+    "cap": "COMBO"
+  },
+  "cta": "ORDER NOW — දැන්ම ඇණවුම් කරන්න",
+  "contact": {
+    "whatsapp": "076 19 35 808"
+  },
+  "hero": {
+    "src": "assets/cutouts/ads2-pilot/hero-burger.png",
+    "rotate": -3
+  },
+  "cast": [
+    {
+      "src": "assets/cutouts/ads2-pilot/hero-fries.png",
+      "rotate": 8
+    },
+    {
+      "src": "assets/cutouts/ads2-pilot/hero-juice.png",
+      "rotate": -6
+    }
+  ],
+  "footer": [
+    "හැමදාම 10AM – 10PM",
+    "නොමිලේ බෙදාහැරීම",
+    "076 19 35 808"
+  ]
+}

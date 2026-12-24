@@ -1,0 +1,157 @@
+/* ==========================================================================
+   T06 — bigtype-hotdog-diagonal (ads2 batch 2)
+   Flat brand field. A huge stacked word (two lines) sits behind the hero; the
+   hero is tilted on a diagonal and CROSSES the letters. Buy-X-get-Y circle
+   sticker right, bullet copy left, contact row with a chat icon at the bottom.
+   ========================================================================== */
+
+.t06 {
+  position: relative;
+  width: var(--canvas-w);
+  height: var(--canvas-h);
+  overflow: hidden;
+  color: #fff;
+  font-family: var(--font-body);
+}
+.t06 .field {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 90% at 80% 0%,
+      color-mix(in srgb, var(--brand-primary) 78%, #fff 12%) 0%,
+      var(--brand-primary) 52%,
+      color-mix(in srgb, var(--brand-primary) 60%, #000 40%) 100%);
+}
+.t06 .field .slash {
+  position: absolute; inset: -20%;
+  background: linear-gradient(115deg, transparent 46%,
+    rgba(255, 255, 255, 0.10) 46.5%, rgba(255, 255, 255, 0.10) 54%, transparent 54.5%);
+}
+
+/* --- stacked giant word ---------------------------------------------------- */
+.t06 .big {
+  position: absolute; z-index: 2;
+  left: 0; right: 0; top: calc(var(--canvas-h) * 0.16);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--t06-line, calc(var(--canvas-w) * 0.30));
+  line-height: 0.92; letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--brand-bg) 96%, #fff);
+  text-shadow: 0 10px 0 rgba(0, 0, 0, 0.20);
+  pointer-events: none;
+}
+.t06 .big .l2 { display: block; color: var(--brand-secondary); }
+.t06 .subsi {
+  position: absolute; z-index: 4;
+  left: 0; right: 0; top: calc(var(--canvas-h) * 0.71);
+  text-align: center; margin: 0;
+  font-family: var(--font-si); font-weight: 700;
+  font-size: calc(var(--canvas-w) * 0.034);
+  color: color-mix(in srgb, var(--brand-bg) 88%, #fff);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+}
+
+/* --- hero crossing the letters --------------------------------------------- */
+.t06 .hero {
+  position: absolute; z-index: 3;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%) rotate(var(--hero-rot, -17deg));
+  height: var(--t06-hero-h, calc(var(--canvas-h) * 0.40));
+  filter: drop-shadow(0 34px 30px rgba(8, 3, 1, 0.45));
+}
+.t06 .hero img { height: 100%; width: auto; display: block; }
+
+/* --- sticker ---------------------------------------------------------------- */
+.t06 .sticker {
+  position: absolute; z-index: 6;
+  right: calc(var(--canvas-w) * 0.05);
+  top: calc(var(--canvas-h) * 0.055);
+  width: calc(var(--canvas-w) * 0.25); height: calc(var(--canvas-w) * 0.25);
+  border-radius: 50%;
+  background: var(--brand-secondary); color: #17110a;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; transform: rotate(10deg);
+  box-shadow: 0 14px 28px rgba(10, 4, 2, 0.35), inset 0 0 0 calc(var(--canvas-w) * 0.006) rgba(255,255,255,0.6);
+}
+.t06 .sticker .a { font-family: var(--font-latin); font-weight: 900; font-size: calc(var(--canvas-w) * 0.036); line-height: 1.02; }
+.t06 .sticker .b { font-family: var(--font-si); font-weight: 800; font-size: calc(var(--canvas-w) * 0.019); margin-top: 0.25em; }
+
+/* --- bullets ---------------------------------------------------------------- */
+.t06 .bullets {
+  position: absolute; z-index: 6;
+  left: calc(var(--canvas-w) * 0.06);
+  bottom: calc(var(--canvas-h) * 0.135);
+  margin: 0; padding: 0; list-style: none;
+  font-family: var(--font-si); font-weight: 600;
+  font-size: calc(var(--canvas-w) * 0.0215); line-height: 1.65;
+  color: rgba(255, 255, 255, 0.94);
+}
+.t06 .bullets li::before { content: "•"; color: var(--brand-secondary); font-weight: 900; margin-right: 0.5em; }
+.t06 .lock {
+  position: absolute; z-index: 6;
+  left: calc(var(--canvas-w) * 0.06); top: calc(var(--canvas-w) * 0.055);
+  display: flex; align-items: center; gap: calc(var(--canvas-w) * 0.016);
+}
+.t06 .lock .mark {
+  width: calc(var(--canvas-w) * 0.058); height: calc(var(--canvas-w) * 0.058);
+  border-radius: calc(var(--canvas-w) * 0.015); overflow: hidden; flex: none;
+}
+.t06 .lock .mark img { width: 100%; height: 100%; display: block; }
+.t06 .lock .site { font-family: var(--font-latin); font-weight: 800; font-size: calc(var(--canvas-w) * 0.026); }
+
+/* --- contact row ------------------------------------------------------------- */
+.t06 .contact {
+  position: absolute; z-index: 6; left: 0; right: 0; bottom: 0;
+  height: calc(var(--canvas-h) * 0.085);
+  background: rgba(8, 3, 1, 0.38);
+  display: flex; align-items: center; justify-content: center; gap: calc(var(--canvas-w) * 0.018);
+  font-family: var(--font-latin); font-weight: 800;
+  font-size: calc(var(--canvas-w) * 0.024); letter-spacing: 0.02em;
+}
+.t06 .contact svg { width: calc(var(--canvas-w) * 0.032); height: calc(var(--canvas-w) * 0.032); }
+
+/* --- size reflows ------------------------------------------------------------ */
+body[data-size="square"] .t06 .big { top: calc(var(--canvas-h) * 0.135); font-size: calc(var(--canvas-w) * 0.27); }
+body[data-size="square"] .t06 .subsi { top: calc(var(--canvas-h) * 0.43); }
+body[data-size="square"] .t06 .hero { top: 50%; height: calc(var(--canvas-h) * 0.36); }
+body[data-size="story"] .t06 .big { top: calc(var(--canvas-h) * 0.15); }
+body[data-size="story"] .t06 .subsi { top: calc(var(--canvas-h) * 0.41); }
+body[data-size="story"] .t06 .hero { top: 47%; height: calc(var(--canvas-h) * 0.32); }
+body[data-size="story"] .t06 .bullets { bottom: calc(var(--canvas-h) * 0.10); }
+
+/* ── review-v2 fixes (owner + Claude, 2026-12-09) ─────────────────────────── */
+/* DOG must stay readable: hero smaller and lower — it may cover <= 35 % of the
+   word's height (hero top edge lands ~35 % into the DOG band). */
+.t06 .hero { top: 52%; height: var(--t06-hero-h, calc(var(--canvas-h) * 0.33)); }
+/* Footer contact needs >= 4.5:1 — solid dark bar, pure white text. */
+.t06 .contact { background: rgba(8, 3, 1, 0.72); color: #FFFFFF; }
+/* depth: contact shadow + glow + floaters */
+.t06 .hero-shadow {
+  position: absolute; z-index: 1;
+  left: 50%; top: calc(var(--canvas-h) * 0.70);
+  transform: translateX(-50%);
+  width: calc(var(--canvas-w) * 0.56); height: calc(var(--canvas-w) * 0.08);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(8, 3, 1, 0.5), transparent 70%);
+  filter: blur(6px);
+}
+.t06 .hero-glow {
+  position: absolute; z-index: 1; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(var(--canvas-w) * 0.85); height: calc(var(--canvas-w) * 0.85);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 225, 170, 0.20) 0%, transparent 60%);
+  pointer-events: none;
+}
+.t06 .float { position: absolute; z-index: 5; pointer-events: none; }
+.t06 .float svg { width: 100%; height: 100%; display: block; }
+.t06 .float.f1 { right: 5%; bottom: 16%; width: calc(var(--canvas-w) * 0.105); height: calc(var(--canvas-w) * 0.105); transform: rotate(24deg); filter: blur(3.5px); opacity: 0.9; }
+.t06 .float.f2 { left: 4%; top: 20%; width: calc(var(--canvas-w) * 0.05); height: calc(var(--canvas-w) * 0.05); opacity: 0.95; }
+.t06 .float.f3 { right: 24%; top: 12%; width: calc(var(--canvas-w) * 0.042); height: calc(var(--canvas-w) * 0.042); transform: rotate(18deg); opacity: 0.9; }
+
+/* review-v3: hero lower + right + smaller — D, O and G all readable */
+.t06 .hero { left: 58%; top: 53%; height: var(--t06-hero-h, calc(var(--canvas-h) * 0.28)); }
+.t06 .hero-shadow { top: calc(var(--canvas-h) * 0.675); }
+.t06 .hero-glow { top: 50%; left: 58%; }
+
+/* review-v3.4 (2026-12-11): AI hotdog is wider — shift left/down slightly so the
+   DOG word stays readable behind the diagonal hero. */
+.t06 .hero { left: 56%; top: 55%; }
+.t06 .hero-glow { left: 56%; }

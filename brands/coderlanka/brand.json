@@ -1,0 +1,36 @@
+{
+  "id": "coderlanka",
+  "displayName": "CoderLanka",
+  "shortName": "CL",
+  "tagline": "Code · Teach · Ship",
+  "logo": "logo.svg",
+  "logoLight": "logo-light.svg",
+  "logoMode": "mark+text",
+  "colors": {
+    "primary": "#22D3EE",
+    "secondary": "#A78BFA",
+    "bg": "#0B1020",
+    "text": "#EAF2FF",
+    "accent": "#34D399",
+    "onPrimary": "#04121A"
+  },
+  "fonts": {
+    "heading": "Lexend",
+    "body": "Lexend",
+    "latin": "Inter",
+    "display": "Lexend",
+    "mono": "JetBrains Mono"
+  },
+  "languages": ["si", "en"],
+  "contact": {
+    "whatsapp": "",
+    "website": "",
+    "facebook": ""
+  },
+  "style": {
+    "radius": 18,
+    "shadow": "medium",
+    "overlay": "dark-gradient"
+  },
+  "$comment": "Dark developer-channel brand: cyan on near-black. Thumbnails and YouTube kit default to this kit."
+}
